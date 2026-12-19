@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music Player</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+<div id="app">
+  <div id="titlebar"><span class="ttl">Music Player</span><span class="wb"><i class="w-min"></i><i class="w-max"></i><i class="w-x"></i></span></div>
+  <div id="menubar"><span>File</span><span>Edit</span><span>Controls</span><span>Visualizer</span><span>Advanced</span><span>Help</span></div>
+  <header id="toolbar">
+    <div class="left">
+      <div class="transport">
+        <button id="prev" class="rb rb-s" title="Previous" aria-label="Previous"></button>
+        <button id="play" class="rb rb-l" title="Play" aria-label="Play"></button>
+        <button id="next" class="rb rb-s" title="Next" aria-label="Next"></button>
+      </div>
+      <div class="volume">
+        <svg viewBox="0 0 12 12" class="vicon"><path d="M1 4h2.5L7 1v10L3.5 8H1z"/></svg>
+        <input id="vol" type="range" min="0" max="100" value="70" aria-label="Volume">
+        <svg viewBox="0 0 16 12" class="vicon w"><path d="M1 4h2.5L7 1v10L3.5 8H1z"/><path d="M9 3.5q2 2.5 0 5M11 2q3.5 4 0 8M13 .8q4.6 5.2 0 10.4" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+      </div>
+    </div>
+    <div id="lcd">
+      <button id="lcdleft" class="lcdbtn" title="Show artist and album" aria-label="Toggle display"><svg viewBox="0 0 10 10"><path d="M3.5 2.5l4 2.5-4 2.5z"/></svg></button>
+      <div class="lcd-main">
+        <div id="lcdtitle">Music Player</div>
+        <div id="lcdsub">Double-click a song to play</div>
+        <div id="seek"><div id="seekknob"></div></div>
+      </div>
+      <span class="lcdbtn ghost"></span>
+    </div>
+    <div class="right">
+      <div class="search"><div class="pill"><svg viewBox="0 0 16 12" class="mag"><circle cx="5" cy="5" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.6 7.6l3 3" stroke="currentColor" stroke-width="2"/><path d="M12 4.5h3.4l-1.7 2z"/></svg><input id="q" type="text" aria-label="Search"></div><div class="lbl">Search</div></div>
+      <div class="browsebtn"><button id="browse" class="rb rb-l" title="Show or hide the browser" aria-label="Browse"></button><div class="lbl">Browse</div></div>
+    </div>
+  </header>
+
+  <div id="body">
+    <aside id="source">
+      <div class="src-head">Source</div>
+      <ul id="sources"></ul>
+      <div id="artwrap"><div class="art-head">Now Playing</div><canvas id="bigart" width="320" height="320"></canvas></div>
+    </aside>
+    <main id="main">
+      <div id="browser">
+        <div class="bcol"><div class="bhead">Genre</div><ul id="bgenre"></ul></div>
+        <div class="bcol"><div class="bhead">Artist</div><ul id="bartist"></ul></div>
+        <div class="bcol"><div class="bhead">Album</div><ul id="balbum"></ul></div>
+      </div>
+      <div id="tablewrap">
+        <table id="songs">
+          <thead><tr>
+            <th data-k="idx" class="c-idx"></th>
+            <th data-k="title" class="c-name">Song Name</th>
+            <th data-k="time" class="c-time">Time</th>
+            <th data-k="artist">Artist</th>
+            <th data-k="albumName">Album</th>
+            <th data-k="genre" class="c-genre">Genre</th>
+            <th data-k="rating" class="c-rate">My Rating</th>
+            <th data-k="plays" class="c-plays">Play Count</th>
+            <th class="c-fill"></th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+  <footer id="status">
+    <div class="fleft">
+      <button id="addpl" class="sb" title="Create a playlist" aria-label="Create a playlist"><svg viewBox="0 0 16 12"><path d="M8 1.5v9M3.5 6h9" stroke="currentColor" stroke-width="2.2" fill="none"/></svg></button>
+      <button id="shuffle" class="sb" title="Shuffle" aria-pressed="false"><svg viewBox="0 0 16 12"><path d="M1 3h2.5l6 6H13M1 9h2.5l1.7-1.7M7.8 4.7L9.5 3H13M11.6 1l2.4 2-2.4 2M11.6 7l2.4 2-2.4 2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <button id="repeat" class="sb" title="Repeat" aria-pressed="false"><svg viewBox="0 0 16 12"><path d="M3 6V4.5A1.5 1.5 0 014.5 3H12M13 6v1.5A1.5 1.5 0 0111.5 9H4M10.3 1l2 2-2 2M5.7 7l-2 2 2 2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <button id="artbtn" class="sb" title="Show or hide song artwork" aria-pressed="true"><svg viewBox="0 0 16 12"><rect x="3" y="1.5" width="10" height="9" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 8.5L8 5l2.5 3.5z"/></svg></button>
+    </div>
+    <div id="count">0 songs</div>
+    <div class="fright">
+      <span class="sb eq" title="Equalizer (not in this mockup)"><svg viewBox="0 0 16 12"><path d="M4 1v10M8 1v10M12 1v10" stroke="currentColor" stroke-width="1.2"/><path d="M2.5 3h3v2h-3zM6.5 7h3v2h-3zM10.5 4h3v2h-3z"/></svg></span>
+      <span class="sb" title="Visualizer (not in this mockup)"><svg viewBox="0 0 16 12"><circle cx="8" cy="6" r="1.6"/><path d="M8 1v2.2M8 8.8V11M3 6h2.2M10.8 6H13M4.5 2.5l1.5 1.5M10 8l1.5 1.5M11.5 2.5L10 4M6 8L4.5 9.5" stroke="currentColor" stroke-width="1.2"/></svg></span>
+      <span class="sb" title="Eject (not in this mockup)"><svg viewBox="0 0 16 12"><path d="M8 1.5l5 5.5H3zM3 8.5h10v2H3z"/></svg></span>
+    </div>
+  <i id="grip"></i></footer>
+</div>
+<audio id="audio" preload="auto"></audio>
+<script src="tracks.js"></script>
+<script src="player.js"></script>
+</body>
+</html>
