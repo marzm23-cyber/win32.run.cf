@@ -20,4 +20,13 @@ A self-contained music player page. It touches nothing else in the site.
 - "My Top Rated" and "Recently Played" fill themselves from ratings and play counts.
 - Play counts, ratings, your playlists and the volume are remembered in the visitor's own browser. Nothing is uploaded.
 
+## Menus, equalizer and visualizer
+- The menu bar works: File (new playlist, add songs from your own computer for this visit, exit), Edit, Controls, Visualizer, Advanced and Help.
+- The equalizer (blue button, bottom right, or Advanced > Equalizer) has a preamp, 10 bands and presets, and is remembered.
+- The visualizer (button next to it, or Ctrl+Y) draws from the music that is playing. Double-click it for full screen.
+- Both use the browser's built-in Web Audio, no libraries. One rule that follows from this: a real song hosted on a
+  different website must be served with an "Access-Control-Allow-Origin" header, or it will not load. Songs kept in
+  this site's own folders need nothing.
+- `menus.js` holds all of this; `player.js` is the core player.
+
 The look is modelled on 2005-era screenshots. No code or artwork is copied from any other project.

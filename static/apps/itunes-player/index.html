@@ -10,7 +10,7 @@
 <body>
 <div id="app">
   <div id="titlebar"><span class="ttl">Music Player</span><span class="wb"><i class="w-min"></i><i class="w-max"></i><i class="w-x"></i></span></div>
-  <div id="menubar"><span>File</span><span>Edit</span><span>Controls</span><span>Visualizer</span><span>Advanced</span><span>Help</span></div>
+  <div id="menubar" role="menubar"></div>
   <header id="toolbar">
     <div class="left">
       <div class="transport">
@@ -51,6 +51,7 @@
         <div class="bcol"><div class="bhead">Artist</div><ul id="bartist"></ul></div>
         <div class="bcol"><div class="bhead">Album</div><ul id="balbum"></ul></div>
       </div>
+      <canvas id="viz" hidden></canvas>
       <div id="tablewrap">
         <table id="songs">
           <thead><tr>
@@ -78,14 +79,16 @@
     </div>
     <div id="count">0 songs</div>
     <div class="fright">
-      <span class="sb eq" title="Equalizer (not in this mockup)"><svg viewBox="0 0 16 12"><path d="M4 1v10M8 1v10M12 1v10" stroke="currentColor" stroke-width="1.2"/><path d="M2.5 3h3v2h-3zM6.5 7h3v2h-3zM10.5 4h3v2h-3z"/></svg></span>
-      <span class="sb" title="Visualizer (not in this mockup)"><svg viewBox="0 0 16 12"><circle cx="8" cy="6" r="1.6"/><path d="M8 1v2.2M8 8.8V11M3 6h2.2M10.8 6H13M4.5 2.5l1.5 1.5M10 8l1.5 1.5M11.5 2.5L10 4M6 8L4.5 9.5" stroke="currentColor" stroke-width="1.2"/></svg></span>
-      <span class="sb" title="Eject (not in this mockup)"><svg viewBox="0 0 16 12"><path d="M8 1.5l5 5.5H3zM3 8.5h10v2H3z"/></svg></span>
+      <button id="eqbtn" class="sb eq" title="Open the equalizer" aria-label="Equalizer" aria-pressed="false"><svg viewBox="0 0 16 12"><path d="M4 1v10M8 1v10M12 1v10" stroke="currentColor" stroke-width="1.2"/><path d="M2.5 3h3v2h-3zM6.5 7h3v2h-3zM10.5 4h3v2h-3z"/></svg></button>
+      <button id="vizbtn" class="sb" title="Turn the visualizer on or off" aria-label="Visualizer" aria-pressed="false"><svg viewBox="0 0 16 12"><circle cx="8" cy="6" r="1.6"/><path d="M8 1v2.2M8 8.8V11M3 6h2.2M10.8 6H13M4.5 2.5l1.5 1.5M10 8l1.5 1.5M11.5 2.5L10 4M6 8L4.5 9.5" stroke="currentColor" stroke-width="1.2"/></svg></button>
+      <span class="sb off" title="Eject (there is no disc drive here)"><svg viewBox="0 0 16 12"><path d="M8 1.5l5 5.5H3zM3 8.5h10v2H3z"/></svg></span>
     </div>
   <i id="grip"></i></footer>
 </div>
 <audio id="audio" preload="auto"></audio>
+<input id="filepick" type="file" accept="audio/*" multiple hidden>
 <script src="tracks.js"></script>
 <script src="player.js"></script>
+<script src="menus.js"></script>
 </body>
 </html>

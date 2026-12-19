@@ -224,3 +224,48 @@ td.stars{text-overflow:clip}
 #sources li.editing{background:#fff!important;color:#000;outline:1px solid #4a7ad6;outline-offset:-1px;text-overflow:clip;user-select:text;-webkit-user-select:text;cursor:text;padding-left:25px;background-image:none}
 td.stars{cursor:default}
 @media (max-height:520px){#artwrap{display:none}}
+
+/* ---------- menus, equalizer, visualizer ---------- */
+#menubar{gap:0;padding:0 1px;position:relative;z-index:5}
+#menubar span{padding:3px 6px 4px;cursor:default}
+#menubar span:hover{background:rgba(255,255,255,.45)}
+#menubar span.open{background:#316ac5;color:#fff}
+#menudrop{position:absolute;z-index:40;min-width:170px;padding:2px;background:#fff;border:1px solid #8a8a8a;box-shadow:2px 2px 3px rgba(0,0,0,.35);font:11px Tahoma,"Segoe UI",sans-serif;color:#000;cursor:default}
+#menudrop .mi{display:flex;align-items:center;height:19px;padding-right:14px;white-space:nowrap}
+#menudrop .tick{width:20px;text-align:center;font-style:normal;font-size:10px}
+#menudrop .mt{flex:1}#menudrop .mk{margin-left:26px;color:#444}
+#menudrop .mi:hover{background:#316ac5;color:#fff}#menudrop .mi:hover .mk{color:#fff}
+#menudrop .mi.off,#menudrop .mi.off:hover{background:none;color:#aca899}#menudrop .mi.off .mk{color:#aca899}
+#menudrop .sep{height:1px;margin:3px 2px;background:#c5c2b8}
+#menudrop[hidden],#eqwin[hidden],#dlg[hidden],#viz[hidden]{display:none}
+button.sb{padding:0;font:inherit;cursor:default}
+.sb.eq[aria-pressed=true]{background:linear-gradient(#9db9e6,#bdd2f3 50%,#a9c4ee 52%,#c6d9f6)}
+
+#eqwin,#dlg{position:absolute;z-index:30;left:50%;top:120px;transform:translateX(-50%);border:1px solid #555;border-radius:6px 6px 4px 4px;overflow:hidden;
+  background:#d2d2d2 url(assets/metal.png);box-shadow:0 6px 18px rgba(0,0,0,.45);font:11px Tahoma,"Segoe UI",sans-serif;color:#111}
+.fw-bar{height:20px;display:flex;align-items:center;justify-content:center;position:relative;border-bottom:1px solid #8b8b8b;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.05));cursor:default;touch-action:none;user-select:none}
+.fw-x{position:absolute;right:6px;top:4px;width:11px;height:11px;border-radius:50%;border:1px solid #6a6a6a;background:radial-gradient(circle at 35% 30%,#fff,#b9b9b9)}
+.fw-x:hover{background:radial-gradient(circle at 35% 30%,#fff,#e58a7c)}
+#eqwin{width:412px}
+.eq-top{display:flex;align-items:center;gap:14px;padding:8px 12px 2px}
+.eq-top select{font:11px Tahoma,sans-serif;width:150px}
+.eq-body{display:flex;align-items:flex-start;gap:0;padding:6px 10px 8px}
+.eq-col{width:28px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.eq-col.pre{width:44px}
+.eq-track{position:relative;width:16px;height:110px;margin:6px 0;outline:none;touch-action:none;
+  background:linear-gradient(90deg,transparent 6px,#6c6c6c 6px,#9a9a9a 8px,#eee 9px,transparent 10px)}
+.eq-track:focus-visible{box-shadow:0 0 0 1px #4a7ad6}
+.eq-knob{position:absolute;left:1px;width:14px;height:9px;margin-top:-5px;border:1px solid #555;border-radius:3px;background:linear-gradient(#fdfdfd,#c9c9c9 55%,#aaa);box-shadow:0 1px 1px rgba(0,0,0,.35)}
+.eq-lbl{font-size:10px;color:#222}
+.eq-scale{width:44px;height:122px;display:flex;flex-direction:column;justify-content:space-between;font-size:10px;color:#333;text-align:right;padding-right:6px;box-sizing:border-box}
+#dlg{width:300px;top:150px}
+.dlg-text{margin:10px 12px 4px;padding:8px 10px;background:#fff;border:1px solid #7d7d7d}
+.dlg-text p{margin:0 0 4px}.dlg-text p:first-child:not(.kv){font-weight:bold}
+.dlg-text .kv{display:flex}.dlg-text .kv b{width:104px;flex:none;font-weight:normal;color:#333}
+.dlg-ok{display:block;margin:8px 12px 10px auto;width:70px;height:21px;font:11px Tahoma,sans-serif;border:1px solid #5f5f5f;border-radius:10px;background:linear-gradient(#fbfbfb,#d4d4d4 50%,#c2c2c2 52%,#dedede)}
+
+#main{position:relative}
+#main.vizon{background:#000;align-items:center;justify-content:center}
+#main.vizon #browser,#main.vizon #tablewrap{display:none}
+#viz{display:block;flex:none;background:#000}
+#viz:fullscreen{width:100vw!important;height:100vh!important}
