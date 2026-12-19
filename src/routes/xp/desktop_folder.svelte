@@ -129,7 +129,10 @@
         clear_selection();
         let fs_item = $hardDrive[id];
         if(fs_item.type == 'file'){
-            if(fs_item.executable){
+            if(fs_item.link_url){
+                // shortcut to another website: opens in a new browser tab
+                window.open(fs_item.link_url, '_blank', 'noopener');
+            } else if(fs_item.executable){
                 queueProgram.set({
                     path: fs_item.url,
                     webapp: fs_item.webapp
@@ -224,7 +227,7 @@
                 <p class="px-1 mx-0.5 text-[11px] break-words line-clamp-2 text-ellipsis leading-tight text-center text-white
                     {$selectingItems?.includes(item.id) && is_focus ? 'bg-blue-600 text-slate-50' : ''}"
                     style="text-shadow: 1px 1px 2px black;">
-                    {item.executable ? item.basename : item.name}
+                    {item.executable || item.link_url ? item.basename : item.name}
                 </p>
                 
             </div>

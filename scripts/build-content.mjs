@@ -1,0 +1,139 @@
+// Builds static/json/hard_drive.json (the desktop) from content/site.yaml.
+// Run automatically before `vite build` / `vite dev`. Plain-English errors on purpose.
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import YAML from 'yaml';
+
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const MAX_BYTES = 20 * 1024 * 1024;
+const NOW = 1676799354180; // fixed so the output doesn't change between builds
+const DESKTOP = 'nt1QdU9Sws26H26UNQZcQU';
+const errors = [];
+const fail = (msg) => errors.push(msg);
+
+const site = YAML.parse(fs.readFileSync(process.argv[2] ? path.resolve(process.argv[2]) : path.join(root, 'content/site.yaml'), 'utf8'));
+const drive = JSON.parse(fs.readFileSync(path.join(root, 'content/system_drive.json'), 'utf8'));
+const entries = Array.isArray(site) ? site : site.desktop || [];
+
+const idFor = (key) => 'c' + crypto.createHash('sha1').update(key).digest('hex').slice(0, 21);
+const slugs = new Set();
+const noteFiles = [];
+
+function isUrl(s) { return /^https?:\/\//i.test(s); }
+function localUrl(src, where) {
+  // src is "files/x.jpg" (inside static/) or a full https:// address
+  if (!src) { fail(`${where}: this item has no "src". Add a path like files/photo.jpg or a full https:// link.`); return ''; }
+  if (isUrl(src)) return src;
+  const clean = src.replace(/^\/+/, '');
+  const full = path.join(root, 'static', clean);
+  if (!fs.existsSync(full)) {
+    fail(`${where}: I can't find the file "${src}". Put it in the static folder (for example static/${clean}) or fix the spelling.`);
+    return '/' + clean;
+  }
+  const size = fs.statSync(full).size;
+  if (size > MAX_BYTES) fail(`${where}: "${src}" is ${(size / 1048576).toFixed(1)} MB. Files over 20 MB can't go on the site. Upload it to Cloudflare R2 and paste its https:// link as src instead (see content/README.md).`);
+  return '/' + clean;
+}
+function sizeOf(url) {
+  if (isUrl(url)) return 0;
+  const full = path.join(root, 'static', url);
+  return fs.existsSync(full) ? fs.statSync(full).size : 0;
+}
+function iconOf(item, fallback, where) {
+  if (!item.icon) return fallback;
+  if (/^\/?icons\//.test(item.icon)) {
+    const clean = item.icon.replace(/^\/+/, '');
+    if (!fs.existsSync(path.join(root, 'static', clean))) fail(`${where}: the icon "${item.icon}" doesn't exist. Put the picture in static/icons/ or remove the icon line.`);
+    return '/' + clean;
+  }
+  return item.icon.startsWith('/') ? item.icon : '/' + item.icon;
+}
+const extOf = (name) => { const m = /(\.[A-Za-z0-9]+)$/.exec(name); return m ? m[1].toLowerCase() : ''; };
+
+function add(obj, parent) {
+  drive[obj.id] = { sort_option: 0, sort_order: 0, date_created: NOW, date_modified: NOW, children: [], ...obj, parent };
+  drive[parent].children.push(obj.id);
+}
+
+const KINDS = ['folder', 'note', 'image', 'video', 'audio', 'flash', 'page', 'link', 'toy'];
+const defaults = {
+  note: ['.txt', '/images/xp/icons/TXT.png'],
+  image: [null, null], video: [null, null], audio: [null, null],
+  flash: ['.swf', '/images/xp/icons/SWF.png'],
+  page: ['.html', '/images/xp/icons/URL.png'],
+};
+
+function build(item, parentId, trail, top) {
+  const kind = KINDS.find((k) => item[k] !== undefined);
+  const label = item[kind];
+  const where = `${trail} > ${label ?? '(unnamed item)'}`;
+  if (!kind) { fail(`${trail}: an item needs one of these words at the start: ${KINDS.join(', ')}.`); return; }
+  if (typeof label !== 'string' || !label.trim()) { fail(`${trail}: a "${kind}" item needs a name after the colon.`); return; }
+  const id = idFor(`${parentId}/${kind}/${label}`);
+  if (drive[id]) { fail(`${where}: there are two items named "${label}" in the same place. Give one a different name.`); return; }
+
+  if (kind === 'folder') {
+    if (top) {
+      if (!item.slug) fail(`${where}: this top-level folder needs a "slug" (a short web-safe name like steam-plant-archive).`);
+      else if (!/^[a-z0-9-]+$/.test(item.slug)) fail(`${where}: the slug "${item.slug}" can only use lowercase letters, numbers and dashes.`);
+      else if (slugs.has(item.slug)) fail(`${where}: the slug "${item.slug}" is used twice. Every folder needs its own.`);
+      else slugs.add(item.slug);
+    }
+    add({ id, type: 'folder', name: label, basename: label, ext: '', slug: top ? item.slug : undefined, summary: item.summary,
+      canonical: item.canonical, icon: iconOf(item, undefined, where) }, parentId);
+    for (const child of item.items || []) build(child, id, `${trail} > ${label}`, false);
+    return;
+  }
+  if (kind === 'link') {
+    if (!item.url || !isUrl(item.url)) fail(`${where}: a link needs a "url" that starts with https://`);
+    add({ id, type: 'file', name: label + '.lnk', basename: label, ext: '.lnk', storage_type: 'fake', size: 1,
+      link_url: item.url, executable: false, icon: iconOf(item, '/images/xp/icons/InternetShortcut.png', where) }, parentId);
+    return;
+  }
+  if (kind === 'toy') {
+    if (!item.url || !isUrl(item.url)) fail(`${where}: a toy needs a "url" that starts with https://`);
+    add({ id, type: 'file', name: label + '.exe', basename: label, ext: '.exe', storage_type: 'fake', size: 1, executable: true,
+      url: './programs/webapp.svelte',
+      icon: iconOf(item, '/images/xp/icons/ApplicationWindow.png', where),
+      webapp: { url: item.url, name: label, icon: iconOf(item, '/images/xp/icons/ApplicationWindow.png', where), background: item.background || '#000000' } }, parentId);
+    return;
+  }
+  if (kind === 'note') {
+    const fileName = label.includes('.') ? label : label + '.txt';
+    const rel = `generated/notes/${id}.txt`;
+    noteFiles.push([rel, String(item.text ?? '')]);
+    add({ id, type: 'file', name: fileName, basename: fileName.replace(/\.[^.]+$/, ''), ext: extOf(fileName) || '.txt', storage_type: 'remote',
+      url: '/' + rel, size: String(item.text ?? '').length, icon: iconOf(item, undefined, where) }, parentId);
+    return;
+  }
+  // image, video, audio, flash, page
+  const url = localUrl(item.src, where);
+  const ext = extOf(label) || extOf(url.split('?')[0]) || (defaults[kind] || [''])[0];
+  const name = extOf(label) ? label : label + ext;
+  const obj = { id, type: 'file', name, basename: name.replace(/\.[^.]+$/, ''), ext, storage_type: 'remote', url, size: sizeOf(url) || 1,
+    icon: iconOf(item, undefined, where) };
+  if (item.poster) obj.poster = localUrl(item.poster, where + ' (poster)');
+  if (item.alt) obj.alt = item.alt;
+  add(obj, parentId);
+}
+
+for (const item of entries) build(item, DESKTOP, 'Desktop', true);
+
+if (errors.length) {
+  console.error('\nThe site content has problems. Fix these in content/site.yaml, then build again:\n');
+  for (const e of errors) console.error('  - ' + e);
+  console.error('');
+  process.exit(1);
+}
+
+fs.rmSync(path.join(root, 'static/generated'), { recursive: true, force: true });
+for (const [rel, text] of noteFiles) {
+  const full = path.join(root, 'static', rel);
+  fs.mkdirSync(path.dirname(full), { recursive: true });
+  fs.writeFileSync(full, text);
+}
+fs.writeFileSync(path.join(root, 'static/json/hard_drive.json'), JSON.stringify(drive, null, 2));
+fs.mkdirSync(path.join(root, 'static/generated'), { recursive: true });
+fs.writeFileSync(path.join(root, 'static/generated/site.json'), JSON.stringify({ site: Array.isArray(site) ? {} : site.site || {}, desktop: entries }, null, 2));
+console.log(`content: built ${Object.keys(drive).length} items from content/site.yaml`);

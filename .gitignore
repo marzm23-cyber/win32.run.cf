@@ -11,3 +11,5 @@ node_modules
 build.zip
 win32_rsa
 win32_rsa.pub
+# built from content/site.yaml on every build
+static/generated

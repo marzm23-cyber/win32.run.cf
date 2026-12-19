@@ -1,0 +1,45 @@
+# Your site, in one file. Everything below is PLACEHOLDER: replace it with yours.
+# Edit this in GitHub's web editor (pencil icon), then open a pull request.
+# Steps and examples are in content/README.md.
+
+site:
+  title: Your Name
+  description: One sentence about you and your work.
+  portfolio_url: https://example.cargo.site   # where phones and the "Plain site" link go (used in later jobs)
+
+desktop:
+  # A shortcut on the desktop that opens your Cargo portfolio in a new tab.
+  - link: Portfolio
+    url: https://example.cargo.site
+
+  - folder: Example Archive
+    slug: example-archive          # web-safe name, becomes /work/example-archive
+    summary: One-line description of this folder.
+    items:
+      - note: Read me.txt          # opens in Notepad
+        text: |
+          This is a note. Type plain text here.
+          Every line you write shows up in Notepad.
+      - image: Photo.jpg           # opens in the image viewer
+        src: files/examples/photo.jpg
+        alt: Describe the picture in a few words.
+      - video: Test video.mp4      # opens in Media Player
+        src: files/examples/test-video.mp4
+        poster: files/examples/photo.jpg
+      - audio: Test song.mp3       # opens in Media Player
+        src: files/examples/test-song.mp3
+      - page: A page of mine.html  # opens in Internet Explorer
+        src: pages/hello.html
+
+  - folder: Example Project
+    slug: example-project
+    summary: A second placeholder folder, to show how folders sit side by side.
+    items:
+      - link: Full project on Cargo   # opens a new browser tab
+        url: https://example.cargo.site/example-project
+      - toy: Small web toy             # any web page, shown in its own window
+        url: https://example.com
+      - folder: Nested folder
+        items:
+          - note: Inside.txt
+            text: Folders can go inside folders.
