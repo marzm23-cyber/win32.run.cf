@@ -5,7 +5,7 @@
    let page;
 
    onMount(async () => {
-    await load_page('./xp/starting.svelte');
+    await load_page('./xp/power_on.svelte');
    })
 
 
@@ -13,6 +13,9 @@
     //manually import modules cause Vite hasn't supported dynamically import with variables yet
     if(url == './xp/desktop.svelte'){
         page = (await import('./xp/desktop.svelte')).default;
+    }
+    else if(url == './xp/power_on.svelte'){
+        page = (await import('./xp/power_on.svelte')).default;
     }
     else if(url == './xp/starting.svelte'){
         page = (await import('./xp/starting.svelte')).default;
