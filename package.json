@@ -2,8 +2,9 @@
   "name": "web-svelte",
   "version": "0.0.1",
   "scripts": {
-    "dev": "vite dev",
-    "build": "vite build",
+    "content": "node scripts/build-content.mjs",
+    "dev": "node scripts/build-content.mjs && vite dev",
+    "build": "node scripts/build-content.mjs && vite build",
     "preview": "vite preview"
   },
   "devDependencies": {
@@ -35,6 +36,7 @@
     "short-uuid": "^4.2.2",
     "srt-webvtt": "^2.0.0",
     "svelte-range-slider-pips": "^2.0.3",
-    "tailwindcss-scoped-groups": "^2.0.0"
+    "tailwindcss-scoped-groups": "^2.0.0",
+    "yaml": "^2.9.1"
   }
 }

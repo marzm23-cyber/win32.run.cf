@@ -153,7 +153,10 @@
         
         if(fs_item.type == 'file'){
             console.log(fs_item)
-            if(fs_item.executable){
+            if(fs_item.link_url){
+                // shortcut to another website: opens in a new browser tab
+                window.open(fs_item.link_url, '_blank', 'noopener');
+            } else if(fs_item.executable){
                 
                 queueProgram.set({
                     path: fs_item.url,
@@ -240,7 +243,7 @@
                     {/if}
                     <p class="px-1 mx-0.5 text-[11px] break-words line-clamp-2 text-ellipsis leading-tight
                         {$selectingItems?.includes(item.id) && is_focus ? 'bg-blue-600 text-slate-50' : ''}">
-                        {item.name}
+                        {item.link_url || item.executable ? item.basename : item.name}
                     </p>
                     
                 </div>
