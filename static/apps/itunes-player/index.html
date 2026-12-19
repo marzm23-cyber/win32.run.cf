@@ -8,6 +8,8 @@
 </head>
 <body>
 <div id="app">
+  <div id="titlebar"><span class="ttl">Music Player</span><span class="wb"><i class="w-min"></i><i class="w-max"></i><i class="w-x"></i></span></div>
+  <div id="menubar"><span>File</span><span>Edit</span><span>Controls</span><span>Visualizer</span><span>Advanced</span><span>Help</span></div>
   <header id="toolbar">
     <div class="left">
       <div class="transport">
@@ -28,7 +30,7 @@
         <div id="lcdsub">Double-click a song to play</div>
         <div id="seek"><div id="seekknob"></div></div>
       </div>
-      <button id="lcdright" class="lcdbtn" title="Show current song" aria-label="Show current song"><svg viewBox="0 0 10 10"><path d="M2 5h5M5 2.5L7.5 5 5 7.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+      <span class="lcdbtn ghost"></span>
     </div>
     <div class="right">
       <div class="search"><div class="pill"><svg viewBox="0 0 16 12" class="mag"><circle cx="5" cy="5" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.6 7.6l3 3" stroke="currentColor" stroke-width="2"/><path d="M12 4.5h3.4l-1.7 2z"/></svg><input id="q" type="text" aria-label="Search"></div><div class="lbl">Search</div></div>
@@ -52,7 +54,7 @@
         <table id="songs">
           <thead><tr>
             <th data-k="idx" class="c-idx"></th>
-            <th data-k="title" class="c-name">Name</th>
+            <th data-k="title" class="c-name">Song Name</th>
             <th data-k="time" class="c-time">Time</th>
             <th data-k="artist">Artist</th>
             <th data-k="albumName">Album</th>
@@ -75,11 +77,11 @@
     </div>
     <div id="count">0 songs</div>
     <div class="fright">
-      <span class="sb off" title="Equalizer (not in this mockup)"><svg viewBox="0 0 16 12"><path d="M4 1v10M8 1v10M12 1v10" stroke="currentColor" stroke-width="1.2"/><path d="M2.5 3h3v2h-3zM6.5 7h3v2h-3zM10.5 4h3v2h-3z"/></svg></span>
-      <span class="sb off" title="Visualizer (not in this mockup)"><svg viewBox="0 0 16 12"><circle cx="8" cy="6" r="1.6"/><path d="M8 1v2.2M8 8.8V11M3 6h2.2M10.8 6H13M4.5 2.5l1.5 1.5M10 8l1.5 1.5M11.5 2.5L10 4M6 8L4.5 9.5" stroke="currentColor" stroke-width="1.2"/></svg></span>
-      <span class="sb off" title="Eject (not in this mockup)"><svg viewBox="0 0 16 12"><path d="M8 1.5l5 5.5H3zM3 8.5h10v2H3z"/></svg></span>
+      <span class="sb eq" title="Equalizer (not in this mockup)"><svg viewBox="0 0 16 12"><path d="M4 1v10M8 1v10M12 1v10" stroke="currentColor" stroke-width="1.2"/><path d="M2.5 3h3v2h-3zM6.5 7h3v2h-3zM10.5 4h3v2h-3z"/></svg></span>
+      <span class="sb" title="Visualizer (not in this mockup)"><svg viewBox="0 0 16 12"><circle cx="8" cy="6" r="1.6"/><path d="M8 1v2.2M8 8.8V11M3 6h2.2M10.8 6H13M4.5 2.5l1.5 1.5M10 8l1.5 1.5M11.5 2.5L10 4M6 8L4.5 9.5" stroke="currentColor" stroke-width="1.2"/></svg></span>
+      <span class="sb" title="Eject (not in this mockup)"><svg viewBox="0 0 16 12"><path d="M8 1.5l5 5.5H3zM3 8.5h10v2H3z"/></svg></span>
     </div>
-  </footer>
+  <i id="grip"></i></footer>
 </div>
 <audio id="audio" preload="auto"></audio>
 <script src="tracks.js"></script>

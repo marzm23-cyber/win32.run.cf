@@ -147,6 +147,7 @@
         if (i === 1) { var ck = document.createElement("span"); ck.className = "ck" + (t.off ? "" : " on");
           ck.onclick = function (e) { e.stopPropagation(); t.off = !t.off; ck.classList.toggle("on", !t.off); }; td.appendChild(ck); td.appendChild(document.createTextNode(c[1])); }
         else td.textContent = c[1];
+        if (i === 6) td.dataset.d = new Array(6 - t.rating).join("\u00b7");
         tr.appendChild(td);
       });
       tr.onclick = function () { state.selId = t.id; Array.prototype.forEach.call(body.children, function (r) { r.classList.toggle("sel", r === tr); }); };
@@ -203,8 +204,7 @@
   setInterval(function () { if (state.curId && !audio.paused) { lcdMode = (lcdMode + 1) % 3; lcdText(); } }, 4000);
   $("lcdleft").onclick = function () { lcdMode = (lcdMode + 1) % 3; lcdText(); };
   $("lcdsub").onclick = function () { showRemain = !showRemain; lcdText(); };
-  $("lcdright").onclick = function () { var r = document.querySelector("tr.playing"); if (r) r.scrollIntoView({ block: "center" }); };
-  $("seek").onclick = function (e) { var r = this.getBoundingClientRect(); if (audio.duration) audio.currentTime = (e.clientX - r.left) / r.width * audio.duration; };
+    $("seek").onclick = function (e) { var r = this.getBoundingClientRect(); if (audio.duration) audio.currentTime = (e.clientX - r.left) / r.width * audio.duration; };
   $("vol").oninput = function () { audio.volume = this.value / 100; }; audio.volume = 0.7;
   function toggle(id, key) { var b = $(id); b.onclick = function () { state[key] = !state[key]; b.setAttribute("aria-pressed", state[key]); }; }
   toggle("shuffle", "shuffle"); toggle("repeat", "repeat");
@@ -223,5 +223,6 @@
     sources.push({ name: nm, cls: "pl" }); state.source = nm; state.genre = state.artist = state.album = null; refresh(); };
   $("artbtn").onclick = function () { var on = this.getAttribute("aria-pressed") !== "true"; this.setAttribute("aria-pressed", on); $("artwrap").style.display = on ? "" : "none"; };
   $("browse").onclick = function () { $("browser").classList.toggle("on"); };
+  if (/[?&]chrome=0/.test(location.search)) document.body.classList.add("nochrome");
   $("lcd").classList.add("idle"); refresh(); setIcon(false);
 })();
