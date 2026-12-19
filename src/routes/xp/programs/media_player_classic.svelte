@@ -23,6 +23,7 @@
 
     let file_type;//'audio' or 'video';
     let player_node;
+    let poster = '';
     let currentTime;
     let duration;
     let paused;
@@ -59,8 +60,8 @@
             url = item.url;
         }
         
+        poster = item.poster || '';
         subtitle_src = await find_subtitle(item);
-        console.log({subtitle_src});
         player_node.src = url;
         player_node.play();
         window.update_title(item.name);
@@ -286,7 +287,7 @@
         {:else if file_type == 'video'}
         <div class="grow overflow-hidden bg-black">
             <!-- svelte-ignore a11y-media-has-caption -->
-            <video class="w-full h-full" src="" bind:this={player_node} loop={loop} 
+            <video class="w-full h-full" src="" poster={poster} preload="metadata" bind:this={player_node} loop={loop} 
                 bind:currentTime bind:duration bind:paused bind:volume={audio_volume}>
                 <track
                     kind="subtitles"

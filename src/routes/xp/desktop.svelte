@@ -43,8 +43,7 @@
     onMount(async () => {
         //load other pure js lib
         loadjs([
-            "https://unpkg.com/panzoom@9.4.0/dist/panzoom.min.js",
-            "https://unpkg.com/@ruffle-rs/ruffle"
+            "https://unpkg.com/panzoom@9.4.0/dist/panzoom.min.js"
         ]);
     });
 

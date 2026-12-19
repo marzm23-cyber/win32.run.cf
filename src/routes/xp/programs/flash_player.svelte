@@ -4,6 +4,7 @@
     import { runningPrograms,systemVolume, zIndex, hardDrive, queueProgram } from '../../../lib/store'
     import DumbProgress from "../../../lib/components/xp/DumbProgress.svelte";
     import * as utils from '../../../lib/utils';
+    import { load_ruffle } from '../../../lib/ruffle';
 
     export let id;
     export let window;
@@ -26,6 +27,8 @@
 
         if(fs_item != null){
             
+            // Ruffle is downloaded only now, the first time a Flash file opens
+            await load_ruffle();
             const ruffle = browser_window.RufflePlayer.newest();
             const player = ruffle.createPlayer();
             swf_node.appendChild(player);

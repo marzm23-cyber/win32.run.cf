@@ -14,3 +14,5 @@ win32_rsa.pub
 # built from content/site.yaml on every build
 static/generated
 src/lib/generated
+# copied from node_modules on every build
+static/ruffle
