@@ -40,6 +40,7 @@
 
 <div class="system-tray shrink-0  max-w-[200px] h-full flex flex-row items-center justify-end">
     
+    <a class="text-slate-50 text-[11px] px-1 underline" href="/work" target="_blank" rel="noopener" title="Plain text version of this site">Plain site</a>
     <TrayIcon icon="/images/xp/icons/SecurityError.png"></TrayIcon>
     <TrayIcon icon="{$systemVolume > 0.03 ? '/images/xp/icons/Volume.png' : '/images/xp/icons/Mute.png'}" tooltip_message="Adjust volume" on_click={open_volume_adjust}></TrayIcon>
     <span class="text-slate-50 text-[11px] px-1">{time}</span>

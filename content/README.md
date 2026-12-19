@@ -121,3 +121,7 @@ The poster is a small picture shown while the video loads, so the window isn't b
 
 ## Flash files
 Put the `.swf` in `static/files/` and add a `flash:` item (see above). The Flash emulator (Ruffle) is built into the site and only downloads the first time someone opens a Flash file. Older Flash (ActionScript 1 and 2) works best. Test every file on the preview link. If one doesn't play, export it as a video and use a `video:` item instead.
+
+## Phones
+
+When `portfolio_url` in `content/site.yaml` is a real address (not the example one), phones and small touch screens that open the home page are sent straight to it. Add `?desktop=1` to the address to see the desktop on a phone anyway. The little "Plain site" link in the taskbar opens the plain text version at `/work`.

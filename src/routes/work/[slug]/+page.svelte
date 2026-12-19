@@ -38,7 +38,7 @@
             </section>
         {:else if kind === 'image'}
             <figure>
-                <img src={file_url(item.src)} alt={item.alt || label.replace(/\.[^.]+$/, '')} />
+                <img src={file_url(item.src)} width={item.width} height={item.height} alt={item.alt || label.replace(/\.[^.]+$/, '')} />
                 <figcaption>{item.alt || label.replace(/\.[^.]+$/, '')}</figcaption>
             </figure>
         {:else if kind === 'video' || kind === 'audio' || kind === 'flash'}
