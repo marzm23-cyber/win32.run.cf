@@ -297,7 +297,7 @@
         <div class="shrink-0 flex flex-row items-center border-b border-stone-300 text-[11px] items-center">
             <span class="px-2 text-slate-800">Address</span>
             <div class="grow h-[25px] relative">
-                <input class="absolute inset-0 pl-7 outline-none" type="text" 
+                <input aria-label="Address" class="absolute inset-0 pl-7 outline-none" type="text" 
                 on:click={(e) => e.target.select()} on:keyup={on_user_input} value="{url}">
                 <div class="w-[17px] h-[17px] absolute top-[4px] left-[4px] 
                     {history[page_index] == null ? 'bg-[url(/images/xp/icons/MyComputer.png)]' : 'bg-[url(/images/xp/icons/FolderClosed.png)]'} bg-contain"

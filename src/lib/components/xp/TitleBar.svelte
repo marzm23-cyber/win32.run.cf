@@ -30,27 +30,27 @@
     <p class="text-white font-semibold mr-4 text-[12px] grow ml-1 leading-tight line-clamp-1 text-ellipsis">{options.title}</p>
     <div class="flex mr-0.5 shrink-0">
         {#if minimize_btn}
-            <button disabled={minimize_btn_disabled} on:click={on_click_minimize}
+            <button disabled={minimize_btn_disabled} on:click={on_click_minimize} aria-label="Minimize"
                 class="group w-5 h-5 ml-1 group">
-                <img src="/images/xp/icons/Minimize.png" class="w-full h-full {minimize_btn_disabled ? 'contrast-75' : 'group-hover:brightness-110'}" >
+                <img alt="" src="/images/xp/icons/Minimize.png" class="w-full h-full {minimize_btn_disabled ? 'contrast-75' : 'group-hover:brightness-110'}" >
             </button>
         {/if}
         {#if maximize_btn}
-            <button disabled={maximize_btn_disabled} on:click={on_click_maximize}
+            <button disabled={maximize_btn_disabled} on:click={on_click_maximize} aria-label={maximized ? "Restore" : "Maximize"}
                 class="group w-5 h-5 ml-1 group" >
                 {#if maximized}
-                    <img src="/images/xp/icons/Restore.png" class="w-full h-full {maximize_btn_disabled ? 'contrast-75' : 'group-hover:brightness-110'}" >
+                    <img alt="" src="/images/xp/icons/Restore.png" class="w-full h-full {maximize_btn_disabled ? 'contrast-75' : 'group-hover:brightness-110'}" >
                 {:else}
-                    <img src="/images/xp/icons/Maximize.png" class="w-full h-full {maximize_btn_disabled ? 'contrast-75' : 'group-hover:brightness-110'}" >
+                    <img alt="" src="/images/xp/icons/Maximize.png" class="w-full h-full {maximize_btn_disabled ? 'contrast-75' : 'group-hover:brightness-110'}" >
                 {/if}
                 
                 
             </button>
         {/if}
         {#if close_btn}
-            <button disabled={close_btn_disabled} on:click={on_click_close}
+            <button disabled={close_btn_disabled} on:click={on_click_close} aria-label="Close"
                 class="group w-5 h-5 ml-1 group">
-                <img src="/images/xp/icons/Exit.png" class="w-full h-full {close_btn_disabled ? 'contrast-75' : 'group-hover:brightness-110'}" >
+                <img alt="" src="/images/xp/icons/Exit.png" class="w-full h-full {close_btn_disabled ? 'contrast-75' : 'group-hover:brightness-110'}" >
             </button>
         {/if}
         

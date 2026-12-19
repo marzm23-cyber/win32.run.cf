@@ -81,6 +81,7 @@
                 </div>
             {:else}
                 <textarea
+                    aria-label="Text"
                     bind:this={textarea}
                     readonly
                     spellcheck="false"

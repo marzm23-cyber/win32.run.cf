@@ -41,5 +41,5 @@
     h1{font-size:28px}h2{font-size:22px}h3{font-size:18px}
     ul{list-style:disc;padding-left:1.4em}p{margin:.6em 0}
     .lead{font-size:18px}
-    a{color:#0645ad}
+    a{color:#0645ad;text-decoration:underline}
 </style>
