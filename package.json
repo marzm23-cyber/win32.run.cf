@@ -3,8 +3,9 @@
   "version": "0.0.1",
   "scripts": {
     "content": "node scripts/build-content.mjs",
-    "dev": "node scripts/build-content.mjs && vite dev",
-    "build": "node scripts/build-content.mjs && vite build",
+    "ruffle": "node scripts/copy-ruffle.mjs",
+    "dev": "node scripts/build-content.mjs && node scripts/copy-ruffle.mjs && vite dev",
+    "build": "node scripts/build-content.mjs && node scripts/copy-ruffle.mjs && vite build",
     "preview": "vite preview"
   },
   "devDependencies": {
@@ -22,6 +23,7 @@
   "type": "module",
   "dependencies": {
     "@faker-js/faker": "^7.5.0",
+    "@ruffle-rs/ruffle": "^0.8.0",
     "@tailwindcss/line-clamp": "^0.4.2",
     "@types/lodash": "^4.14.186",
     "@vitejs/plugin-basic-ssl": "^1.0.1",

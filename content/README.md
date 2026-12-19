@@ -102,3 +102,22 @@ If a project's main page lives on Cargo, add `canonical:` under the folder with 
     slug: steam-plant-archive
     canonical: https://work.yourname.com/steam-plant
 ```
+
+## Big videos and music on Cloudflare R2 (Cloudflare dashboard only)
+The site can't hold single files over 20 MB, so big videos go on R2, Cloudflare's file storage (free up to 10 GB). One time:
+1. In the Cloudflare dashboard, open **R2 Object Storage** and click **Create bucket**. Name it, for example, `media`.
+2. Open the bucket, go to **Settings**, and under **Public access** choose **Connect domain** (use a subdomain such as `media.yourname.com`) or **Enable the r2.dev subdomain**.
+3. Copy the public address it shows (it starts with `https://`).
+
+For each video:
+1. Open the bucket and click **Upload**, then pick your `.mp4` or `.webm` file (H.264 MP4 works everywhere).
+2. In `site.yaml`, paste the address plus the file name as `src`:
+```yaml
+      - video: Boiler room.mp4
+        src: https://media.yourname.com/boiler-room.mp4
+        poster: files/boiler-poster.jpg
+```
+The poster is a small picture shown while the video loads, so the window isn't black. Videos never start by themselves when the site loads; they play only after a visitor opens them.
+
+## Flash files
+Put the `.swf` in `static/files/` and add a `flash:` item (see above). The Flash emulator (Ruffle) is built into the site and only downloads the first time someone opens a Flash file. Older Flash (ActionScript 1 and 2) works best. Test every file on the preview link. If one doesn't play, export it as a video and use a `video:` item instead.

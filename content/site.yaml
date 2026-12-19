@@ -30,6 +30,8 @@ desktop:
         poster: files/examples/photo.jpg
       - audio: Test song.mp3       # opens in Media Player
         src: files/examples/test-song.mp3
+      - flash: Test animation.swf  # opens in Flash Player (a small test file, replace with yours)
+        src: files/examples/test-animation.swf
       - page: A page of mine.html  # opens in Internet Explorer
         src: pages/hello.html
 

@@ -564,6 +564,7 @@
       "cdfef475ebc57f304ef6d6",
       "cd05db2995a58176cbd36f",
       "c58c18f633271c5c4febdf",
+      "c3cf1236ae1dd3d15d8f9e",
       "c66919396081fcd7be16ec"
     ],
     "id": "c4cd114948dcad27b41fc8",
@@ -639,6 +640,22 @@
     "storage_type": "remote",
     "url": "/files/examples/test-song.mp3",
     "size": 1783296,
+    "parent": "c4cd114948dcad27b41fc8"
+  },
+  "c3cf1236ae1dd3d15d8f9e": {
+    "sort_option": 0,
+    "sort_order": 0,
+    "date_created": 1676799354180,
+    "date_modified": 1676799354180,
+    "children": [],
+    "id": "c3cf1236ae1dd3d15d8f9e",
+    "type": "file",
+    "name": "Test animation.swf",
+    "basename": "Test animation",
+    "ext": ".swf",
+    "storage_type": "remote",
+    "url": "/files/examples/test-animation.swf",
+    "size": 781,
     "parent": "c4cd114948dcad27b41fc8"
   },
   "c66919396081fcd7be16ec": {
