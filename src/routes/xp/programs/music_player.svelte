@@ -35,6 +35,11 @@
     }
     $: send_volume($systemVolume);
 
+    // File > Exit inside the player asks this window to close
+    function on_message(e) {
+        if (iframe && e.source === iframe.contentWindow && e.origin === location.origin && e.data?.type === 'music:close') destroy();
+    }
+
     function on_load() {
         loaded = true;
         send_volume($systemVolume);
@@ -61,10 +66,11 @@
         <iframe
             title="Music"
             class="w-full h-full {!loaded ? 'invisible' : ''} {window?.z_index == $zIndex ? 'pointer-events-auto' : 'pointer-events-none'}"
-            bind:this={iframe} {src} frameborder="0" allow="autoplay"
+            bind:this={iframe} {src} frameborder="0" allow="autoplay; fullscreen"
             on:load={on_load}>
         </iframe>
     </div>
 </Window>
 
+<svelte:window on:message={on_message}></svelte:window>
 <svelte:options accessors={true}></svelte:options>

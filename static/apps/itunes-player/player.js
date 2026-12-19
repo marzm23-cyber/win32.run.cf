@@ -226,7 +226,10 @@
   function play(id) {
     var t = byId[id]; if (!t) return;
     state.curId = id; state.selId = id;
-    audio.src = t.src || makeWav(t); audio.play().catch(function () {});
+    /* Songs hosted on another site must be fetched "anonymously" or the equalizer and visualizer would silence them. */
+    var url = t.src || makeWav(t), foreign = /^https?:/i.test(url) && url.indexOf(location.origin + "/") !== 0;
+    if (foreign) audio.crossOrigin = "anonymous"; else audio.removeAttribute("crossorigin");
+    audio.src = url; audio.play().catch(function () {});
     $("lcd").classList.remove("idle"); lcdMode = 0; lcdText();
     drawArt($("bigart"), albums[t.album]); renderRows();
   }
@@ -275,7 +278,8 @@
     Array.prototype.forEach.call($("rows").children, function (r) { var on = r.dataset.id === state.selId; r.classList.toggle("sel", on); if (on) r.scrollIntoView({ block: "nearest" }); });
   }
   document.addEventListener("keydown", function (e) {
-    var el = e.target; if (el.tagName === "INPUT" && el.type !== "range" || el.isContentEditable) return;
+    var el = e.target; if (el.tagName === "INPUT" && el.type !== "range" || el.tagName === "SELECT" || el.isContentEditable) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) { if (api.combo && api.combo(e)) e.preventDefault(); return; }
     if (e.code === "Space") { e.preventDefault(); $("play").click(); }
     else if (e.key === "ArrowDown") { e.preventDefault(); moveSel(1); }
     else if (e.key === "ArrowUp") { e.preventDefault(); moveSel(-1); }
@@ -293,6 +297,27 @@
     lib.playlists.push({ name: nm, ids: [], user: true }); sources.push({ name: nm, cls: "pl", editNow: true });
     state.source = nm; state.genre = state.artist = state.album = null; save(); refresh();
   };
+  /* File > Add File to Library: songs from the visitor's own computer, for this visit only. Nothing is uploaded. */
+  var fileSeq = 0;
+  function addFiles(files) {
+    var added = 0;
+    Array.prototype.forEach.call(files, function (f) {
+      if (!/^audio\//.test(f.type) && !/\.(mp3|m4a|aac|wav|ogg|oga|flac)$/i.test(f.name)) return;
+      if (!albums.added) albums.added = { id: "added", name: "Added Songs", artist: "Unknown Artist", genre: "Unknown", year: "", seed: 77 };
+      var t = { id: "file" + (++fileSeq), title: f.name.replace(/\.[^.]+$/, ""), album: "added", src: URL.createObjectURL(f), rating: 0, plays: 0,
+        artist: "Unknown Artist", albumName: "Added Songs", genre: "Unknown", year: "", time: 0 };
+      tracks.push(t); byId[t.id] = t; added++; state.selId = t.id;
+      var probe = new Audio(); probe.preload = "metadata";
+      probe.onloadedmetadata = function () { if (isFinite(probe.duration)) { t.time = probe.duration; renderRows(); } };
+      probe.src = t.src;
+    });
+    if (added) { state.source = "Library"; state.genre = state.artist = state.album = null; state.q = $("q").value = ""; refresh();
+      var row = document.querySelector('#rows tr.sel'); if (row) row.scrollIntoView({ block: "nearest" }); }
+    return added;
+  }
+  /* What menus.js (menus, equalizer, visualizer) is allowed to reach. */
+  var api = window.MUSIC_PLAYER = { audio: audio, state: state, byId: byId, albums: albums, play: play, step: step, refresh: refresh,
+    renderRows: renderRows, save: save, addFiles: addFiles, playlistByName: playlistByName, setVol: function (v) { $("vol").value = v; $("vol").oninput(); } };
   $("artbtn").onclick = function () { var on = this.getAttribute("aria-pressed") !== "true"; this.setAttribute("aria-pressed", on); $("artwrap").style.display = on ? "" : "none"; };
   $("browse").onclick = function () { $("browser").classList.toggle("on"); };
   if (/[?&](chrome=0|embed=1)/.test(location.search)) document.body.classList.add("nochrome");
