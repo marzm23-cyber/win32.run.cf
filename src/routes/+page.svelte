@@ -1,6 +1,7 @@
 
 <script>
    import { onMount } from 'svelte';
+   import { site } from '$lib/site';
 
    let page;
 
@@ -32,7 +33,7 @@
 </script>
 
 <svelte:head>
-    <title>Microsoft Windows XP Professional</title>
+    <title>{site.title}</title>
 </svelte:head>
 
 <svelte:component this={page}  on:load_page={(e) => load_page(e.detail.url)}>

@@ -29,11 +29,11 @@
 
     {#each rows as { depth, kind, item, label }}
         {#if kind === 'folder'}
-            <svelte:element this={depth === 0 ? 'h2' : 'h3'}>{label}</svelte:element>
+            <svelte:element this={'h' + Math.min(depth + 2, 6)}>{label}</svelte:element>
             {#if item.summary}<p>{item.summary}</p>{/if}
         {:else if kind === 'note'}
             <section>
-                <h3>{label.replace(/\.txt$/i, '')}</h3>
+                <svelte:element this={'h' + Math.min(depth + 2, 6)}>{label.replace(/\.txt$/i, '')}</svelte:element>
                 <p class="note">{item.text}</p>
             </section>
         {:else if kind === 'image'}
@@ -65,5 +65,5 @@
     img{max-width:100%;height:auto;display:block}
     figure{margin:16px 0}
     figcaption{font-size:14px;color:#444}
-    a{color:#0645ad}
+    a{color:#0645ad;text-decoration:underline}
 </style>
