@@ -11,6 +11,22 @@
   });
   var byId = {}; tracks.forEach(function (t) { byId[t.id] = t; });
 
+  /* ---------- remembered between visits (play counts, ratings, your playlists, volume) ---------- */
+  var KEY = "musicplayer.v1", saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { saved = {}; }
+  tracks.forEach(function (t) {
+    if (saved.plays && saved.plays[t.id] != null) t.plays = saved.plays[t.id];
+    if (saved.ratings && saved.ratings[t.id] != null) t.rating = saved.ratings[t.id];
+    if (saved.off && saved.off[t.id]) t.off = true;
+  });
+  (saved.userPl || []).forEach(function (p) { lib.playlists.push({ name: p.name, ids: p.ids.filter(function (i) { return byId[i]; }), user: true }); });
+  function save() {
+    var s = { plays: {}, ratings: {}, off: {}, vol: +$("vol").value,
+      userPl: lib.playlists.filter(function (p) { return p.user; }).map(function (p) { return { name: p.name, ids: p.ids }; }) };
+    tracks.forEach(function (t) { s.plays[t.id] = t.plays; s.ratings[t.id] = t.rating; if (t.off) s.off[t.id] = 1; });
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+
   var audio = $("audio");
   var state = { source: "Library", genre: null, artist: null, album: null, q: "", sortKey: "idx", sortDir: 1,
     list: [], selId: null, curId: null, shuffle: false, repeat: false };
@@ -85,11 +101,15 @@
 
   /* ---------- sources & filtering ---------- */
   var sources = [{ hd: "LIBRARY" }, { name: "Library", cls: "" }, { name: "Party Shuffle", cls: "smart" }, { hd: "PLAYLISTS" }]
-    .concat(lib.playlists.map(function (p) { return { name: p.name, cls: p.rule ? "smart" : "pl", pl: p }; }));
+    .concat(lib.playlists.map(function (p) { return { name: p.name, cls: p.rule ? "smart" : "pl" }; }));
+  var partyIds = null;
   function baseList() {
     var s = state.source;
     if (s === "Library") return tracks.slice();
-    if (s === "Party Shuffle") { var r = rng(Date.now() & 0xffff); return tracks.slice().sort(function () { return r() - 0.5; }).slice(0, 10); }
+    if (s === "Party Shuffle") {
+      if (!partyIds) { var r = rng(Date.now() & 0xffff); partyIds = tracks.slice().sort(function () { return r() - 0.5; }).slice(0, 15).map(function (t) { return t.id; }); }
+      return partyIds.map(function (i) { return byId[i]; });
+    }
     var p = lib.playlists.filter(function (x) { return x.name === s; })[0];
     if (p.ids) return p.ids.map(function (i) { return byId[i]; });
     var m = /(\w+)>=(\d+)/.exec(p.rule); return tracks.filter(function (t) { return t[m[1]] >= +m[2]; });
@@ -123,15 +143,37 @@
 
   /* ---------- rendering ---------- */
   var srcClass = { "Library": "lib", "Party Shuffle": "party" };
+  function playlistByName(n) { return lib.playlists.filter(function (x) { return x.name === n; })[0]; }
   function renderSources() {
     var ul = $("sources"); ul.textContent = "";
     sources.forEach(function (s) {
       if (s.hd) return;
-      var li = document.createElement("li");
+      var li = document.createElement("li"), pl = playlistByName(s.name);
       li.textContent = s.name; li.className = (srcClass[s.name] || s.cls) + (state.source === s.name ? " sel" : "");
-      li.onclick = function () { state.source = s.name; state.genre = state.artist = state.album = null; refresh(); };
+      li.onclick = function () { if (li.isContentEditable || state.source === s.name) return; state.source = s.name; state.genre = state.artist = state.album = null; refresh(); };
+      if (pl && pl.ids) {   /* ordinary playlists accept dragged songs; ones you made can be renamed */
+        li.ondragover = function (e) { e.preventDefault(); li.classList.add("drop"); };
+        li.ondragleave = function () { li.classList.remove("drop"); };
+        li.ondrop = function (e) { e.preventDefault(); li.classList.remove("drop"); var id = e.dataTransfer.getData("text/plain");
+          if (byId[id] && pl.ids.indexOf(id) < 0) { pl.ids.push(id); save(); if (state.source === s.name) refresh(); } };
+        if (pl.user) li.ondblclick = function () { rename(li, s, pl); };
+      }
+      if (s.editNow) { delete s.editNow; setTimeout(function () { rename(li, s, pl); }, 0); }
       ul.appendChild(li);
     });
+  }
+  function rename(li, s, pl) {
+    li.contentEditable = "true"; li.classList.add("editing"); li.focus();
+    var r = document.createRange(); r.selectNodeContents(li); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    var done = false;
+    function commit(keep) {
+      if (done) return; done = true;
+      var n = li.textContent.replace(/\s+/g, " ").trim();
+      if (keep && n && n !== s.name && !sources.some(function (x) { return x.name === n; })) { if (state.source === s.name) state.source = n; s.name = n; pl.name = n; save(); }
+      refresh();
+    }
+    li.onkeydown = function (e) { e.stopPropagation(); if (e.key === "Enter") { e.preventDefault(); commit(true); } if (e.key === "Escape") commit(false); };
+    li.onblur = function () { commit(true); };
   }
   function renderRows() {
     var body = $("rows"); body.textContent = "";
@@ -145,18 +187,23 @@
       cells.forEach(function (c, i) {
         var td = document.createElement("td"); if (c[0]) td.className = c[0];
         if (i === 1) { var ck = document.createElement("span"); ck.className = "ck" + (t.off ? "" : " on");
-          ck.onclick = function (e) { e.stopPropagation(); t.off = !t.off; ck.classList.toggle("on", !t.off); }; td.appendChild(ck); td.appendChild(document.createTextNode(c[1])); }
+          ck.onclick = function (e) { e.stopPropagation(); t.off = !t.off; ck.classList.toggle("on", !t.off); save(); }; td.appendChild(ck); td.appendChild(document.createTextNode(c[1])); }
         else td.textContent = c[1];
-        if (i === 6) td.dataset.d = new Array(6 - t.rating).join("\u00b7");
+        if (i === 6) { td.dataset.d = new Array(6 - t.rating).join("\u00b7");
+          td.onclick = function (e) {   /* like the original: click in My Rating on the selected song to rate it */
+            if (state.selId !== t.id) return; e.stopPropagation();
+            var x = e.clientX - td.getBoundingClientRect().left - 4; t.rating = Math.max(0, Math.min(5, Math.ceil(x / 12))); save(); renderRows(); }; }
         tr.appendChild(td);
       });
       tr.onclick = function () { state.selId = t.id; Array.prototype.forEach.call(body.children, function (r) { r.classList.toggle("sel", r === tr); }); };
       tr.ondblclick = function () { play(t.id); };
+      tr.draggable = true;
+      tr.ondragstart = function (e) { e.dataTransfer.setData("text/plain", t.id); e.dataTransfer.effectAllowed = "copy"; };
       body.appendChild(tr);
     });
     var secs = list.reduce(function (a, t) { return a + (t.time || 0); }, 0);
     var dur = secs >= 3600 ? (secs / 3600).toFixed(1) + " hours" : secs >= 600 ? (secs / 60).toFixed(1) + " minutes" : fmt(secs) + " total time";
-    $("count").textContent = list.length + " song" + (list.length === 1 ? "" : "s") + ", " + dur + ", " + (secs * 0.16).toFixed(1) + " MB";
+    $("count").textContent = list.length ? list.length + " song" + (list.length === 1 ? "" : "s") + ", " + dur + ", " + (secs * 0.16).toFixed(1) + " MB" : "0 songs";
     Array.prototype.forEach.call(document.querySelectorAll("th[data-k]"), function (th) {
       var on = th.dataset.k === state.sortKey && th.dataset.k !== "idx"; th.classList.toggle("sorted", on); th.classList.toggle("desc", on && state.sortDir < 0); });
   }
@@ -178,7 +225,7 @@
   }
   function play(id) {
     var t = byId[id]; if (!t) return;
-    state.curId = id; state.selId = id; t.plays++;
+    state.curId = id; state.selId = id;
     audio.src = t.src || makeWav(t); audio.play().catch(function () {});
     $("lcd").classList.remove("idle"); lcdMode = 0; lcdText();
     drawArt($("bigart"), albums[t.album]); renderRows();
@@ -196,6 +243,7 @@
   $("next").onclick = function () { step(1); }; $("prev").onclick = function () { if (audio.currentTime > 3) audio.currentTime = 0; else step(-1); };
   audio.onplay = function () { setIcon(true); }; audio.onpause = function () { setIcon(false); };
   audio.onended = function () {
+    var done = byId[state.curId]; if (done) { done.plays++; save(); }   /* a play counts when the song finishes, as in the original */
     var l = state.list, i = l.findIndex(function (t) { return t.id === state.curId; });
     if (state.repeat || state.shuffle || i < l.length - 1) step(state.repeat && !state.shuffle ? 0 : 1); else setIcon(false);
   };
@@ -204,23 +252,40 @@
   setInterval(function () { if (state.curId && !audio.paused) { lcdMode = (lcdMode + 1) % 3; lcdText(); } }, 4000);
   $("lcdleft").onclick = function () { lcdMode = (lcdMode + 1) % 3; lcdText(); };
   $("lcdsub").onclick = function () { showRemain = !showRemain; lcdText(); };
-    $("seek").onclick = function (e) { var r = this.getBoundingClientRect(); if (audio.duration) audio.currentTime = (e.clientX - r.left) / r.width * audio.duration; };
-  $("vol").oninput = function () { audio.volume = this.value / 100; }; audio.volume = 0.7;
+  $("seek").onclick = function (e) { var r = this.getBoundingClientRect(); if (audio.duration) audio.currentTime = (e.clientX - r.left) / r.width * audio.duration; };
+  $("vol").oninput = function () { audio.volume = this.value / 100; save(); };
+  if (saved.vol != null) $("vol").value = saved.vol; audio.volume = $("vol").value / 100;
   function toggle(id, key) { var b = $(id); b.onclick = function () { state[key] = !state[key]; b.setAttribute("aria-pressed", state[key]); }; }
   toggle("shuffle", "shuffle"); toggle("repeat", "repeat");
   $("q").oninput = function () { state.q = this.value; refresh(); };
   Array.prototype.forEach.call(document.querySelectorAll("th[data-k]"), function (th) {
     th.onclick = function () { var k = th.dataset.k; if (state.sortKey === k) state.sortDir *= -1; else { state.sortKey = k; state.sortDir = 1; } renderRows(); };
   });
+  function moveSel(d) {
+    var l = state.list; if (!l.length) return;
+    var i = l.findIndex(function (t) { return t.id === state.selId; });
+    i = Math.max(0, Math.min(l.length - 1, i < 0 ? 0 : i + d)); state.selId = l[i].id;
+    Array.prototype.forEach.call($("rows").children, function (r) { var on = r.dataset.id === state.selId; r.classList.toggle("sel", on); if (on) r.scrollIntoView({ block: "nearest" }); });
+  }
   document.addEventListener("keydown", function (e) {
-    if (e.target.tagName === "INPUT" && e.target.type === "search") return;
+    var el = e.target; if (el.tagName === "INPUT" && el.type !== "range" || el.isContentEditable) return;
     if (e.code === "Space") { e.preventDefault(); $("play").click(); }
-    if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1);
+    else if (e.key === "ArrowDown") { e.preventDefault(); moveSel(1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); moveSel(-1); }
+    else if (e.key === "Enter") { if (state.selId) play(state.selId); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); $("prev").click(); }
+    else if (e.key === "Delete" || e.key === "Backspace") {   /* removes the song from a playlist you can edit, never from the library */
+      var pl = playlistByName(state.source);
+      if (pl && pl.ids && state.selId) { var k = pl.ids.indexOf(state.selId); if (k > -1) { pl.ids.splice(k, 1); save(); refresh(); } }
+    }
   });
 
-  var plCount = 0;
-  $("addpl").onclick = function () { plCount++; var nm = "untitled playlist" + (plCount > 1 ? " " + plCount : ""); lib.playlists.push({ name: nm, ids: [] });
-    sources.push({ name: nm, cls: "pl" }); state.source = nm; state.genre = state.artist = state.album = null; refresh(); };
+  $("addpl").onclick = function () {
+    var n = 1, nm = "untitled playlist"; while (sources.some(function (x) { return x.name === nm; })) nm = "untitled playlist " + (++n);
+    lib.playlists.push({ name: nm, ids: [], user: true }); sources.push({ name: nm, cls: "pl", editNow: true });
+    state.source = nm; state.genre = state.artist = state.album = null; save(); refresh();
+  };
   $("artbtn").onclick = function () { var on = this.getAttribute("aria-pressed") !== "true"; this.setAttribute("aria-pressed", on); $("artwrap").style.display = on ? "" : "none"; };
   $("browse").onclick = function () { $("browser").classList.toggle("on"); };
   if (/[?&]chrome=0/.test(location.search)) document.body.classList.add("nochrome");
