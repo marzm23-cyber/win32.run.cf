@@ -87,3 +87,18 @@ Put a small PNG in `static/icons/` and add `icon: icons/my-icon.png` under any i
 - `content/site.yaml`: what you edit.
 - `content/system_drive.json`: the fixed parts of the pretend computer (drives, My Computer, Recycle Bin). Leave it alone.
 - `scripts/build-content.mjs`: turns the YAML into the desktop. Runs automatically on every build.
+
+## Search engines and AI (plain pages)
+Every top-level folder also gets a plain web page at `/work/<slug>` with its text, photos (with the `alt` description you write), and links. This is what Google and AI tools read, since they can't run the desktop. There is also `/work` (a list of all folders), `sitemap.xml` and `robots.txt`, all built from this file.
+
+Fill in the `site:` block at the top of `site.yaml`:
+- `url`: your real web address, for example `https://yourname.com` (no slash at the end).
+- `title`, `description`: the name and one-line summary shown in search results and share cards.
+- `share_image`: a picture shown when the site is shared (put it in `static/images/`).
+
+If a project's main page lives on Cargo, add `canonical:` under the folder with the Cargo page's address. Search engines then count that Cargo page as the main copy and this plain page as a helper:
+```yaml
+  - folder: Steam Plant Archive
+    slug: steam-plant-archive
+    canonical: https://work.yourname.com/steam-plant
+```

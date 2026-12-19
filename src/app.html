@@ -8,9 +8,11 @@
 		<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 		<meta name="description" content="Yet another Windows XP in the browser, but with a File System and comes with it, Programs."/>
 		%sveltekit.head%
+		<!--desktop-only-start-->
 		<link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css" />
 		<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 		<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+		<!--desktop-only-end-->
 
 		<style>
 			html, body {
@@ -154,6 +156,7 @@
 		
 		<div style="position:absolute;top:0;left:0;right:0;height:100dvh;overflow:hidden;">%sveltekit.body%</div>
 
+		<!--desktop-only-start-->
 		<div id="pos_loader" style="position:absolute;inset:0;padding:10px;background-color:black;font-size: 18px;">
 			<!-- Bootup by Kyle Stephens -->
 			<!-- https://codepen.io/kylestephens/pen/zYOgLrr -->
@@ -225,6 +228,7 @@
 			})
 		</script>
 
+		<!--desktop-only-end-->
 	</body>
 </html>
 
