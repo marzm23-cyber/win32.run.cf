@@ -60,8 +60,6 @@
 
         //load other pure js lib
         loadjs([
-            "https://www.gstatic.com/charts/loader.js",
-            "/js/mammoth.browser.min.js",
             "https://unpkg.com/panzoom@9.4.0/dist/panzoom.min.js",
             "https://unpkg.com/@ruffle-rs/ruffle"
         ]);

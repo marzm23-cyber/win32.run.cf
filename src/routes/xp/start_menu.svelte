@@ -12,49 +12,16 @@
             path: './programs/internet_explorer.svelte',
             font: 'bold'
         },
-        {
-            name: 'Microsoft Word 2003',
-            icon: '/images/xp/icons/MSWord.png',
-            path: './programs/microsoft_word.svelte',
-            font: 'bold'
-            
-        },
         null,
         {
             name: 'Media Player Classic',
             icon: '/images/xp/icons/MPC.png',
             path: './programs/media_player_classic.svelte',
-            
         },
         {
-            name: 'Foxit Reader',
-            icon: '/images/xp/icons/FoxitReader.png',
-            path: './programs/foxit_reader.svelte',
-            
-        },
-        {
-            name: 'Koodo Reader',
-            icon: '/images/xp/icons/Koodo.png',
-            path: './programs/koodo.svelte',
-            
-        },
-        {
-            name: 'Photon',
-            icon: '/images/xp/icons/Photon.png',
-            path: './programs/photon.svelte',
-            
-        },
-        {
-            name: 'Paint',
-            icon: '/images/xp/icons/Paint.png',
-            path: './programs/paint.svelte',
-            
-        },
-        {
-            name: 'Tour Windows XP',
-            icon: '/images/xp/icons/TourXP.png',
-            path: './programs/xp_tour.svelte',
-            
+            name: 'Notepad',
+            icon: '/images/xp/icons/Notepad.png',
+            path: './programs/notepad.svelte',
         },
     ]
 
@@ -79,332 +46,24 @@
             path: './programs/my_computer.svelte',
             font: 'bold'
         },
-        null,
-        {
-            name: 'Control Panel',
-            icon: '/images/xp/icons/ControlPanel.png',
-            path: './programs/my_computer.svelte'
-        },
-        {
-            name: 'Display Properties',
-            icon: '/images/xp/icons/DisplayProperties.png',
-            path: './programs/display_properties.svelte',
-        },
-        {
-            name: 'Help and Support',
-            icon: '/images/xp/icons/HelpandSupport.png',
-            path: './programs/webapp.svelte',
-            link: 'https://docs.win32.run'
-        },
-        null,
-        {
-            name: 'Installer',
-            icon: '/images/xp/icons/Programs.png',
-            path: './programs/app_installer.svelte'
-        },
-        {
-            name: 'Search',
-            icon: '/images/xp/icons/Search.png',
-            path: ''
-        },
-        {
-            name: 'Run...',
-            icon: '/images/xp/icons/Run.png',
-            path: ''
-        }
     ]
 
+    // All Programs flyout: only programs that really open
     let programs = [
-        {
-            name: 'Display Properties',
-            icon: '/images/xp/icons/DisplayProperties.png',
-            path: './programs/display_properties.svelte',
-        },
-        {
-            name: 'Windows Catalog',
-            icon: '/images/xp/icons/WindowsCatalog.png',
-            path: ''
-        },
-        {
-            name: 'Windows Update',
-            icon: '/images/xp/icons/WindowsUpdate.png',
-            path: ''
-        },
-        null,
-        {
-            name: 'Accessories',
-            icon: '/images/xp/icons/StartMenuPrograms.png',
-            top: '-100px',
-            items: [
-                {
-                    name: 'Accessibility',
-                    icon: '/images/xp/icons/StartMenuPrograms.png',
-                    items: [
-                        {
-                            name: 'Accessibility Wizard',
-                            icon: '/images/xp/icons/AccessibilityWizard.png',
-                            path: ''
-                        },
-                        {
-                            name: 'Magnifier',
-                            icon: '/images/xp/icons/Magnifier.png',
-                            path: ''
-                        },
-                        {
-                            name: 'Narrator',
-                            icon: '/images/xp/icons/Narrator.png',
-                            path: ''
-                        },
-                        {
-                            name: 'On-Screen Keyboard',
-                            icon: '/images/xp/icons/On-ScreenKeyboard.png',
-                            path: ''
-                        },
-                        {
-                            name: 'Utility Manager',
-                            icon: '/images/xp/icons/BAT.png',
-                            path: ''
-                        },
-                    ]
-                },
-                {
-                    name: 'Communications',
-                    icon: '/images/xp/icons/StartMenuPrograms.png',
-                    items: [
-                        {
-                            name: 'Hyper Terminal',
-                            icon: '/images/xp/icons/HyperTerminal.png',
-                            path: ''
-                        },
-                        {
-                            name: 'Network Connections',
-                            icon: '/images/xp/icons/NetworkConnections.png',
-                            path: ''
-                        },
-                        {
-                            name: 'Network Setup Wizard',
-                            icon: '/images/xp/icons/NetworkSetup.png',
-                            path: ''
-                        },
-                        {
-                            name: 'New Connection Wizard',
-                            icon: '/images/xp/icons/NewNetworkConnection.png',
-                            path: ''
-                        },
-                        {
-                            name: 'Wireless Network Setup Wizard',
-                            icon: '/images/xp/icons/WirelessNetworkSetup.png',
-                            path: ''
-                        },
-                    ]
-                },
-                {
-                    name: 'Entertainment',
-                    icon: '/images/xp/icons/StartMenuPrograms.png',
-                    items: [
-                        {
-                            name: 'Sound Recorder',
-                            icon: '/images/xp/icons/Volume.png',
-                            path: ''
-                        },
-                        {
-                            name: 'Volume Control',
-                            icon: '/images/xp/icons/VolumeLevel.png',
-                            path: ''
-                        },
-                        {
-                            name: 'Windows Media Player',
-                            icon: '/images/xp/icons/WindowsMediaPlayer9.png',
-                            path: ''
-                        },
-                    ]
-                },
-                {
-                    name: 'System Tools',
-                    icon: '/images/xp/icons/StartMenuPrograms.png',
-                    items: [
-                        {
-                            name: 'Backup',
-                            icon: '/images/xp/icons/BackupWizard.png',
-                            path: ''
-                        },
-                        {
-                            name: 'Character Map',
-                            icon: '/images/xp/icons/Charmap.png',
-                            path: ''
-                        },
-                        {
-                            name: 'Disk Cleanup',
-                            icon: '/images/xp/icons/DiskCleanup.png',
-                            path: ''
-                        },
-                        {
-                            name: 'Disk Defragmenter',
-                            icon: '/images/xp/icons/DiskDefragmenter.png',
-                            path: ''
-                        },
-                        {
-                            name: 'Files and Settings Transfer Wizard',
-                            icon: '/images/xp/icons/FileandSettingsTransferWizard.png',
-                            path: ''
-                        },
-                        {
-                            name: 'Scheduled Tasks',
-                            icon: '/images/xp/icons/ScheduledTasks.png',
-                            path: ''
-                        },
-                        {
-                            name: 'Security Center',
-                            icon: '/images/xp/icons/SecurityCenter.png',
-                            path: ''
-                        },
-                        {
-                            name: 'System Information',
-                            icon: '/images/xp/icons/SystemInformation.png',
-                            path: ''
-                        },
-                        {
-                            name: 'System Restore',
-                            icon: '/images/xp/icons/SystemRestore.png',
-                            path: ''
-                        },
-                    ]
-                },
-                {
-                    name: 'Address Book',
-                    icon: '/images/xp/icons/AddressBook.png',
-                    path: ''
-                },
-                {
-                    name: 'Calculator',
-                    icon: '/images/xp/icons/Calculator.png',
-                    path: ''
-                },
-                {
-                    name: 'Command Prompt',
-                    icon: '/images/xp/icons/CommandPrompt.png',
-                    path: ''
-                },
-                {
-                    name: 'Notepad',
-                    icon: '/images/xp/icons/Notepad.png',
-                    path: ''
-                },
-                {
-                    name: 'Paint',
-                    icon: '/images/xp/icons/Paint.png',
-                    path: ''
-                },
-                {
-                    name: 'Program Compatibility Wizard',
-                    icon: '/images/xp/icons/HelpandSupport.png',
-                    path: ''
-                },
-                {
-                    name: 'Remote Desktop Connection',
-                    icon: '/images/xp/icons/RemoteDesktop.png',
-                    path: ''
-                },
-                {
-                    name: 'Synchronize',
-                    icon: '/images/xp/icons/Synchronize.png',
-                    path: ''
-                },
-                {
-                    name: 'Tour Windows Xp',
-                    icon: '/images/xp/icons/TourXP.png',
-                    path: ''
-                },
-                {
-                    name: 'Windows Explorer',
-                    icon: '/images/xp/icons/Explorer.png',
-                    path: ''
-                },
-                {
-                    name: 'Wordpad',
-                    icon: '/images/xp/icons/Wordpad.png',
-                    path: ''
-                },
-                
-            ]
-        },
-        {
-            name: 'Games',
-            top: '-300px',
-            icon: '/images/xp/icons/StartMenuPrograms.png',
-            items: [{"name":"Adventure Miner","icon":"/images/xp/icons/AdventureMiner.png","path":"./programs/webapp.svelte","webapp":{"background":"#111827","url":"https://www.crazygames.com/embed/adventure-miner","name":"Adventure Miner","icon":"/images/xp/icons/AdventureMiner.png"}},{"name":"Age of War","icon":"/images/xp/icons/AgeOfWar.png","path":"./programs/webapp.svelte","webapp":{"background":"#111827","url":"https://www.crazygames.com/embed/age-of-war","name":"Age of War","icon":"/images/xp/icons/AgeOfWar.png"}},{"name":"Army Warfare","icon":"/images/xp/icons/ArmyWarfare.png","path":"./programs/webapp.svelte","webapp":{"background":"#111827","url":"https://www.crazygames.com/embed/army-warfare","name":"Army Warfare","icon":"/images/xp/icons/ArmyWarfare.png"}},{"name":"Big Farm","icon":"/images/xp/icons/BigFarm.png","path":"./programs/webapp.svelte","webapp":{"background":"#111827","url":"https://www.crazygames.com/embed/goodgame-big-farm","name":"Big Farm","icon":"/images/xp/icons/BigFarm.png"}},{"name":"Bubble Pop","icon":"/images/xp/icons/BubblePop.png","path":"./programs/webapp.svelte","webapp":{"background":"#111827","url":"https://www.crazygames.com/embed/bubble-pop-classic","name":"Bubble Pop","icon":"/images/xp/icons/BubblePop.png"}},{"name":"Cursed Treasure","icon":"/images/xp/icons/CursedTreasure.png","path":"./programs/webapp.svelte","webapp":{"background":"#111827","url":"https://www.crazygames.com/embed/cursed-treasure-2","name":"Cursed Treasure","icon":"/images/xp/icons/CursedTreasure.png"}},{"name":"Day D Tower Rush","icon":"/images/xp/icons/DayD.png","path":"./programs/webapp.svelte","webapp":{"background":"#111827","url":"https://www.crazygames.com/embed/day-d-tower-rush","name":"Day D Tower Rush","icon":"/images/xp/icons/DayD.png"}},{"name":"DualForce Idle","icon":"/images/xp/icons/DualForceIdle.png","path":"./programs/webapp.svelte","webapp":{"background":"#111827","url":"https://www.crazygames.com/embed/dualforce-idle","name":"DualForce Idle","icon":"/images/xp/icons/DualForceIdle.png"}},{"name":"Empire","icon":"/images/xp/icons/Empire.png","path":"./programs/webapp.svelte","webapp":{"background":"#111827","url":"https://www.crazygames.com/embed/goodgame-empire","name":"Empire","icon":"/images/xp/icons/Empire.png"}},{"name":"Grand Prix","icon":"/images/xp/icons/GrandPrix.png","path":"./programs/webapp.svelte","webapp":{"background":"#111827","url":"https://www.crazygames.com/embed/crazy-grand-prix","name":"Grand Prix","icon":"/images/xp/icons/GrandPrix.png"}},{"name":"Highway Racer","icon":"/images/xp/icons/HighwayRacer.png","path":"./programs/webapp.svelte","webapp":{"background":"#111827","url":"https://www.crazygames.com/embed/highway-racer","name":"Highway Racer","icon":"/images/xp/icons/HighwayRacer.png"}},{"name":"Infiltrating the Airship","icon":"/images/xp/icons/Infiltrate.png","path":"./programs/webapp.svelte","webapp":{"background":"#111827","url":"https://www.crazygames.com/embed/infiltrating-the-airship","name":"Infiltrating the Airship","icon":"/images/xp/icons/Infiltrate.png"}},{"name":"MineCraft","icon":"/images/xp/icons/MineCraft.png","path":"./programs/webapp.svelte","webapp":{"background":"#111827","url":"https://www.crazygames.com/embed/mine-craft-io","name":"MineCraft","icon":"/images/xp/icons/MineCraft.png"}},{"name":"Minesweeper","icon":"/images/xp/icons/Minesweeper.png","path":"./programs/minesweeper.svelte","size":7860},{"name":"Santa Parkour","icon":"/images/xp/icons/SantaParkour.png","path":"./programs/webapp.svelte","webapp":{"background":"#111827","url":"https://www.crazygames.com/embed/santa-parkour","name":"Santa Parkour","icon":"/images/xp/icons/SantaParkour.png"}},{"name":"Skydom","icon":"/images/xp/icons/Skydom.png","path":"./programs/webapp.svelte","webapp":{"background":"#111827","url":"https://www.crazygames.com/embed/skydom","name":"Skydom","icon":"/images/xp/icons/Skydom.png"}},{"name":"Solitaire","icon":"/images/xp/icons/Solitaire.png","path":"./programs/webapp.svelte","webapp":{"background":"#111827","url":"https://www.crazygames.com/embed/solitaire-frvr","name":"Solitaire","icon":"/images/xp/icons/Solitaire.png"}},{"name":"Space Battle","icon":"/images/xp/icons/SpaceBattle.png","path":"./programs/webapp.svelte","webapp":{"background":"#111827","url":"https://www.crazygames.com/embed/space-battle","name":"Space Battle","icon":"/images/xp/icons/SpaceBattle.png"}},{"name":"StickWar","icon":"/images/xp/icons/StickWar.png","path":"./programs/webapp.svelte","webapp":{"background":"#111827","url":"https://www.crazygames.com/embed/stick-war","name":"StickWar","icon":"/images/xp/icons/StickWar.png"}},{"name":"Teacher Simulator","icon":"/images/xp/icons/TeacherSimulator.png","path":"./programs/webapp.svelte","webapp":{"background":"#111827","url":"https://www.crazygames.com/embed/teacher-simulator","name":"Teacher Simulator","icon":"/images/xp/icons/TeacherSimulator.png"}},{"name":"Train Master","icon":"/images/xp/icons/TrainMaster.png","path":"./programs/webapp.svelte","webapp":{"background":"#111827","url":"https://www.crazygames.com/embed/train-master","name":"Train Master","icon":"/images/xp/icons/TrainMaster.png"}}]
-        },
-        {
-            name: 'Startup',
-            icon: '/images/xp/icons/StartMenuPrograms.png',
-            items: []
-        },
         {
             name: 'Internet Explorer',
             icon: '/images/xp/icons/InternetExplorer6.png',
             path: './programs/internet_explorer.svelte',
-            font: 'bold'
         },
-        {
-            name: 'Microsoft Word 2003',
-            icon: '/images/xp/icons/MSWord.png',
-            path: './programs/microsoft_word.svelte',
-            font: 'bold'
-            
-        },
-        null,
         {
             name: 'Media Player Classic',
             icon: '/images/xp/icons/MPC.png',
             path: './programs/media_player_classic.svelte',
-            
         },
         {
-            name: 'Foxit Reader',
-            icon: '/images/xp/icons/FoxitReader.png',
-            path: './programs/foxit_reader.svelte',
-            
-        },
-        {
-            name: 'Flash Player',
-            icon: '/images/xp/icons/FlashPlayer.png',
-            path: './programs/flash_player.svelte',
-            
-        },
-        {
-            name: 'Python REPL',
-            icon: '/images/xp/icons/Python.png',
-            path: './programs/webapp.svelte',
-            "webapp": {
-                "background": "#000000",
-                "url": "https://pyodide.org/en/stable/console.html",
-                "name": "Python REPL",
-                "icon": "/images/xp/icons/Python.png"
-            },
-        },
-        {
-            name: 'Koodo Reader',
-            icon: '/images/xp/icons/Koodo.png',
-            path: './programs/koodo.svelte',
-            
-        },
-        {
-            name: 'Photon',
-            icon: '/images/xp/icons/Photon.png',
-            path: './programs/photon.svelte',
-            
-        },
-        {
-            name: 'Paint',
-            icon: '/images/xp/icons/Paint.png',
-            path: './programs/paint.svelte',
-            
-        },
-        {
-            name: 'Tour Windows XP',
-            icon: '/images/xp/icons/TourXP.png',
-            path: './programs/xp_tour.svelte',
-            
+            name: 'Notepad',
+            icon: '/images/xp/icons/Notepad.png',
+            path: './programs/notepad.svelte',
         },
     ]
 

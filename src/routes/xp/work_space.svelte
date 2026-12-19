@@ -44,16 +44,6 @@
                 return [...values, program];
             })
 
-        } else if(path == './programs/display_properties.svelte'){
-            const Program = (await import('./programs/display_properties.svelte')).default;
-            let program = mount(Program, {
-                target: node_ref,
-                props: {id: short.generate(), exec_path: path, get_self: () => program}
-            });
-            //add to program tray
-            // runningPrograms.update(values => {
-            //     return [...values, program];
-            // })
         } else if(path == './programs/internet_explorer.svelte'){
             let url = await get_url(fs_item);
             const Program = (await import('./programs/internet_explorer.svelte')).default;
@@ -61,39 +51,6 @@
                 target: node_ref,
                 props: {id: short.generate(), url, exec_path: path, get_self: () => program}
             });
-            //add to program tray
-            runningPrograms.update(values => {
-                return [...values, program];
-            })
-        } else if(path == './programs/xp_tour.svelte'){
-            const Program = (await import('./programs/xp_tour.svelte')).default;
-            let program = mount(Program, {
-                target: node_ref,
-                props: {id: short.generate(), parentNode: node_ref, exec_path: path, get_self: () => program}
-            });
-            
-            //add to program tray
-            runningPrograms.update(values => {
-                return [...values, program];
-            })
-        } else if(path == './programs/paint.svelte'){
-            const Program = (await import('./programs/paint.svelte')).default;
-            let program = mount(Program, {
-                target: node_ref,
-                props: {id: short.generate(), parentNode: node_ref, fs_item, exec_path: path, get_self: () => program}
-            });
-            
-            //add to program tray
-            runningPrograms.update(values => {
-                return [...values, program];
-            })
-        } else if(path == './programs/photon.svelte'){
-            const Program = (await import('./programs/photon.svelte')).default;
-            let program = mount(Program, {
-                target: node_ref,
-                props: {id: short.generate(), parentNode: node_ref, fs_item, exec_path: path, get_self: () => program}
-            });
-            
             //add to program tray
             runningPrograms.update(values => {
                 return [...values, program];
@@ -121,23 +78,7 @@
             runningPrograms.update(values => {
                 return [...values, program];
             })
-        }  else if(path == './programs/properties.svelte'){
-            const Program = (await import('./programs/properties.svelte')).default;
-            let program = mount(Program, {
-                target: node_ref,
-                props: {id: short.generate(), parentNode: node_ref, fs_item, exec_path: path, get_self: () => program}
-            });
-            if(fs_item) program.options = {...program.options, title: fs_item.name + ' Properties'}
-            
-        }  else if(path == './programs/disk_properties.svelte'){
-            const Program = (await import('./programs/disk_properties.svelte')).default;
-            let program = mount(Program, {
-                target: node_ref,
-                props: {id: short.generate(), parentNode: node_ref, fs_item, exec_path: path, get_self: () => program}
-            });
-            if(fs_item) program.options = {...program.options, title: fs_item.display_name + ' Properties'}
-            
-        }  else if(path == './programs/notepad.svelte'){
+        } else if(path == './programs/notepad.svelte'){
             const Program = (await import('./programs/notepad.svelte')).default;
             let program = mount(Program, {
                 target: node_ref,
@@ -149,73 +90,6 @@
                 return [...values, program];
             })
             
-        } else if(path == './programs/java.svelte'){
-            const Program = (await import('./programs/java.svelte')).default;
-            let program = mount(Program, {
-                target: node_ref,
-                props: {id: short.generate(), parentNode: node_ref, fs_item, exec_path: path, get_self: () => program}
-            });
-            if(fs_item) program.options = {...program.options, title: fs_item.display_name};
-            
-            //add to program tray
-            runningPrograms.update(values => {
-                return [...values, program];
-            })
-        } else if(path == './programs/foxit_reader.svelte'){
-            const Program = (await import('./programs/foxit_reader.svelte')).default;
-            let program = mount(Program, {
-                target: node_ref,
-                props: {id: short.generate(), parentNode: node_ref, fs_item, exec_path: path, get_self: () => program}
-            });
-            
-            //add to program tray
-            runningPrograms.update(values => {
-                return [...values, program];
-            })
-        } else if(path == './programs/microsoft_word.svelte'){
-            const Program = (await import('./programs/microsoft_word.svelte')).default;
-            let program = mount(Program, {
-                target: node_ref,
-                props: {id: short.generate(), parentNode: node_ref, fs_item, exec_path: path, get_self: () => program}
-            });
-            
-            //add to program tray
-            runningPrograms.update(values => {
-                return [...values, program];
-            })
-        } else if(path == './programs/koodo.svelte'){
-            const Program = (await import('./programs/koodo.svelte')).default;
-            let program = mount(Program, {
-                target: node_ref,
-                props: {id: short.generate(), parentNode: node_ref, fs_item, exec_path: path, get_self: () => program}
-            });
-            
-            //add to program tray
-            runningPrograms.update(values => {
-                return [...values, program];
-            })
-        } else if(path == './programs/winrar.svelte'){
-            const Program = (await import('./programs/winrar.svelte')).default;
-            let program = mount(Program, {
-                target: node_ref,
-                props: {id: short.generate(), parentNode: node_ref, fs_item, exec_path: path, get_self: () => program}
-            });
-            
-            //add to program tray
-            runningPrograms.update(values => {
-                return [...values, program];
-            })
-        } else if(path == './programs/zip.svelte'){
-            const Program = (await import('./programs/zip.svelte')).default;
-            let program = mount(Program, {
-                target: node_ref,
-                props: {id: short.generate(), parentNode: node_ref, fs_item, exec_path: path, get_self: () => program}
-            });
-            
-            //add to program tray
-            runningPrograms.update(values => {
-                return [...values, program];
-            })
         } else if(path == './programs/webapp.svelte'){
             const Program = (await import('./programs/webapp.svelte')).default;
             let program = mount(Program, {
@@ -234,24 +108,6 @@
                 props: {id: short.generate(), parentNode: node_ref, fs_item, exec_path: path, get_self: () => program}
             });
             
-            //add to program tray
-            runningPrograms.update(values => {
-                return [...values, program];
-            })
-        } else if(path == './programs/copier.svelte'){
-
-            const Program = (await import('./programs/copier.svelte')).default;
-            let program = mount(Program, {
-                target: node_ref,
-                props: {id: short.generate(), parentNode: node_ref, copying_obj, target_folder_id, exec_path: path, get_self: () => program}
-            });
-        } else if(path == './programs/app_installer.svelte'){
-
-            const Program = (await import('./programs/app_installer.svelte')).default;
-            let program = mount(Program, {
-                target: node_ref,
-                props: {id: short.generate(), parentNode: node_ref, copying_obj, target_folder_id, exec_path: path, get_self: () => program}
-            });
             //add to program tray
             runningPrograms.update(values => {
                 return [...values, program];

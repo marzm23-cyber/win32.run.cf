@@ -40,15 +40,6 @@
 
 <div class="system-tray shrink-0  max-w-[200px] h-full flex flex-row items-center justify-end">
     
-    <TrayIcon icon="/images/xp/icons/TourXP.png" tooltip_message="Take a tour of Windows XP"
-            on_click={() => {
-                console.log('tray icon click')
-                queueProgram.set({
-                    name: 'Microsoft Windows XP Tour',
-                    icon: '/images/xp/icons/TourXP.png',
-                    path: './programs/xp_tour.svelte'
-                })
-            }}></TrayIcon>
     <TrayIcon icon="/images/xp/icons/SecurityError.png"></TrayIcon>
     <TrayIcon icon="{$systemVolume > 0.03 ? '/images/xp/icons/Volume.png' : '/images/xp/icons/Mute.png'}" tooltip_message="Adjust volume" on_click={open_volume_adjust}></TrayIcon>
     <span class="text-slate-50 text-[11px] px-1">{time}</span>

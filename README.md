@@ -1,3 +1,7 @@
+# XP desktop site
+
+A stripped-down, read-only fork of [win32.run.cf](https://github.com/ducbao414/win32.run.cf) by ducbao414 (MIT licence, see LICENSE). The XP look, window frames, icons and program code are the original author's work; this fork cuts programs and adds content for Marcellus's site. The text below is the original README.
+
 # win32.run
 
 **Windows XP in the browser** — with a virtual file system, XP-style programs, Open/Save dialogs, third-party app support, and more.
