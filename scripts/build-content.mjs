@@ -21,6 +21,25 @@ const slugs = new Set();
 const noteFiles = [];
 
 function isUrl(s) { return /^https?:\/\//i.test(s); }
+
+// Reads width and height from a local JPEG or PNG so the plain pages can reserve space (no page jump while loading).
+function imageSize(file) {
+  try {
+    const b = fs.readFileSync(file);
+    if (b[0] === 0x89 && b[1] === 0x50) return { width: b.readUInt32BE(16), height: b.readUInt32BE(20) };
+    if (b[0] === 0xff && b[1] === 0xd8) {
+      let i = 2;
+      while (i < b.length) {
+        if (b[i] !== 0xff) { i++; continue; }
+        const m = b[i + 1];
+        if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return { height: b.readUInt16BE(i + 5), width: b.readUInt16BE(i + 7) };
+        i += 2 + b.readUInt16BE(i + 2);
+      }
+    }
+  } catch {}
+  return null;
+}
+
 function localUrl(src, where) {
   // src is "files/x.jpg" (inside static/) or a full https:// address
   if (!src) { fail(`${where}: this item has no "src". Add a path like files/photo.jpg or a full https:// link.`); return ''; }
@@ -115,6 +134,7 @@ function build(item, parentId, trail, top) {
     icon: iconOf(item, undefined, where) };
   if (item.poster) obj.poster = localUrl(item.poster, where + ' (poster)');
   if (item.alt) obj.alt = item.alt;
+  if (kind === 'image' && !isUrl(item.src || '')) { const d = imageSize(path.join(root, 'static', url.replace(/^\/+/, '').split('?')[0])); if (d) { item.width = d.width; item.height = d.height; } }
   add(obj, parentId);
 }
 
