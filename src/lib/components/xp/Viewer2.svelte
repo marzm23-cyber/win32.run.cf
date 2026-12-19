@@ -9,7 +9,6 @@
     const {click_outside, double_tap} = utils;
     import { createEventDispatcher, onMount, tick } from 'svelte';
     import short from 'short-uuid';
-    import {get, set} from 'idb-keyval';
     import { filter, map } from 'lodash';
     import Button from './Button.svelte';
     import Previewable from './Previewable.svelte';

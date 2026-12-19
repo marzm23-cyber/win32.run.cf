@@ -2,14 +2,11 @@
     import {onMount, createEventDispatcher, unmount} from 'svelte';
     import * as utils from '../../lib/utils';
     import { hardDrive } from '../../lib/store';
-    import {get, set} from 'idb-keyval';
     let dispatcher = createEventDispatcher();
 
     export let self;
 
     onMount(async () => {
-        await set('hard_drive', $hardDrive);
-        
         let shutdown_audio = new Audio('/audio/xp_shutdown.mp3');
         shutdown_audio.addEventListener('canplaythrough', (e) => {
             shutdown_audio.play();

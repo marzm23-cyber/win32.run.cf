@@ -1,21 +1,14 @@
 <svelte:options accessors={true} />
 
 <script>
-    import { unmount, mount } from 'svelte';
+    import { unmount } from "svelte";
     import Window from "../../../lib/components/xp/Window.svelte";
-    import {
-        runningPrograms,
-        systemVolume,
-        zIndex,
-        hardDrive,
-        queueProgram,
-    } from "../../../lib/store";
-    import * as utils from "../../../lib/utils";
+    import { runningPrograms } from "../../../lib/store";
     import Menu from "../../../lib/components/xp/Menu.svelte";
     import * as fs from "../../../lib/fs";
-    import short from "short-uuid";
     import DumbProgress from "../../../lib/components/xp/DumbProgress.svelte";
 
+    // Read-only Notepad: shows a text file in the XP Notepad frame. No editing, no saving.
     export let id;
     export let window;
     export let get_self = () => null;
@@ -23,24 +16,14 @@
     export let fs_item;
     export let exec_path;
 
-    let iframe;
-    let iframe_loaded = false;
-    let dirty = false;
     let default_title = "Notepad";
+    let text = "";
+    let loaded = false;
+    let wrap = true;
+    let textarea;
 
-    $: {
-        let title = "";
-        if (fs_item) {
-            title = fs_item.name;
-        } else {
-            title = default_title;
-        }
-        if (dirty) {
-            title += " *";
-        }
-        if (window) {
-            window.update_title(title);
-        }
+    $: if (window) {
+        window.update_title(fs_item ? fs_item.name : "Untitled - " + default_title);
     }
 
     export let options = {
@@ -51,357 +34,61 @@
         height: 500,
         icon: "/images/xp/icons/Notepad.png",
         id: id,
-        exec_path
+        exec_path,
     };
 
-    let menu = [
+    $: menu = [
         {
             name: "File",
-            items: [
-                //group of items
-                [{ name: "Open", action: open_file }],
-                [
-                    { name: "Save", action: save_file },
-                    { name: "Save As", action: save_file_as },
-                ],
-                [{ name: "Exit", action: destroy }],
-            ],
+            items: [[{ name: "Exit", action: destroy }]],
         },
         {
             name: "Edit",
-            items: [
-                [
-                    { name: "Undo", action: () => iframe.contentWindow.undo() },
-                    { name: "Redo", action: () => iframe.contentWindow.redo() },
-                ],
-                [
-                    { name: "Find", action: () => iframe.contentWindow.find() },
-                    {
-                        name: "Replace",
-                        action: () => iframe.contentWindow.replace(),
-                    },
-                ],
-                [
-                    {
-                        name: "Date/Time",
-                        action: () =>
-                            iframe.contentWindow.insert(
-                                new Date().toDateString()
-                            ),
-                    },
-                ],
-            ],
+            items: [[{ name: "Select All", action: () => textarea && textarea.select() }]],
         },
         {
             name: "Format",
-            items: [
-                [
-                    {
-                        name: "Word Wrap",
-                        action: () => iframe.contentWindow.toggle_wrap(),
-                    },
-                ],
-            ],
-        },
-        {
-            name: "View",
-            items: [[{ name: "Status Bar" }]],
-        },
-        {
-            name: "Help",
-            items: [
-                [
-                    { 
-                        name: "Help Topics", 
-                        action: () => {
-                            queueProgram.set({
-                                path: './programs/internet_explorer.svelte',
-                                fs_item: {url: 'https://en.wikipedia.org/wiki/Windows_Notepad'}
-                            })
-                        }
-                    }, 
-                    { 
-                        name: "About Notepad",
-                        action: () => {
-                            queueProgram.set({
-                                path: './programs/internet_explorer.svelte',
-                                fs_item: {url: 'https://en.wikipedia.org/wiki/Windows_Notepad'}
-                            })
-                        }
-                    }
-                ]
-            ],
+            items: [[{ name: wrap ? "\u2713 Word Wrap" : "Word Wrap", action: () => (wrap = !wrap) }]],
         },
     ];
 
-    let supported_types = [
-        { name: "Plain Text (.txt)", ext: ".txt" },
-        { name: "Web Page (.html)", ext: ".html" },
-        { name: "Markdown (.md)", ext: ".md" },
-        { name: "Javascript (.js)", ext: ".js" },
-        { name: "VBScript (.vbs)", ext: ".vbs" },
-    ];
-
-    async function open_file() {
-        let item = await pick_file({
-            filetypes_desc: "All Files",
-            filetypes: [],
-        });
-        if (fs_item || dirty) {
-            queueProgram.set({
-                path: "./programs/notepad.svelte",
-                fs_item: item,
-            });
-        } else {
-            fs_item = item;
-            let file = await fs.get_file(fs_item.id);
-            let text = await file.text();
-            iframe.contentWindow.set_content(text);
-            iframe.contentWindow.set_mode(fs_item.name);
+    async function load() {
+        if (fs_item) {
+            try {
+                let file = await fs.get_file(fs_item.id);
+                text = await file.text();
+            } catch (e) {
+                text = "";
+            }
         }
+        loaded = true;
     }
+    load();
 
     export async function destroy() {
-        if (dirty) {
-            let no_action = () => {
-                close_program();
-            };
-            let yes_action = async () => {
-                await save_file();
-                close_program();
-            };
-            confirm_exit({
-                node_ref: window.node_ref,
-                title: "Save Changes",
-                message:
-                    "Do you want to save the changes you've made before closing this document?",
-                yes_action,
-                no_action,
-            });
-        } else {
-            close_program();
-        }
-    }
-
-    function close_program() {
         runningPrograms.update((programs) => programs.filter((p) => p != get_self()));
         unmount(get_self());
     }
-
-    async function pick_file({ filetypes_desc, filetypes }) {
-        let selected_items = await pick_file_dialog({
-            node_ref: window.node_ref,
-            filetypes_desc,
-            filetypes,
-        });
-        let item = $hardDrive[selected_items[0]];
-        return item;
-    }
-
-    async function pick_file_dialog({ node_ref, filetypes_desc, filetypes }) {
-        return new Promise(async (resolve, reject) => {
-            const OpenModal = (
-                await import("../../../lib/components/xp/OpenModal.svelte")
-            ).default;
-            let modal;
-            modal = mount(OpenModal, {
-                target: node_ref,
-                props: { filetypes, filetypes_desc, get_self: () => modal, on_open: (items) => { resolve(items); unmount(modal); } },
-            });
-        });
-    }
-
-    async function save_file() {
-        if (fs_item != null) {
-            let content = iframe.contentWindow.get_content();
-            let file = new File([content], fs_item.name, {
-                type: utils.ext_to_mime(fs_item.ext),
-            });
-            fs.save_file(fs_item.id, file);
-            iframe.contentWindow.set_mode(fs_item.name);
-            window.show_toast({ message: "Changes Saved!", theme: "light" });
-        } else {
-            await save_file_as();
-        }
-        iframe.contentWindow.set_clean();
-        dirty = false;
-    }
-
-    async function save_file_as() {
-        console.log(fs_item);
-        let current_filetype = supported_types.find(
-            (el) => el.ext == fs_item?.ext
-        );
-        if (current_filetype == null) {
-            current_filetype = supported_types[0];
-        }
-
-        let { parent_id, filename, selected_filetype } =
-            await save_file_as_dialog({
-                id: fs_item?.parent,
-                node_ref: window.node_ref,
-                filetypes: supported_types,
-                current_filetype,
-            });
-        let mime = utils.ext_to_mime(selected_filetype.ext);
-        let content = iframe.contentWindow.get_content();
-        let file = new File([content], filename, { type: mime });
-        console.log(file);
-        let new_id = short.generate();
-        await fs.save_file_as(
-            filename,
-            selected_filetype.ext,
-            file,
-            parent_id,
-            new_id
-        );
-        if (fs_item == null) {
-            fs_item = $hardDrive[new_id];
-        }
-    }
-
-    async function save_file_as_dialog({
-        node_ref,
-        filetypes,
-        id,
-        current_filetype,
-    }) {
-        return new Promise(async (resolve, reject) => {
-            const SaveModal = (
-                await import("../../../lib/components/xp/SaveModal.svelte")
-            ).default;
-            let modal;
-            modal = mount(SaveModal, {
-                target: node_ref,
-                props: { filetypes, selected_filetype: current_filetype, id, get_self: () => modal, on_save: (data) => { resolve(data); unmount(modal); } },
-            });
-        });
-    }
-
-    async function confirm_exit({
-        node_ref,
-        title,
-        message,
-        icon,
-        yes_action,
-        no_action,
-    }) {
-        const Dialog = (
-            await import("../../../lib/components/xp/Dialog.svelte")
-        ).default;
-        let buttons = [
-            {
-                name: "Save",
-                action: () => {
-                    yes_action();
-                    dialog.destroy();
-                },
-                focus: true,
-            },
-            {
-                name: "Don't Save",
-                action: () => {
-                    no_action();
-                    dialog.destroy();
-                },
-            },
-            {
-                name: "Cancel",
-                action: () => {
-                    dialog.destroy();
-                },
-            },
-        ];
-        let dialog;
-        dialog = mount(Dialog, {
-            target: node_ref,
-            props: {
-                icon,
-                title,
-                message,
-                buttons,
-                button_align: "center",
-                get_self: () => dialog,
-            },
-        });
-    }
-
-    async function setup_notepad() {
-        console.log(iframe);
-        if (fs_item) {
-            let file = await fs.get_file(fs_item.id);
-            let text = await file.text();
-            iframe.contentWindow.set_content(text);
-            iframe.contentWindow.set_mode(fs_item.name);
-        } else {
-            iframe.contentWindow.set_content("");
-        }
-        iframe.contentWindow.dirty_state_changed = () => {
-            dirty = iframe.contentWindow.is_dirty();
-            console.log({ dirty });
-        };
-        iframe.contentWindow.editor_clicked = () => {
-            window.focus();
-        };
-        iframe.contentWindow.parent_key_event = on_key_pressed;
-        iframe_loaded = true;
-        setTimeout(() => {
-            iframe.contentWindow.editor.focus();
-        }, 500);
-    }
-
-    function on_key_pressed(e) {
-        if (window.z_index != $zIndex) return;
-        if (!(e.ctrlKey || e.metaKey)) return;
-
-        console.log("keyevent receive in notepad");
-
-        if (e.key == "s") {
-            e.preventDefault();
-            save_file();
-        } else if (e.key == "o") {
-            e.preventDefault();
-            open_file();
-        }
-    }
-    function on_window_focused() {
-        setTimeout(() => {
-            if (iframe) {
-                iframe.contentWindow.editor.focus();
-            }
-        }, 500);
-    }
 </script>
 
-<Window
-    {options}
-    bind:this={window}
-    on_click_close={destroy}
-    on_focused={on_window_focused}
->
+<Window {options} bind:this={window} on_click_close={destroy}>
     <div slot="content" class="absolute inset-1 top-0 flex flex-col bg-xp-yellow">
         <Menu {menu} />
-        <!-- svelte-ignore a11y-missing-attribute -->
-        <div
-            class="absolute inset-0 top-[25px] overflow-auto bg-slate-50 font-sans"
-        >
-            {#if !iframe_loaded}
-                <div
-                    class="absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 text-slate-500 text-sm p-2 rounded font-mono"
-                >
+        <div class="absolute inset-0 top-[25px] overflow-hidden bg-white">
+            {#if !loaded}
+                <div class="absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 p-2">
                     <DumbProgress style="width:150px;height:15px;" />
                 </div>
+            {:else}
+                <textarea
+                    bind:this={textarea}
+                    readonly
+                    spellcheck="false"
+                    value={text}
+                    class="w-full h-full resize-none outline-none border-0 p-1 bg-white text-black"
+                    style="font-family: 'Lucida Console', 'Courier New', monospace; font-size: 13px; white-space: {wrap ? 'pre-wrap' : 'pre'}; overflow: auto;"
+                ></textarea>
             {/if}
-
-            <iframe
-                bind:this={iframe}
-                src="/html/notepad/index.html"
-                class="w-full h-full {!iframe_loaded ? 'opacity-0' : ''}"
-                on:load={setup_notepad}
-                frameborder="0"
-            />
         </div>
     </div>
 </Window>
-
-<svelte:window on:keydown={on_key_pressed} />

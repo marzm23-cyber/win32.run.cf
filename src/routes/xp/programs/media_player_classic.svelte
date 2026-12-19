@@ -6,7 +6,6 @@
     import * as utils from '../../../lib/utils';
     import * as fs from '../../../lib/fs';
     import {tooltip} from '$lib/components/xp/tooltip.js';
-    import {get,set} from 'idb-keyval';
     import toWebVTT from 'srt-webvtt';
     import _ from 'lodash';
 
@@ -56,11 +55,7 @@
         await tick();
 
         let url;
-        if(item.storage_type == 'local'){
-            let file = await get(item.url);
-            url = URL.createObjectURL(file);
-
-        } else if(item.storage_type == 'remote'){
+        if(item.storage_type == 'remote'){
             url = item.url;
         }
         
