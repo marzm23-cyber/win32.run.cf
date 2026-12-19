@@ -3,7 +3,6 @@
     import { get as store_get } from 'svelte/store';
     import { bliss_wallpaper, wallpapers_folder } from '../../lib/system';
     import * as utils from '../../lib/utils';
-    import {get, set} from 'idb-keyval';
     import {onMount} from 'svelte';
 
 
@@ -16,9 +15,6 @@
 
         if(fs_item.storage_type == 'remote'){
             url = fs_item.url;
-        } else if (fs_item.storage_type == 'local'){
-            let file = await get(fs_item.url);
-            url = URL.createObjectURL(file);
         }
         
         await load_image_url(url);

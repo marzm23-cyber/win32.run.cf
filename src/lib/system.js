@@ -118,35 +118,10 @@ let image_viewer = {
   name: 'Image Viewer'
 }
 
-let paint_program = {
-  path: './programs/paint.svelte',
-  icon: '/images/xp/icons/Paint.png',
-  name: 'Paint'
-}
-let photon_program = {
-  path: './programs/photon.svelte',
-  icon: '/images/xp/icons/Photon.png',
-  name: 'Photon Editor'
-}
 let mpc_program = {
   path: './programs/media_player_classic.svelte',
   icon: '/images/xp/icons/MPC.png',
   name: 'Media Player Classic'
-}
-let foxit_reader_program = {
-  path: './programs/foxit_reader.svelte',
-  icon: '/images/xp/icons/PDF.png',
-  name: 'Foxit Reader'
-}
-let msword_program = {
-  path: './programs/microsoft_word.svelte',
-  icon: '/images/xp/icons/DOC.png',
-  name: 'Microsoft Word 2003'
-}
-let koodo_program = {
-  path: './programs/koodo.svelte',
-  icon: '/images/xp/icons/Koodo.png',
-  name: 'Koodo Reader'
 }
 let notepad_program = {
   path: './programs/notepad.svelte',
@@ -157,11 +132,6 @@ let ie_program = {
   path: './programs/internet_explorer.svelte',
   icon: '/images/xp/icons/InternetExplorer6.png',
   name: 'Microsoft Internet Explorer'
-}
-let winrar_program = {
-  path: './programs/winrar.svelte',
-  icon: '/images/xp/icons/RAR.png',
-  name: 'WinRAR'
 }
 
 let flash_player_program = {
@@ -174,32 +144,18 @@ export let doctypes = {
   '.wav': [mpc_program],
   '.mp4': [mpc_program],
   '.mp3': [mpc_program],
+  '.webm': [mpc_program],
   '.webp': [image_viewer],
-  '.bmp': [image_viewer, paint_program, photon_program],
-  '.png': [image_viewer, photon_program,paint_program],
-  '.jpg': [image_viewer, photon_program,paint_program ],
-  '.jpeg': [image_viewer, photon_program,paint_program],
+  '.bmp': [image_viewer],
+  '.png': [image_viewer],
+  '.jpg': [image_viewer],
+  '.jpeg': [image_viewer],
   '.gif': [image_viewer],
-  '.pdf': [foxit_reader_program,koodo_program],
-  '.docx': [msword_program,koodo_program],
-  '.epub': [koodo_program],
-  '.azw3': [koodo_program],
-  '.mobi': [koodo_program],
-  '.djvu': [koodo_program],
-  '.mht': [koodo_program],
-  '.rtf': [koodo_program],
-  '.fb2': [koodo_program],
-  '.cbr': [koodo_program],
-  '.cbz': [koodo_program],
-  '.html': [ie_program, koodo_program, notepad_program],
+  '.html': [ie_program, notepad_program],
   '.js': [notepad_program],
   '.vbs': [notepad_program],
   '.css': [notepad_program],
   '.txt': [notepad_program],
-  '.zip': [winrar_program],
-  '.rar': [winrar_program],
-  '.tar': [winrar_program],
-  '.7z': [winrar_program],
   '.swf': [flash_player_program]
 }
 

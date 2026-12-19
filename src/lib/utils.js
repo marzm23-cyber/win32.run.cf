@@ -108,15 +108,6 @@ export function parse_bool(value){
   }
 }
 
-export function is_installing_windows(){
-  let value = localStorage.getItem('is_installing_windows');
-  return parse_bool(value)
-}
-export function set_installing_windows(value){
-  value = parse_bool(value);
-  localStorage.setItem('is_installing_windows', value);
-}
-
 export function set_theme(theme='xp'){
   if(theme == 'xp'){
     document.querySelector('#theme').href = 'https://unpkg.com/xp.css';

@@ -3,7 +3,6 @@
     import WorkSpace from "./work_space.svelte";
     import ContextMenu from "../../lib/components/xp/ContextMenu.svelte";
     import axios from "axios";
-    import { get, set, keys } from "idb-keyval";
     import { onMount, onDestroy, createEventDispatcher } from "svelte";
     import {
         zIndex,
@@ -16,20 +15,7 @@
     import * as utils from "../../lib/utils";
     let dispatcher = createEventDispatcher();
 
-    let io_worker;
-
     let unsubscribers = [
-        hardDrive.subscribe(async (value) => {
-            clearInterval(io_worker);
-            io_worker = setTimeout(async () => {
-                console.log('update hardDrive');
-                await set("hard_drive", $hardDrive);
-            }, 1000);
-        }),
-        wallpaper.subscribe(async (value) => {
-            if (value == null) return;
-            await set("wallpaper", value);
-        }),
         queueCommand.subscribe((cmd) => {
             if (cmd != null && cmd != "") {
                 switch (cmd) {
@@ -55,13 +41,8 @@
     let show_welcome = true;
 
     onMount(async () => {
-        crtEffect.set(localStorage.getItem('crt_effect') === 'true');
-        unsubscribers.push(crtEffect.subscribe(v => localStorage.setItem('crt_effect', String(v))));
-
         //load other pure js lib
         loadjs([
-            "https://www.gstatic.com/charts/loader.js",
-            "/js/mammoth.browser.min.js",
             "https://unpkg.com/panzoom@9.4.0/dist/panzoom.min.js",
             "https://unpkg.com/@ruffle-rs/ruffle"
         ]);
@@ -71,7 +52,6 @@
         for (let fn of unsubscribers) {
             fn();
         }
-        clearInterval(io_worker);
     });
 </script>
 
