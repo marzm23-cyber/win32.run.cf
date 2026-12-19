@@ -155,3 +155,12 @@ thead th{height:16px;line-height:14px;padding:0 6px}
 .stars{letter-spacing:0;color:#777;font-size:10px}
 #browser{display:none}
 #browser.on{display:flex}
+
+/* ===== pass 4: tone and polish (defaults chosen without review; see PR notes) ===== */
+#app{background:var(--brush),linear-gradient(90deg,#b3b6ba,#cfd1d4 30%,#c6c8cc 70%,#adb0b4);
+  box-shadow:inset 0 0 0 1px #7d8085,inset 0 0 0 2px #e6e7e9,inset 0 -6px 8px -6px #0003}
+#body{box-shadow:0 1px #fff9,0 -1px #0002,inset 0 1px 2px #0003}
+.tbtn{box-shadow:0 1px 2px #0003,0 1px #fff7,inset 0 -2px 3px #9fa3a8aa}
+#lcd{box-shadow:inset 0 2px 4px #5d6544aa,0 1px #fffb}
+.sbtn{box-shadow:0 1px 1px #0002,0 1px #fff7}
+@media (prefers-reduced-motion:no-preference){.tbtn:active,.sbtn:active{filter:brightness(.9)}}
