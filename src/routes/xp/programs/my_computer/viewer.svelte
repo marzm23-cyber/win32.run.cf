@@ -8,9 +8,7 @@
     const {click_outside, long_press, double_tap} = utils;
     import { createEventDispatcher, tick, mount, unmount } from 'svelte';
     import short from 'short-uuid';
-    import {get, set} from 'idb-keyval';
     import { filter, map } from 'lodash';
-    import { parse_dir } from '../../../../lib/dir_parser';
     let dispatch = createEventDispatcher();
         import Previewable from '../../../../lib/components/xp/Previewable.svelte';
     import hash_sum from 'hash-sum';
@@ -66,7 +64,6 @@
         if(id != null && $hardDrive[id] == null){
             dispatch('open', {id: null});
         }
-        show_guide();
     }
 
     export let renaming = false;
@@ -131,7 +128,6 @@
         let originator = {item};
         originator.my_computer_instance = my_computer_instance;
         originator.open = (id) => {open(id)};
-        originator.rename = () => { rename() }
 
         contextMenu.set({x: ev.x, y: ev.y, type: 'FSItem', originator: originator});
     }
@@ -180,63 +176,14 @@
         
     }
 
-    function rename(){
-        renaming = true;
-        tick()
-        .then(() => {
-            let id = $selectingItems[0];
-            let el = document.querySelector(`div[fs-id="${id}"] textarea`);
-            let end_range = $hardDrive[id].basename.length;
-            if(el != null) el.setSelectionRange(0, end_range);
-        });
-    }
-
-
-
-    function end_renaming(e, item){
-        let name = utils.sanitize_filename(e.target.value);
-
-        let ext = utils.extname(name);
-        let seedname = utils.basename(name, ext);
-        let basename = seedname;
-
-        item.ext = ext.toLowerCase();
-
-        if(basename.trim() == ''){
-            renaming = false;
-            return;
-        }
-        
-        let parent_items_names = [
-            ...$hardDrive[item.parent].children.filter(el => el != item.id).map(el => $hardDrive[el].name),
-        ]
-        let appendix = 2;
-        while(parent_items_names.includes(basename + item.ext)){
-            basename = seedname + ' ' + appendix;
-            appendix++;
-        }
-        $hardDrive[item.id].basename = basename;
-        $hardDrive[item.id].ext = item.ext;
-        $hardDrive[item.id].name = basename + item.ext;
-        
-        renaming = false;
-    }
-
     function on_keydown(e){
         
         if(my_computer_instance?.window?.z_index != $zIndex) return;
-        if(renaming) return;
         if(id == null) return;
         console.log('keyevent in my computer');
 
         if(!(e.ctrlKey || e.metaKey)) return;
-        if(e.key == 'c'){
-            fs.copy();
-        } else if(e.key == 'x'){
-            fs.cut();
-        } else if(e.key == 'v'){
-            fs.paste(id);
-        } else if(e.key == 'a'){
+        if(e.key == 'a'){
             $selectingItems = items.map(el => el.id);
         } else if(e.key == 'ArrowUp'){
             e.preventDefault();
@@ -264,27 +211,6 @@
             return `url(/images/xp/icons/${icons[item.ext]})`
         }
         return null;
-    }
-
-    async function show_guide(){
-        let read_transfer_guide = await get('my_computer::read_transfer_guide');
-
-        if(!read_transfer_guide && id != null && window.innerWidth >= 640){
-            const Dialog = (await import('../../../../lib/components/xp/Dialog.svelte')).default;
-            let dialog;
-            let buttons = [{name: 'OK', action: () => dialog.destroy(), focus: true}]
-            dialog = mount(Dialog, {
-                target: my_computer_instance.window.node_ref,
-                props:{
-                    title: 'File Transfer',
-                    message: 'You can drag and drop files or folders from your computer into any folder here to copy them into Windows XP.',
-                    buttons,
-                    button_align: 'center',
-                    get_self: () => dialog,
-                }
-            });
-            set('my_computer::read_transfer_guide', true);
-        }
     }
 
 </script>
@@ -316,15 +242,6 @@
                         {$selectingItems?.includes(item.id) && is_focus ? 'bg-blue-600 text-slate-50' : ''}">
                         {item.name}
                     </p>
-                    {#if $selectingItems.includes(item.id) && renaming}
-                        <textarea
-                            autofocus
-                            on:keydown={e => e.key == 'Enter' && end_renaming(e, item)}
-                            on:blur={(e) => end_renaming(e, item)}
-                            class="absolute max-h-[40px] right-0 top-2 left-[50px] overflow-hidden 
-                            outline-none border border-slate-900 text-[11px] font-MSSS z-50 resize-none"
-                        >{item.name}</textarea>
-                    {/if}
                     
                 </div>
             {/each}

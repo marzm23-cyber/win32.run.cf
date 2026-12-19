@@ -4,7 +4,6 @@
     import * as utils from '../../utils';
     const {click_outside} = utils;
     import _ from 'lodash';
-    import {get, set} from 'idb-keyval';
     import { zIndex, runningPrograms } from '../../store';
 
     export let options = {};
@@ -24,25 +23,6 @@
     export let z_index = 0;
 
     onMount(async () => {
-        if(options.exec_path != null){
-            let rect = await get(options.exec_path);
-            if(rect){
-                rect = {top: rect.top, left: rect.left, width: rect.width, height: rect.height};
-                let workspace = document.querySelector('#work-space');
-                let nudge = calc_nudges(rect);
-                rect.top = rect.top + nudge.top;
-                rect.left = rect.left + nudge.left;
-
-                if(rect.left + rect.width <= workspace.offsetWidth
-                && rect.top + rect.height <= workspace.offsetHeight){
-                    options.top = rect.top;
-                    options.left = rect.left;
-                    options.width = rect.width;
-                    options.height = rect.height;
-                }
-            }
-        }
-
         if(options.top == null && options.left == null && window.innerWidth < 640 && options.mobile_maximize !== false){
             // mobile: open maximized when no saved position
             options.top = 0;
@@ -174,10 +154,6 @@
         node_ref.style.left = `${left}px`;
         node_ref.style.width = `${width}px`;
         node_ref.style.height = `${height}px`;
-        
-        if(options.exec_path){
-            set(options.exec_path, node_ref.getBoundingClientRect())
-        }
     }
 
     
@@ -187,11 +163,6 @@
             jQuery(node_ref).draggable({
                 containment: 'parent',
                 handle: '.titlebar',
-                stop: async () => {
-                    if(options.exec_path){
-                        await set(options.exec_path, node_ref.getBoundingClientRect())
-                    }
-                }
             })
         }
 
@@ -212,9 +183,6 @@
                     }
                 },
                 stop: async () => {
-                    if(options.exec_path){
-                        await set(options.exec_path, node_ref.getBoundingClientRect())
-                    }
                     let iframe = node_ref.querySelector('iframe');
                     if(iframe){
                         iframe.style.removeProperty('pointer-events');

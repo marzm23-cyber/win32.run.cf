@@ -2,7 +2,6 @@
     import Window from '../../../lib/components/xp/Window.svelte';
     import {onMount, tick, unmount } from 'svelte';
     import { runningPrograms,systemVolume, zIndex, hardDrive, queueProgram } from '../../../lib/store'
-    import {get,set} from 'idb-keyval';
     
     
 
@@ -59,9 +58,6 @@
 
         if(item.storage_type == 'remote'){
             url = item.url;
-        } else if (item.storage_type == 'local'){
-            let file = await get(item.url);
-            url = URL.createObjectURL(file);
         }
         img_node.src = url;
     }

@@ -64,30 +64,6 @@
                 }
             ]
         },
-        ...id ? [{
-            name: 'File and Folder Tasks',
-            items: [
-                {
-                    name: 'Make a new folder',
-                    icon: 'NewFolder.png',
-                    action: () => {
-                        if(id){
-                            fs.new_fs_item('folder', '', 'New Folder', id);
-                        }
-                    }
-                },
-                {
-                    name: 'Publish this folder to the Web',
-                    icon: 'Publishtoweb.png',
-                    action: () => {}
-                },
-                {
-                    name: 'Share this folder',
-                    icon: 'SharedFolder.png',
-                    action: () => {}
-                }
-            ]
-        }] : [],
         
     ]
 </script>

@@ -39,12 +39,11 @@
     let pending_fav_name = '';
 
     function load_favorites() {
-        try { favorites = JSON.parse(localStorage.getItem('ie_favorites') || '[]'); }
-        catch { favorites = []; }
+        favorites = []; // read-only site: favorites last until the page reloads
     }
 
     function save_favorites() {
-        localStorage.setItem('ie_favorites', JSON.stringify(favorites));
+        // nothing is saved
     }
 
     function start_add_favorite() {
