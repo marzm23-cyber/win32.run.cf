@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music Player</title>
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+<div id="app">
+  <header id="toolbar">
+    <div class="transport">
+      <button id="prev" class="tbtn" title="Previous" aria-label="Previous"><svg viewBox="0 0 20 20"><path d="M4 4h2v12H4zM17 4v12L7 10z"/></svg></button>
+      <button id="play" class="tbtn big" title="Play" aria-label="Play"><svg id="playicon" viewBox="0 0 20 20"><path d="M6 3l12 7-12 7z"/></svg></button>
+      <button id="next" class="tbtn" title="Next" aria-label="Next"><svg viewBox="0 0 20 20"><path d="M14 4h2v12h-2zM3 4l10 6-10 6z"/></svg></button>
+    </div>
+    <div class="volume">
+      <svg viewBox="0 0 20 20" class="vicon"><path d="M2 7h4l5-4v14l-5-4H2z"/></svg>
+      <input id="vol" type="range" min="0" max="100" value="70" aria-label="Volume">
+      <svg viewBox="0 0 20 20" class="vicon"><path d="M2 7h4l5-4v14l-5-4H2z"/><path d="M13 6q3 4 0 8M15 4q5 6 0 12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    </div>
+    <div id="lcd">
+      <div class="lcd-art"><canvas id="lcdart" width="40" height="40"></canvas></div>
+      <div class="lcd-main">
+        <div id="lcdtitle">Music Player</div>
+        <div id="lcdsub">Choose a song to begin</div>
+        <div class="lcd-time"><span id="tcur">0:00</span><div id="seek"><div id="seekfill"></div><div id="seekknob"></div></div><span id="trem">-0:00</span></div>
+      </div>
+    </div>
+    <div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search"></div>
+  </header>
+
+  <div id="body">
+    <aside id="source">
+      <div class="src-head">SOURCE</div>
+      <ul id="sources"></ul>
+      <div id="artwrap"><canvas id="bigart" width="180" height="180"></canvas></div>
+    </aside>
+    <main id="main">
+      <div id="browser">
+        <div class="bcol"><div class="bhead">Genre</div><ul id="bgenre"></ul></div>
+        <div class="bcol"><div class="bhead">Artist</div><ul id="bartist"></ul></div>
+        <div class="bcol"><div class="bhead">Album</div><ul id="balbum"></ul></div>
+      </div>
+      <div id="tablewrap">
+        <table id="songs">
+          <thead><tr>
+            <th data-k="idx" class="c-idx"></th>
+            <th data-k="title">Song Name</th>
+            <th data-k="time" class="c-time">Time</th>
+            <th data-k="artist">Artist</th>
+            <th data-k="albumName">Album</th>
+            <th data-k="genre">Genre</th>
+            <th data-k="rating" class="c-rate">My Rating</th>
+            <th data-k="plays" class="c-plays">Play Count</th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+  <footer id="status">
+    <button id="shuffle" class="sbtn" title="Shuffle" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M2 5h3l8 10h4M2 15h3l2-2.5M10 7.5L13 5h4M15 3l3 2-3 2M15 13l3 2-3 2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    <button id="repeat" class="sbtn" title="Repeat" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M4 9V7a2 2 0 012-2h9M16 11v2a2 2 0 01-2 2H5M13 2l3 3-3 3M7 12l-3 3 3 3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    <div id="count">0 songs</div>
+    <div class="note">Placeholder tracks</div>
+  </footer>
+</div>
+<audio id="audio" preload="auto"></audio>
+<script src="tracks.js"></script>
+<script src="player.js"></script>
+</body>
+</html>
