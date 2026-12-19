@@ -27,12 +27,13 @@
         <div class="lcd-time"><span id="tcur">0:00</span><div id="seek"><div id="seekfill"></div><div id="seekknob"></div></div><span id="trem">-0:00</span></div>
       </div>
     </div>
-    <div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search"></div>
+    <div class="search"><div class="pill"><svg viewBox="0 0 20 20" class="mag"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12l6 6" stroke="currentColor" stroke-width="2.4"/></svg><input id="q" type="search" aria-label="Search"></div><div class="lbl">Search</div></div>
+    <div class="browsebtn"><button id="browse" class="tbtn big round" title="Show/Hide Browser" aria-label="Browse"><svg viewBox="0 0 20 20"><path d="M1 10q9-9 18 0q-9 9-18 0z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="3.2"/></svg></button><div class="lbl">Browse</div></div>
   </header>
 
   <div id="body">
     <aside id="source">
-      <div class="src-head">SOURCE</div>
+      <div class="src-head">Source</div>
       <ul id="sources"></ul>
       <div id="artwrap"><canvas id="bigart" width="180" height="180"></canvas></div>
     </aside>
@@ -60,10 +61,11 @@
     </main>
   </div>
   <footer id="status">
+    <button id="addpl" class="sbtn" title="Add playlist" aria-label="Add playlist"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2.4" fill="none"/></svg></button>
     <button id="shuffle" class="sbtn" title="Shuffle" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M2 5h3l8 10h4M2 15h3l2-2.5M10 7.5L13 5h4M15 3l3 2-3 2M15 13l3 2-3 2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
     <button id="repeat" class="sbtn" title="Repeat" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M4 9V7a2 2 0 012-2h9M16 11v2a2 2 0 01-2 2H5M13 2l3 3-3 3M7 12l-3 3 3 3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    <button id="artbtn" class="sbtn" title="Show/Hide Song Artwork" aria-pressed="true"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 15l4-5 3 3 2-2 3 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
     <div id="count">0 songs</div>
-    <div class="note">Placeholder tracks</div>
   </footer>
 </div>
 <audio id="audio" preload="auto"></audio>

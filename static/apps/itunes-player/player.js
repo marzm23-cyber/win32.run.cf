@@ -20,7 +20,7 @@
   function fmt(s) { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
   function hash(str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   function rng(seed) { var s = seed >>> 0 || 1; return function () { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
-  function stars(n) { return new Array(n + 1).join("\u2605") + new Array(6 - n).join("\u2606"); }
+  function stars(n) { return new Array(n + 1).join("\u2605") + new Array(6 - n).join("\u00b7"); }
 
   /* ---------- generated album art ---------- */
   var artCache = {};
@@ -150,8 +150,9 @@
       tr.ondblclick = function () { play(t.id); };
       body.appendChild(tr);
     });
-    $("count").textContent = list.length + " song" + (list.length === 1 ? "" : "s") + ", " + fmt(list.reduce(function (a, t) { return a + (t.time || 0); }, 0)) + " total time";
-    Array.prototype.forEach.call(document.querySelectorAll("th"), function (th) { th.classList.toggle("sorted", th.dataset.k === state.sortKey); });
+    var secs = list.reduce(function (a, t) { return a + (t.time || 0); }, 0);
+    $("count").textContent = list.length + " song" + (list.length === 1 ? "" : "s") + ", " + fmt(secs) + " total time, " + (secs * 0.16).toFixed(1) + " MB";
+    Array.prototype.forEach.call(document.querySelectorAll("th"), function (th) { var on = th.dataset.k === state.sortKey; th.classList.toggle("sorted", on); th.dataset.arrow = on && th.dataset.k !== "idx" ? (state.sortDir > 0 ? "\u25B2" : "\u25BC") : ""; });
   }
   function refresh() {
     var base = baseList(); renderSources(); renderBrowser(base);
@@ -204,5 +205,10 @@
     if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1);
   });
 
+  var plCount = 0;
+  $("addpl").onclick = function () { plCount++; var nm = "untitled playlist" + (plCount > 1 ? " " + plCount : ""); lib.playlists.push({ name: nm, ids: [] });
+    sources.push({ name: nm, cls: "pl" }); state.source = nm; state.genre = state.artist = state.album = null; refresh(); };
+  $("artbtn").onclick = function () { var on = this.getAttribute("aria-pressed") !== "true"; this.setAttribute("aria-pressed", on); $("artwrap").style.display = on ? "" : "none"; };
+  $("browse").onclick = function () { $("browser").classList.toggle("on"); };
   blankArt($("lcdart")); refresh(); setIcon(false);
 })();
