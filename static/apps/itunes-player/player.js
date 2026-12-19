@@ -253,8 +253,15 @@
   $("lcdleft").onclick = function () { lcdMode = (lcdMode + 1) % 3; lcdText(); };
   $("lcdsub").onclick = function () { showRemain = !showRemain; lcdText(); };
   $("seek").onclick = function (e) { var r = this.getBoundingClientRect(); if (audio.duration) audio.currentTime = (e.clientX - r.left) / r.width * audio.duration; };
-  $("vol").oninput = function () { audio.volume = this.value / 100; save(); };
-  if (saved.vol != null) $("vol").value = saved.vol; audio.volume = $("vol").value / 100;
+  /* Inside the desktop, the taskbar's volume control scales ours (it sends a message to this page). */
+  var systemVol = 1;
+  function applyVol() { audio.volume = Math.max(0, Math.min(1, $("vol").value / 100 * systemVol)); }
+  $("vol").oninput = function () { applyVol(); save(); };
+  if (saved.vol != null) $("vol").value = saved.vol; applyVol();
+  window.addEventListener("message", function (e) {
+    if (e.origin !== location.origin || !e.data || e.data.type !== "music:system-volume") return;
+    var v = +e.data.value; if (isFinite(v)) { systemVol = v; applyVol(); }
+  });
   function toggle(id, key) { var b = $(id); b.onclick = function () { state[key] = !state[key]; b.setAttribute("aria-pressed", state[key]); }; }
   toggle("shuffle", "shuffle"); toggle("repeat", "repeat");
   $("q").oninput = function () { state.q = this.value; refresh(); };
@@ -288,6 +295,6 @@
   };
   $("artbtn").onclick = function () { var on = this.getAttribute("aria-pressed") !== "true"; this.setAttribute("aria-pressed", on); $("artwrap").style.display = on ? "" : "none"; };
   $("browse").onclick = function () { $("browser").classList.toggle("on"); };
-  if (/[?&]chrome=0/.test(location.search)) document.body.classList.add("nochrome");
+  if (/[?&](chrome=0|embed=1)/.test(location.search)) document.body.classList.add("nochrome");
   $("lcd").classList.add("idle"); refresh(); setIcon(false);
 })();
