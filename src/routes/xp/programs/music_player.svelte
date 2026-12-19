@@ -1,0 +1,70 @@
+<script>
+    // Music: the brushed-metal player from static/apps/itunes-player, shown inside a desktop window.
+    // The player is a self-contained page; this file only gives it a window and passes the system volume in.
+    import Window from '../../../lib/components/xp/Window.svelte';
+    import { runningPrograms, systemVolume, zIndex } from '../../../lib/store';
+    import DumbProgress from '../../../lib/components/xp/DumbProgress.svelte';
+    import { unmount } from 'svelte';
+
+    export let id;
+    export let window;
+    export let get_self = () => null;
+    export let parentNode;
+    export let exec_path;
+
+    const src = '/apps/itunes-player/index.html?embed=1';
+    let iframe;
+    let loaded = false;
+
+    let ws = document.querySelector('#work-space');
+    let ws_size = { width: ws.offsetWidth, height: ws.offsetHeight };
+
+    export let options = {
+        title: 'Music',
+        min_width: Math.min(660, ws_size.width - 10),
+        min_height: Math.min(360, ws_size.height - 10),
+        width: Math.min(900, ws_size.width - 20),
+        height: Math.min(600, ws_size.height - 20),
+        icon: '/images/xp/icons/MusicPlayer.png',
+        id: id,
+        exec_path
+    };
+
+    function send_volume(v) {
+        if (iframe && loaded) iframe.contentWindow.postMessage({ type: 'music:system-volume', value: v }, location.origin);
+    }
+    $: send_volume($systemVolume);
+
+    function on_load() {
+        loaded = true;
+        send_volume($systemVolume);
+    }
+
+    function on_window_focused() {
+        setTimeout(() => { if (iframe) iframe.contentWindow.focus(); }, 100);
+    }
+
+    export async function destroy() {
+        // removing the frame stops the music
+        runningPrograms.update(programs => programs.filter(p => p != get_self()));
+        unmount(get_self());
+    }
+</script>
+
+<Window options={options} bind:this={window} on_click_close={destroy} on_focused={on_window_focused}>
+    <div slot="content" class="absolute inset-0.5 top-0 flex flex-col" style="background:#cfcfcf">
+        {#if !loaded}
+        <div class="absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2">
+            <DumbProgress style="width:150px;height:15px;"></DumbProgress>
+        </div>
+        {/if}
+        <iframe
+            title="Music"
+            class="w-full h-full {!loaded ? 'invisible' : ''} {window?.z_index == $zIndex ? 'pointer-events-auto' : 'pointer-events-none'}"
+            bind:this={iframe} {src} frameborder="0" allow="autoplay"
+            on:load={on_load}>
+        </iframe>
+    </div>
+</Window>
+
+<svelte:options accessors={true}></svelte:options>
