@@ -248,14 +248,7 @@
     async function on_drop(e){
         e.preventDefault();
         if(id == null) return;
-        
-        let copying_obj = await parse_dir(e);
-        queueProgram.set({
-            path: './programs/copier.svelte',
-            copying_obj,
-            target_folder_id: id
-        })
-
+        // read-only site: dropping files does nothing
     }
     
 

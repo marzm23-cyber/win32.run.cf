@@ -128,18 +128,6 @@ export let make = ({type, originator}) => {
 
                     ]
                 }
-            ],
-            [
-                {
-                    name: 'Properties',
-                    action: () => {
-                        queueProgram.set({
-                            name: 'Display Properties',
-                            icon: 'DisplayProperties.png',
-                            path: './programs/display_properties.svelte'
-                        })
-                    }
-                }
             ]
         ]
     }

@@ -133,26 +133,6 @@ export let make = ({type, originator}) => {
                         ]
                     }
                 ] : []
-            ],
-            [
-                {
-                    name: 'Properties',
-                    action: () => {
-                        let fs_item = get(hardDrive)[originator.id];
-                        if(fs_item.type == 'drive' || fs_item.type == 'removable_storage'){
-                            queueProgram.set({
-                                path: './programs/disk_properties.svelte',
-                                fs_item
-                            })
-                        } else {
-                            queueProgram.set({
-                                path: './programs/properties.svelte',
-                                fs_item
-                            })
-                        }
-                        
-                    }
-                }
             ]
         ]
     }

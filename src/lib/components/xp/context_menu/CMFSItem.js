@@ -55,32 +55,6 @@ export let make = ({type, originator}) => {
                 ] : []
             ],
             [
-                ...archive_exts.includes(originator.item.ext) && originator.item.parent != recycle_bin_id ? [
-                    {
-                        name: 'Extract here...',
-                        icon: '/images/xp/icons/RAR.png',
-                        action: () => {
-                            queueProgram.set({
-                                path: './programs/winrar.svelte',
-                                fs_item: originator.item
-                            })
-                        }
-                    }
-                ] : [],
-                ...['file', 'folder'].includes(originator.item.type) && originator.item.parent != recycle_bin_id ? [
-                    {
-                        name: 'Add to archive...',
-                        icon: '/images/xp/icons/RAR.png',
-                        action: () => {
-                            queueProgram.set({
-                                path: './programs/zip.svelte',
-                                fs_item: originator.item
-                            })
-                        }
-                    }
-                ] : []
-            ],
-            [
                 ...originator.item.parent != recycle_bin_id ? [
                     {
                         name: 'Send To',
@@ -97,16 +71,6 @@ export let make = ({type, originator}) => {
                                     FileSaver.saveAs(download);
                                 }
                             }] : [],
-                            {
-                                name: 'Compressed (Zipped) Folder',
-                                icon: '/images/xp/icons/Zipfolder.png',
-                                action: () => {
-                                    queueProgram.set({
-                                        path: './programs/zip.svelte',
-                                        fs_item: originator.item
-                                    })
-                                }
-                            },
                             {
                                 name: 'Desktop (create shortcut)',
                                 icon: '/images/xp/icons/Desktop.png'
@@ -210,25 +174,6 @@ export let make = ({type, originator}) => {
                         }
                     }
                 ]
-            ],
-            [
-                {
-                    name: 'Properties',
-                    action: () => {
-                        if(originator.item.type == 'drive' || originator.item.type == 'removable_storage'){
-                            queueProgram.set({
-                                path: './programs/disk_properties.svelte',
-                                fs_item: originator.item
-                            })
-                        } else {
-                            queueProgram.set({
-                                path: './programs/properties.svelte',
-                                fs_item: originator.item
-                            })
-                        }
-                        
-                    }
-                }
             ]
         ]
     }
