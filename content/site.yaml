@@ -3,8 +3,10 @@
 # Steps and examples are in content/README.md.
 
 site:
+  url: https://example.com                    # your real web address (used in the sitemap and share tags)
   title: Your Name
   description: One sentence about you and your work.
+  share_image: images/share.png               # picture shown when the site is shared (1200x630 is ideal)
   portfolio_url: https://example.cargo.site   # where phones and the "Plain site" link go (used in later jobs)
 
 desktop:

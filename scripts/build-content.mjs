@@ -134,6 +134,7 @@ for (const [rel, text] of noteFiles) {
   fs.writeFileSync(full, text);
 }
 fs.writeFileSync(path.join(root, 'static/json/hard_drive.json'), JSON.stringify(drive, null, 2));
-fs.mkdirSync(path.join(root, 'static/generated'), { recursive: true });
-fs.writeFileSync(path.join(root, 'static/generated/site.json'), JSON.stringify({ site: Array.isArray(site) ? {} : site.site || {}, desktop: entries }, null, 2));
+// The same content as plain data, for the search-engine pages (/work, sitemap, tags).
+fs.mkdirSync(path.join(root, 'src/lib/generated'), { recursive: true });
+fs.writeFileSync(path.join(root, 'src/lib/generated/site.json'), JSON.stringify({ site: Array.isArray(site) ? {} : site.site || {}, desktop: entries }, null, 2));
 console.log(`content: built ${Object.keys(drive).length} items from content/site.yaml`);
