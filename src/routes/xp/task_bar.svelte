@@ -18,7 +18,7 @@
     style="padding-bottom: env(safe-area-inset-bottom)">
     <div class="h-[30px] relative flex flex-row items-center bg-[linear-gradient(var(--xp-gradient))]">
         <StartMenu />
-        <div id="start-menu-btn" class="w-[100px] h-full bg-[url(/images/xp/start_btn_normal.png)] bg-cover hover:brightness-110 shrink-0"
+        <div id="start-menu-btn" class="w-[100px] h-full bg-[url(/theme/start-button.png)] bg-cover hover:brightness-110 shrink-0"
             on:click={start_menu}>
         </div>
 

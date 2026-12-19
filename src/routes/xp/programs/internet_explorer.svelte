@@ -135,10 +135,10 @@
         // Update window title (works for same-origin pages only)
         try {
             const t = iframe?.contentDocument?.title;
-            if (t) options = { ...options, title: t + ' - Microsoft Internet Explorer' };
-            else options = { ...options, title: 'Microsoft Internet Explorer' };
+            if (t) options = { ...options, title: t + ' - Browser' };
+            else options = { ...options, title: 'Browser' };
         } catch {
-            options = { ...options, title: 'Microsoft Internet Explorer' };
+            options = { ...options, title: 'Browser' };
         }
     }
 
@@ -190,12 +190,12 @@
     let ws_size = { width: document.querySelector('#work-space').offsetWidth, height: document.querySelector('#work-space').offsetHeight };
 
     export let options = {
-        title: 'Microsoft Internet Explorer',
+        title: 'Browser',
         min_width: 500,
         min_height: 400,
         width: Math.min(ws_size.width - 20, (ws_size.height - 20) * 1.6),
         height: Math.min(ws_size.height - 20),
-        icon: '/images/xp/icons/InternetExplorer6.png',
+        icon: '/theme/icons/browser.png',
         id: id,
         exec_path
     };
@@ -243,7 +243,7 @@
         {
             name: 'Help',
             items: [
-                [{ name: 'About Internet Explorer', disabled: true, action: () => {} }]
+                [{ name: 'About Browser', disabled: true, action: () => {} }]
             ]
         }
     ];
@@ -258,7 +258,7 @@
         <div class="shrink-0 w-full border-b border-stone-300 flex flex-row items-center justify-between">
             <Menu menu={menu}></Menu>
             <div class="w-[40px] h-full bg-slate-50 flex items-center justify-center overflow-hidden">
-                <div class="w-[20px] h-[20px] bg-[url(/images/xp/icons/InternetExplorer6.png)] bg-contain bg-center bg-no-repeat">
+                <div class="w-[20px] h-[20px] bg-[url(/theme/icons/browser.png)] bg-contain bg-center bg-no-repeat">
                 </div>
             </div>
         </div>
@@ -275,7 +275,7 @@
                 on_click={stop} disabled={!loading} tooltip_message="Stop"></RButton>
             <RButton icon="/images/xp/icons/IERefresh.png" title="Refresh"
                 on_click={refresh} tooltip_message="Refresh (F5)"></RButton>
-            <RButton icon="/images/xp/icons/IEHome.png" title="Home"
+            <RButton icon="/theme/icons/browser-home.png" title="Home"
                 on_click={go_home} tooltip_message="Home"></RButton>
 
             <div class="w-[1px] h-[30px] mx-1 border-l border-stone-300"></div>

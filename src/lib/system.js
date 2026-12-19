@@ -1,75 +1,9 @@
 export let default_wallpapers = [
     {
-      "name": "Ascent",
+      "name": "Wallpaper",
       "type": "remote",
-      "path": "/images/xp/Ascent.jpg",
-      "css": "url(/images/xp/Ascent.jpg)"
-    },
-    {
-      "name": "Autumn",
-      "type": "remote",
-      "path": "/images/xp/Autumn.jpg",
-      "css": "url(/images/xp/Autumn.jpg)"
-    },
-    {
-      "name": "Azul",
-      "type": "remote",
-      "path": "/images/xp/Azul.jpg",
-      "css": "url(/images/xp/Azul.jpg)"
-    },
-    {
-      "name": "Bliss",
-      "type": "remote",
-      "path": "/images/xp/Bliss.jpg",
-      "css": "url(/images/xp/Bliss.jpg)"
-    },
-    {
-      "name": "Follow",
-      "type": "remote",
-      "path": "/images/xp/Follow.jpg",
-      "css": "url(/images/xp/Follow.jpg)"
-    },
-    {
-      "name": "Friend",
-      "type": "remote",
-      "path": "/images/xp/Friend.jpg",
-      "css": "url(/images/xp/Friend.jpg)"
-    },
-    {
-      "name": "Moon flower",
-      "type": "remote",
-      "path": "/images/xp/Moonflower.jpg",
-      "css": "url(/images/xp/Moonflower.jpg)"
-    },
-    {
-      "name": "Radiance",
-      "type": "remote",
-      "path": "/images/xp/Radiance.jpg",
-      "css": "url(/images/xp/Radiance.jpg)"
-    },
-    {
-      "name": "Red moon desert",
-      "type": "remote",
-      "path": "/images/xp/Redmoondesert.jpg",
-      "css": "url(/images/xp/Redmoondesert.jpg)"
-    },
-    {
-      "name": "Tulips",
-      "type": "remote",
-      "path": "/images/xp/Tulips.jpg",
-      "css": "url(/images/xp/Tulips.jpg)"
-    },
-    {
-      "name": "Vortec space",
-      "type": "remote",
-      "path": "/images/xp/Vortecspace.jpg",
-      "css": "url(/images/xp/Vortecspace.jpg)"
-    },
-    {
-      "name": "Wind",
-      "type": "remote",
-      "path": "/images/xp/Wind.jpg",
-      "css": "url(/images/xp/Wind.jpg)"
+      "path": "/theme/wallpaper.jpg",
+      "css": "url(/theme/wallpaper.jpg)"
     }
 ];
 
@@ -120,24 +54,24 @@ let image_viewer = {
 
 let mpc_program = {
   path: './programs/media_player_classic.svelte',
-  icon: '/images/xp/icons/MPC.png',
-  name: 'Media Player Classic'
+  icon: '/theme/icons/player.png',
+  name: 'Player'
 }
 let notepad_program = {
   path: './programs/notepad.svelte',
-  icon: '/images/xp/icons/Notepad.png',
-  name: 'Notepad'
+  icon: '/theme/icons/notes.png',
+  name: 'Notes'
 }
 let ie_program = {
   path: './programs/internet_explorer.svelte',
-  icon: '/images/xp/icons/InternetExplorer6.png',
-  name: 'Microsoft Internet Explorer'
+  icon: '/theme/icons/browser.png',
+  name: 'Browser'
 }
 
 let flash_player_program = {
   path: './programs/flash_player.svelte',
-  icon: '/images/xp/icons/FlashPlayer.png',
-  name: 'Flash Player'
+  icon: '/theme/icons/flash.png',
+  name: 'Flash'
 }
 
 export let doctypes = {
@@ -160,11 +94,11 @@ export let doctypes = {
 }
 
 export let icons = {
-  '.mp3': 'MPC_audio.png',
-  '.wav': 'MPC_audio.png',
-  '.mp4': 'MPC_video.png',
-  '.ogg': 'MPC_video.png',
-  '.webm': 'MPC_video.png',
+  '.mp3': '../../../theme/icons/player-audio.png',
+  '.wav': '../../../theme/icons/player-audio.png',
+  '.mp4': '../../../theme/icons/player-video.png',
+  '.ogg': '../../../theme/icons/player-video.png',
+  '.webm': '../../../theme/icons/player-video.png',
   '.exe': 'ApplicationWindow.png',
   '.xml': 'XML.png',
   '.dll': 'DLL.png',
@@ -195,7 +129,7 @@ export let icons = {
   '.srt': 'SUB.png',
   '.vtt': 'SUB.png',
   '.gif': 'GIF.png',
-  '.swf': 'SWF.png'
+  '.swf': '../../../theme/icons/flash-file.png'
 }
 
 export let archive_exts = ['.rar', '.zip', '.7z', '.tar']

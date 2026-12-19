@@ -45,7 +45,7 @@
         min_height: 300,
         width: 600,
         height: 400,
-        icon: '/images/xp/icons/WindowsPictureandFaxViewer.png',
+        icon: '/theme/icons/viewer.png',
         id: id,
         exec_path
     };

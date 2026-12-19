@@ -53,12 +53,12 @@
     }
 
     export let options = {
-        title: fs_item == null ? 'Flash Player' : fs_item.name,
+        title: fs_item == null ? 'Flash' : fs_item.name,
         min_width: 300,
         min_height: 200,
         width: 600,
         height: 400,
-        icon: '/images/xp/icons/FlashPlayer.png',
+        icon: '/theme/icons/flash.png',
         id: id,
         exec_path
     };
@@ -99,7 +99,7 @@
         <div bind:this={swf_node} class="absolute inset-0"></div>
         {:else}
         <div class="my-4 p-2 font-Trebuchet">
-            <p >You can run flash .swf files on this version of Windows XP. Thanks to 
+            <p >You can run flash .swf files on this site. Thanks to 
                 <a class="text-blue-600 cursor-pointer" on:click={() => open_link('https://ruffle.rs/')}>
                     Ruffle.
                 </a>

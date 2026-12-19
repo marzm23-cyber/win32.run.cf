@@ -170,7 +170,7 @@
                 ],
                 [
                     {
-                        name: 'About Windows',
+                        name: 'About',
                         action: () => open_link('https://docs.win32.run')
                     }
                 ]
@@ -266,7 +266,7 @@
         <div class="shrink-0 w-full border-b border-stone-300 flex flex-row items-center justify-between">
             <Menu menu={menu}></Menu>
             <div class="w-[40px] h-full bg-slate-50  flex items-center justify-center">
-                <div class="w-[20px] h-[20px] bg-[url(/images/ms.png)] bg-contain bg-center bg-no-repeat"></div>
+                <div class="w-[20px] h-[20px] bg-[url(/theme/mark.png)] bg-contain bg-center bg-no-repeat"></div>
             </div>
         </div>
         <div class="shrink-0 flex flex-row items-center border-b border-stone-300">

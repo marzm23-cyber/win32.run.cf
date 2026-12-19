@@ -7,20 +7,20 @@
 
     let col_1 = [
         {
-            name: 'Internet Explorer',
-            icon: '/images/xp/icons/InternetExplorer6.png',
+            name: 'Browser',
+            icon: '/theme/icons/browser.png',
             path: './programs/internet_explorer.svelte',
             font: 'bold'
         },
         null,
         {
-            name: 'Media Player Classic',
-            icon: '/images/xp/icons/MPC.png',
+            name: 'Player',
+            icon: '/theme/icons/player.png',
             path: './programs/media_player_classic.svelte',
         },
         {
-            name: 'Notepad',
-            icon: '/images/xp/icons/Notepad.png',
+            name: 'Notes',
+            icon: '/theme/icons/notes.png',
             path: './programs/notepad.svelte',
         },
     ]
@@ -51,18 +51,18 @@
     // All Programs flyout: only programs that really open
     let programs = [
         {
-            name: 'Internet Explorer',
-            icon: '/images/xp/icons/InternetExplorer6.png',
+            name: 'Browser',
+            icon: '/theme/icons/browser.png',
             path: './programs/internet_explorer.svelte',
         },
         {
-            name: 'Media Player Classic',
-            icon: '/images/xp/icons/MPC.png',
+            name: 'Player',
+            icon: '/theme/icons/player.png',
             path: './programs/media_player_classic.svelte',
         },
         {
-            name: 'Notepad',
-            icon: '/images/xp/icons/Notepad.png',
+            name: 'Notes',
+            icon: '/theme/icons/notes.png',
             path: './programs/notepad.svelte',
         },
     ]

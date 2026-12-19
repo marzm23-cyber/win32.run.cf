@@ -17,7 +17,7 @@
         <div class="w-[300px] h-[200px] bg-blue-700 flex flex-col">
             <div class="w-full h-[40px] p-2 shrink-0 flex flex-row items-center justify-between">
                 <p>Turn off computer</p>
-                <img class="h-full" src="/images/ms.png">
+                <img class="h-full" src="/theme/mark.png">
             </div>
             <div class="h-[2px] bg-[linear-gradient(45deg,#466dcd,#c7ddff,#b0c9f7,#5a7edc)] shrink-0"></div>
             <div class="w-full grow bg-gradient-to-r from-blue-400 via-blue-300 to-blue-500">

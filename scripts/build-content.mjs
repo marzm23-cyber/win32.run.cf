@@ -79,7 +79,7 @@ const KINDS = ['folder', 'note', 'image', 'video', 'audio', 'flash', 'page', 'li
 const defaults = {
   note: ['.txt', '/images/xp/icons/TXT.png'],
   image: [null, null], video: [null, null], audio: [null, null],
-  flash: ['.swf', '/images/xp/icons/SWF.png'],
+  flash: ['.swf', '/theme/icons/flash-file.png'],
   page: ['.html', '/images/xp/icons/URL.png'],
 };
 

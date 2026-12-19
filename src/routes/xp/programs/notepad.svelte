@@ -8,7 +8,7 @@
     import * as fs from "../../../lib/fs";
     import DumbProgress from "../../../lib/components/xp/DumbProgress.svelte";
 
-    // Read-only Notepad: shows a text file in the XP Notepad frame. No editing, no saving.
+    // Read-only notes: shows a text file in a simple window. No editing, no saving.
     export let id;
     export let window;
     export let get_self = () => null;
@@ -16,7 +16,7 @@
     export let fs_item;
     export let exec_path;
 
-    let default_title = "Notepad";
+    let default_title = "Notes";
     let text = "";
     let loaded = false;
     let wrap = true;
@@ -32,7 +32,7 @@
         min_height: 200,
         width: 600,
         height: 500,
-        icon: "/images/xp/icons/Notepad.png",
+        icon: "/theme/icons/notes.png",
         id: id,
         exec_path,
     };

@@ -23,12 +23,12 @@ A top-level folder needs a `slug` (a short web-safe name, lowercase, dashes) and
         text: Some text.
 ```
 
-## Add a note (opens in Notepad)
+## Add a note (opens in Notes)
 ```yaml
       - note: Field notes.txt
         text: |
           Write plain text here.
-          Every line shows up in Notepad.
+          Every line shows up in Notes.
 ```
 
 ## Add a photo (opens in the image viewer)
@@ -48,13 +48,13 @@ Small files (under 20 MB) go in `static/files/`. Big files go on Cloudflare R2 (
 ```
 Music works the same way with `audio:` and an `.mp3`.
 
-## Add a Flash file (opens in Flash Player)
+## Add a Flash file (opens in Flash)
 ```yaml
       - flash: Greely.swf
         src: files/greely.swf
 ```
 
-## Add a page of your own (opens in Internet Explorer)
+## Add a page of your own (opens in Browser)
 Put an HTML file in `static/pages/`, then:
 ```yaml
       - page: About this project.html

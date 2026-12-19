@@ -94,12 +94,12 @@
     }
 
     export let options = {
-        title: 'Media Player Classic',
+        title: 'Player',
         min_width: 500,
         min_height: 400,
         width: 700,
         height: 500,
-        icon: '/images/xp/icons/MPC.png',
+        icon: '/theme/icons/player.png',
         id: id,
         exec_path
     };
@@ -147,7 +147,7 @@
         // player_node.pause();
         player_node.src = '';
         file_type = '';
-        window.update_title('Media Player Classic');
+        window.update_title('Player');
     }
 
     function seek(e){
@@ -300,7 +300,7 @@
 
         {#if player_node == null}
         <div class="grow bg-black w-full flex flex-col items-center justify-center">
-            <img src="/images/xp/icons/MPC.png" class="invert opacity-30" style="" width="150px" height="auto" alt="">
+            <img src="/theme/icons/player.png" class="invert opacity-30" style="" width="150px" height="auto" alt="">
             <button on:click={open_file}
                 class=" outline-none bg-slate-900 hover:bg-slate-800 border-2 border-slate-800 rounded mt-8 text-slate-100 text-sm py-2 px-4">
                 Open files...
