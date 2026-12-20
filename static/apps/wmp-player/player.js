@@ -3,7 +3,7 @@
 var $=function(id){return document.getElementById(id)};
 var tracks=(window.PLAYER_TRACKS||[]).slice();
 var TABS=[["Now Playing",1],["Media Guide",0],["CD Audio",0],["Media Library",1],["Radio Tuner",0],["Portable Device",0],["Skin Chooser",0]];
-var tab=0,cur=-1,audio=new Audio();audio.preload="none"; // no autoplay: nothing loads until Play
+var tab=0,cur=-1,audio=document.createElement("video");audio.preload="none";audio.playsInline=true;audio.id="video";$("vis").appendChild(audio);audio.onclick=function(){toggle()};audio.ondblclick=function(){if(audio.requestFullscreen)audio.requestFullscreen().catch(function(){})}; // no autoplay: nothing loads until Play
 var systemVol=1;
 function fmt(s){if(!isFinite(s))return"00:00";s=Math.floor(s);return("0"+Math.floor(s/60)).slice(-2)+":"+("0"+s%60).slice(-2)}
 function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML}
@@ -15,7 +15,7 @@ function renderPlaylist(){var ul=$("plist");
  else{ul.innerHTML=tracks.map(function(t,i){return'<li tabindex="0" data-i="'+i+'" class="'+(i===cur?"cur":"")+'"><span>'+esc(t.title)+'</span><span>'+esc(t.dur||"")+'</span></li>'}).join("");
   [].forEach.call(ul.querySelectorAll("li[data-i]"),function(r){r.ondblclick=function(){load(+r.dataset.i,true)};r.onkeydown=function(e){if(e.key==="Enter")load(+r.dataset.i,true)}})}
  $("plcount").textContent=tracks.length+(tracks.length===1?" song":" songs")}
-function render(){renderTabs();renderPlaylist();var w=$("well");
+function render(){renderTabs();renderPlaylist();var w=$("well");document.body.classList.toggle("vid",tab===0&&cur>=0&&!!(tracks[cur]&&tracks[cur].video));
  if(tab===0){var t=tracks[cur];w.innerHTML=t?'<div class="sub">'+(audio.paused?"Ready":"Playing")+'</div><h2>'+esc(t.title)+'</h2><div class="sub">'+esc(t.artist||"")+(t.album?" &middot; "+esc(t.album):"")+'</div>'+(t.art?'<img class="cover" alt="" src="'+esc(t.art)+'">':"")+'<div class="slotbox">[Slot: visualization]</div>'
   :'<div class="sub">Ready</div><h2>Now Playing</h2><div class="slotbox">[Slot: no songs yet. Waiting on Marcellus\'s music.]</div>'}
  else{if(!tracks.length){w.innerHTML='<h2>Media Library</h2><div class="slotbox">[Slot: no songs yet. Waiting on Marcellus\'s music.]</div>'}

@@ -176,7 +176,7 @@ if (fs.existsSync(musicFile)) {
     playlists: music.playlists || [],
   };
   const albumById = Object.fromEntries(lib.albums.map((a) => [a.id, a]));
-  const wmpTracks = lib.tracks.filter((t) => t.src).map((t) => ({ title: t.title, artist: albumById[t.album]?.artist || '', album: albumById[t.album]?.name || '', src: t.src, art: albumById[t.album]?.art || '' }));
+  const wmpTracks = lib.tracks.filter((t) => t.src).map((t) => ({ title: t.title, artist: albumById[t.album]?.artist || '', album: albumById[t.album]?.name || '', src: t.src, art: albumById[t.album]?.art || '', video: t.video === true || /\.(mp4|m4v|webm|mov)$/i.test(t.src) }));
   wmpOut = '/* GENERATED from content/music.yaml by scripts/build-content.mjs. Do not edit by hand: use /admin or music.yaml. */\nwindow.PLAYER_TRACKS = ' + JSON.stringify(wmpTracks, null, 2) + ';\n';
   musicOut = '/* GENERATED from content/music.yaml by scripts/build-content.mjs. Do not edit by hand: use /admin or music.yaml. */\nwindow.PLAYER_LIBRARY = ' + JSON.stringify(lib, null, 2) + ';\n';
 }

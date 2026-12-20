@@ -1,6 +1,7 @@
 # Your music library. This feeds the Music player on the desktop.
 # Easiest way to change it: open /admin on your site and use the Music tab.
 # Every track needs a "rights" line: who made it and what lets you share it here.
+# Videos: put an .mp4 or .webm file as a track's src. The WMP7 player shows it in its video area (the iTunes player is audio only). Files over 25 MB will not deploy on Cloudflare Pages.
 
 albums:
   - id: a9

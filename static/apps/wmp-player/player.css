@@ -74,3 +74,7 @@ html,body{height:100%;background:#000;overflow:hidden;font-size:16px;color:#000}
 #vol::-moz-range-thumb{width:5px;height:14px;background:#9b9ca6;border:1px solid;border-color:#e8e8ec #55565e #55565e #e8e8ec;border-radius:0}
 #seek:focus-visible,#vol:focus-visible{outline:1px dotted #fff}
 @media (max-width:700px){#body{grid-template-columns:114px 1fr}#pl{display:none}#deck{grid-column:2}}
+
+/* video: the clip plays in the black area; the text overlay steps aside while a video is on Now Playing */
+#video{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;cursor:pointer}
+body.vid #video{display:block}body.vid #well{display:none}
