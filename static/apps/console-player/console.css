@@ -1,0 +1,40 @@
+/* Music, console skin. The whole console is one real image (console/plate.png): the console from the
+   1996 page Marcellus supplied, with its logos and baked text removed. This file only places live text and
+   controls on top of it. Nothing here draws a texture, bevel or button. Private spec only (see PROVENANCE.md). */
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;height:100%;overflow:auto}
+#app{position:relative;width:520px;height:400px;background:#c8c8c8 url(console/plate.png) no-repeat;font-family:Garamond,"Adobe Garamond Pro","Times New Roman",Times,serif;image-rendering:pixelated}
+#title{position:absolute;left:118px;top:9px;width:384px;height:48px;line-height:48px;text-align:center;font-size:21px;color:#000}
+#tabs .tab{display:none}
+#tabs .tab[data-k=now-playing],#tabs .tab[data-k=media-library],.sp{display:block;position:absolute;left:10px;width:170px;height:32px;padding:0 0 0 37px;border:0;background:none;text-align:left;cursor:pointer;font:italic bold 13px Garamond,"Adobe Garamond Pro","Times New Roman",Times,serif;color:#000099;white-space:nowrap}
+#tabs .tab br{display:none}
+#tabs .tab[data-k=now-playing]{top:124px}#tabs .tab[data-k=media-library]{top:160px}
+#tabs .tab[aria-selected=true]{color:#cc0000}
+.sp:active,#tabs .tab:active{color:#cc0000}
+.sp:focus-visible,#tabs .tab:focus-visible,.bb:focus-visible,.bb:focus-within{outline:1px dotted #000;outline-offset:-3px}
+#lower{position:absolute;left:194px;top:163px;width:301px;height:145px;background:#fff}
+#well{position:absolute;left:194px;top:70px;width:301px;height:238px;overflow:hidden;color:#000}
+#well .sub:first-child{display:none}
+#well h2{margin:0;height:76px;line-height:76px;text-align:center;font-weight:normal;font-size:32px;color:#ff0000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}
+#well>*:not(h2){margin-left:152px;margin-right:4px;font-size:12px}
+#well h2+*{margin-top:22px}
+#well .slotbox{font:10px Geneva,Verdana,Arial,sans-serif;color:#666}
+#well img.cover{max-width:140px;max-height:100px;display:block}
+#well table{border-collapse:collapse;width:145px;font:10px Geneva,Verdana,Arial,sans-serif}#well th{text-align:left;border-bottom:1px solid #999}#well td,#well th{padding:1px 2px;white-space:nowrap;overflow:hidden;max-width:60px;text-overflow:ellipsis}
+#well tr.sel td{background:#000099;color:#fff}
+#conn{position:absolute;left:197px;top:149px;width:296px;height:14px;line-height:14px;font:bold 9px/14px Arial,Helvetica,sans-serif;letter-spacing:1px;color:#000099;white-space:nowrap;overflow:hidden;display:flex;gap:5px}
+#conn b{color:#000}#status{flex:1;overflow:hidden;text-overflow:ellipsis}#clock{color:#000}
+#pl{position:absolute;left:197px;top:166px;width:143px;height:140px;display:flex;flex-direction:column;font:10px Geneva,Verdana,Arial,sans-serif;color:#000;border-right:1px solid #999}
+#plist{flex:1;min-height:0;overflow:auto;margin:0;padding:0;list-style:none}
+#plist li{padding:1px 3px;display:flex;justify-content:space-between;gap:4px;cursor:pointer}#plist li.cur{background:#000099;color:#fff}#plist li.empty{color:#666;cursor:default}
+.plfoot{flex:none;padding:1px 3px;color:#333;border-top:1px solid #999}
+#strip{position:absolute;left:196px;top:316px;width:277px;height:12px}
+#seek,#vol{-webkit-appearance:none;appearance:none;background:transparent;margin:0;display:block;cursor:pointer}
+#seek{width:100%;height:12px}
+#seek::-webkit-slider-runnable-track{height:1px;background:#000}#seek::-moz-range-track{height:1px;background:#000}
+#seek::-webkit-slider-thumb{-webkit-appearance:none;width:5px;height:9px;margin-top:-4px;background:#000}#seek::-moz-range-thumb{width:5px;height:9px;background:#000;border:0;border-radius:0}
+.bb{position:absolute;top:360px;height:30px;border:0;background:none;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;font:italic bold 14px Garamond,"Adobe Garamond Pro","Times New Roman",Times,serif;color:#000;text-shadow:1px 1px 0 #fff;padding:0}
+#vol{width:78px;height:12px}
+#vol::-webkit-slider-runnable-track{height:1px;background:#000}#vol::-moz-range-track{height:1px;background:#000}
+#vol::-webkit-slider-thumb{-webkit-appearance:none;width:5px;height:9px;margin-top:-4px;background:#000}#vol::-moz-range-thumb{width:5px;height:9px;background:#000;border:0;border-radius:0}
+#mute{position:absolute;opacity:0}#mute:checked+span{color:#cc0000}

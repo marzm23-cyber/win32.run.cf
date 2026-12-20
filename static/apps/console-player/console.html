@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Music</title><link rel="icon" href="data:,"><link rel="stylesheet" href="console.css"></head>
+<body>
+<div id="app">
+  <div id="menubar" hidden></div>
+  <div id="title">Music</div>
+  <nav id="tabs" role="tablist" aria-label="Sections"></nav>
+  <button id="play" class="sp" style="top:198px" aria-label="Play">Play / Pause</button>
+  <button id="stop" class="sp" style="top:236px" aria-label="Stop">Stop</button>
+  <button id="prev" class="sp" style="top:274px" aria-label="Previous">Previous</button>
+  <button id="next" class="sp" style="top:313px" aria-label="Next">Next</button>
+  <div id="lower"></div>
+  <div id="well" role="tabpanel"></div>
+  <div id="conn"><b>STATUS:</b> <span id="status" aria-live="polite">Ready</span><span id="clock">00:00</span></div>
+  <aside id="pl"><ol id="plist"></ol><div class="plfoot"><span id="plcount">0 songs</span> <span id="total">Total Time: 0:00</span></div></aside>
+  <div id="strip"><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek"></div>
+  <label class="bb" style="left:60px;width:160px"><span>Volume</span><input id="vol" type="range" min="0" max="100" value="70" aria-label="Volume"></label>
+  <button id="rew" class="bb" style="left:222px;width:97px" aria-label="Rewind 10 seconds">Back 10 s</button>
+  <label class="bb" style="left:321px;width:62px"><input id="mute" type="checkbox"><span>Mute</span></label>
+  <button id="ffwd" class="bb" style="left:385px;width:82px" aria-label="Forward 10 seconds">Fwd 10 s</button>
+</div>
+<script src="tracks.js"></script><script src="player.js"></script>
+</body></html>

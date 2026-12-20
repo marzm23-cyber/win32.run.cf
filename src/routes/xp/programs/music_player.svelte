@@ -1,5 +1,5 @@
 <script>
-    // Music: the brushed-metal player from static/apps/itunes-player, shown inside a desktop window.
+    // Music: the console player from static/apps/console-player (moved over from the Win95 site), shown inside a desktop window.
     // The player is a self-contained page; this file only gives it a window and passes the system volume in.
     import Window from '../../../lib/components/xp/Window.svelte';
     import { runningPrograms, systemVolume, zIndex } from '../../../lib/store';
@@ -12,7 +12,7 @@
     export let parentNode;
     export let exec_path;
 
-    const src = '/apps/itunes-player/index.html?embed=1';
+    const src = '/apps/console-player/console.html';
     let iframe;
     let loaded = false;
 
@@ -21,10 +21,11 @@
 
     export let options = {
         title: 'Music',
-        min_width: Math.min(660, ws_size.width - 10),
-        min_height: Math.min(360, ws_size.height - 10),
-        width: Math.min(900, ws_size.width - 20),
-        height: Math.min(600, ws_size.height - 20),
+        min_width: 530,
+        min_height: 440,
+        width: 530,
+        height: 440,
+        resizable: false,
         icon: '/images/xp/icons/MusicPlayer.png',
         id: id,
         exec_path

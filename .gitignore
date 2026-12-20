@@ -18,3 +18,6 @@ src/lib/generated
 static/ruffle
 # copied from node_modules on every build
 static/admin/yaml
+
+# console player artwork is not cleared for the public repo (Apple/Microsoft art). Kept out of git until Marcellus decides.
+static/apps/console-player/console/
