@@ -251,11 +251,22 @@
     if (state.repeat || state.shuffle || i < l.length - 1) step(state.repeat && !state.shuffle ? 0 : 1); else setIcon(false);
   };
   audio.onloadedmetadata = function () { var t = byId[state.curId]; if (t && !t.time && isFinite(audio.duration)) { t.time = audio.duration; renderRows(); } };
-  audio.ontimeupdate = lcdText;
+  audio.ontimeupdate = function () { if (!scrubbing) lcdText(); };
   setInterval(function () { if (state.curId && !audio.paused) { lcdMode = (lcdMode + 1) % 3; lcdText(); } }, 4000);
   $("lcdleft").onclick = function () { lcdMode = (lcdMode + 1) % 3; lcdText(); };
   $("lcdsub").onclick = function () { showRemain = !showRemain; lcdText(); };
-  $("seek").onclick = function (e) { var r = this.getBoundingClientRect(); if (audio.duration) audio.currentTime = (e.clientX - r.left) / r.width * audio.duration; };
+  /* Scrub: click or drag along the bar (or drag the diamond) to jump anywhere in the song. */
+  var scrubbing = false;
+  function scrubTo(e) {
+    var d = audio.duration; if (!d || !isFinite(d)) return;
+    var r = $("seek").getBoundingClientRect(), f = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    audio.currentTime = f * d; $("seekknob").style.left = f * 100 + "%";
+    $("lcdsub").textContent = showRemain ? "Remaining Time: " + fmt(d - f * d) : "Elapsed Time: " + fmt(f * d);
+  }
+  $("seek").addEventListener("pointerdown", function (e) { scrubbing = true; try { this.setPointerCapture(e.pointerId); } catch (x) {} scrubTo(e); e.preventDefault(); });
+  $("seek").addEventListener("pointermove", function (e) { if (scrubbing) scrubTo(e); });
+  $("seek").addEventListener("pointerup", function () { scrubbing = false; });
+  $("seek").addEventListener("pointercancel", function () { scrubbing = false; });
   /* Inside the desktop, the taskbar's volume control scales ours (it sends a message to this page). */
   var systemVol = 1;
   function applyVol() { audio.volume = Math.max(0, Math.min(1, $("vol").value / 100 * systemVol)); }
