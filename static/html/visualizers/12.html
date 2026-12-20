@@ -8,9 +8,10 @@
 Toshiya Marukubo
 https://codepen.io/toshiya-marukubo/pen/JjOYmxG -->
     <body>
-        <script type="module">
-            import * as THREE from "https://cdn.skypack.dev/three@0.136.0";
-            import {OrbitControls} from "https://cdn.skypack.dev/three@0.136.0/examples/jsm/controls/OrbitControls";
+        <script type="importmap">{"imports":{"three":"/vendor/three-0.136.0/build/three.module.js"}}</script>
+<script type="module">
+            import * as THREE from "/vendor/three-0.136.0/build/three.module.js";
+            import {OrbitControls} from "/vendor/three-0.136.0/examples/jsm/controls/OrbitControls.js";
             // Reference
 // https://towardsdatascience.com/fun-with-html-canvas-lets-make-lava-lamp-plasma-e4b0d89fe778
 // https://www.youtube.com/watch?v=8K5wJeVgjrM&t=615s

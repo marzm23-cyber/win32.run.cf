@@ -68,9 +68,10 @@ void main() {
     gl_FragColor = vec4(vec3(color.r, color.g, color.b), 1.);
 }
 </script>
+<script type="importmap">{"imports":{"three":"/vendor/three-0.136.0/build/three.module.js"}}</script>
 <script type="module">
-    import * as THREE from "https://cdn.skypack.dev/three@0.136.0";
-    import {OrbitControls} from "https://cdn.skypack.dev/three@0.136.0/examples/jsm/controls/OrbitControls";
+    import * as THREE from "/vendor/three-0.136.0/build/three.module.js";
+    import {OrbitControls} from "/vendor/three-0.136.0/examples/jsm/controls/OrbitControls.js";
 
 let camera, scene, renderer, clock;
 let uniforms;
