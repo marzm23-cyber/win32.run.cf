@@ -571,5 +571,23 @@
     "date_modified": 1676799354180,
     "sort_option": 0,
     "sort_order": 0
+  },
+  "mUs1cWmp7QxT4vBn2KzLd": {
+    "id": "mUs1cWmp7QxT4vBn2KzLd",
+    "type": "file",
+    "basename": "Media Player 7",
+    "name": "Media Player 7.exe",
+    "storage_type": "fake",
+    "url": "./programs/music_wmp.svelte",
+    "ext": ".exe",
+    "parent": "nt1QdU9Sws26H26UNQZcQU",
+    "size": 18688,
+    "executable": true,
+    "icon": "/images/xp/icons/MusicPlayer.png",
+    "children": [],
+    "date_created": 1676799354180,
+    "date_modified": 1676799354180,
+    "sort_option": 0,
+    "sort_order": 0
   }
 }

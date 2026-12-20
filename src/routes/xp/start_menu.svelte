@@ -24,7 +24,7 @@
             path: './programs/music_player.svelte',
         },
         {
-            name: 'Music (WMP7)',
+            name: 'Media Player 7',
             icon: '/images/xp/icons/MusicPlayer.png',
             path: './programs/music_wmp.svelte',
         },
@@ -81,7 +81,7 @@
             path: './programs/music_player.svelte',
         },
         {
-            name: 'Music (WMP7)',
+            name: 'Media Player 7',
             icon: '/images/xp/icons/MusicPlayer.png',
             path: './programs/music_wmp.svelte',
         },

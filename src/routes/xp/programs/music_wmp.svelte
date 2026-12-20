@@ -20,7 +20,7 @@
     let ws_size = { width: ws.offsetWidth, height: ws.offsetHeight };
 
     export let options = {
-        title: 'Music (WMP7)',
+        title: 'Media Player 7',
         min_width: Math.min(660, ws_size.width - 10),
         min_height: Math.min(360, ws_size.height - 10),
         width: Math.min(940, ws_size.width - 20),
@@ -64,7 +64,7 @@
         </div>
         {/if}
         <iframe
-            title="Music (WMP7)"
+            title="Media Player 7"
             class="w-full h-full {!loaded ? 'invisible' : ''} {window?.z_index == $zIndex ? 'pointer-events-auto' : 'pointer-events-none'}"
             bind:this={iframe} {src} frameborder="0" allow="autoplay; fullscreen"
             on:load={on_load}>
