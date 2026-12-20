@@ -269,3 +269,8 @@ button.sb{padding:0;font:inherit;cursor:default}
 #main.vizon #browser,#main.vizon #tablewrap{display:none}
 #viz{display:block;flex:none;background:#000}
 #viz:fullscreen{width:100vw!important;height:100vh!important}
+
+/* bigger grab area for scrubbing (the bar itself stays thin) */
+#seek{cursor:pointer;touch-action:none}
+#seek::before{content:"";position:absolute;left:-6px;right:-6px;top:-8px;bottom:-8px}
+.c-artist{width:21%}.c-album{width:17%}
