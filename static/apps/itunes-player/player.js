@@ -250,7 +250,26 @@
     var l = state.list, i = l.findIndex(function (t) { return t.id === state.curId; });
     if (state.repeat || state.shuffle || i < l.length - 1) step(state.repeat && !state.shuffle ? 0 : 1); else setIcon(false);
   };
-  audio.onloadedmetadata = function () { var t = byId[state.curId]; if (t && !t.time && isFinite(audio.duration)) { t.time = audio.duration; renderRows(); } };
+  /* Some hosts (Cloudflare Pages included) send a whole file and cannot start at the middle, so the browser refuses to jump
+     ("seekable" is empty). When that happens, fetch the song once and play it from memory, where jumping always works. */
+  var swapping = 0, wantPos = null;
+  function freeSeek() { var r = audio.seekable, d = audio.duration; return !!(r.length && isFinite(d) && r.end(r.length - 1) >= d - 1); }
+  function makeSeekable() {
+    var src = audio.src, id = state.curId;
+    if (!src || /^blob:/i.test(src) || freeSeek() || swapping === id) return;
+    swapping = id;
+    fetch(src).then(function (r) { return r.blob(); }).then(function (b) {
+      if (state.curId !== id || audio.src !== src) return;
+      var pos = wantPos != null ? wantPos : audio.currentTime, was = !audio.paused, old = null, u = URL.createObjectURL(b);
+      audio.addEventListener("loadedmetadata", function once() {
+        audio.removeEventListener("loadedmetadata", once);
+        try { audio.currentTime = pos; } catch (e) {}
+        if (was) audio.play().catch(function () {});
+      });
+      wantPos = null; audio.src = u;
+    }).catch(function () {}).then(function () { swapping = 0; });
+  }
+  audio.onloadedmetadata = function () { var t = byId[state.curId]; if (t && !t.time && isFinite(audio.duration)) { t.time = audio.duration; renderRows(); } makeSeekable(); };
   audio.ontimeupdate = function () { if (!scrubbing) lcdText(); };
   setInterval(function () { if (state.curId && !audio.paused) { lcdMode = (lcdMode + 1) % 3; lcdText(); } }, 4000);
   $("lcdleft").onclick = function () { lcdMode = (lcdMode + 1) % 3; lcdText(); };
@@ -258,9 +277,9 @@
   /* Scrub: click or drag along the bar (or drag the diamond) to jump anywhere in the song. */
   var scrubbing = false;
   function scrubTo(e) {
-    var d = audio.duration; if (!d || !isFinite(d)) return;
+    var d = audio.duration; if (!d || !isFinite(d)) return; if (!freeSeek()) makeSeekable();
     var r = $("seek").getBoundingClientRect(), f = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
-    audio.currentTime = f * d; $("seekknob").style.left = f * 100 + "%";
+    wantPos = f * d; audio.currentTime = f * d; $("seekknob").style.left = f * 100 + "%";
     $("lcdsub").textContent = showRemain ? "Remaining Time: " + fmt(d - f * d) : "Elapsed Time: " + fmt(f * d);
   }
   $("seek").addEventListener("pointerdown", function (e) { scrubbing = true; try { this.setPointerCapture(e.pointerId); } catch (x) {} scrubTo(e); e.preventDefault(); });
