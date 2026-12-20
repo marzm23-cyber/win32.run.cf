@@ -16,5 +16,7 @@ private spec build only, on Marcellus's decision (route 1). Replace before any p
 
 Not taken: its script, CDN scripts, ffmpeg, YouTube/radio/voice features, other skins.
 
-## XP repo note
-`skin/` here holds flat placeholder pictures at the real sizes, NOT Microsoft art. Marcellus said to keep uncleared images out of this public repo.
+## Artwork
+`skin/` is Microsoft's Windows Media Player 7 artwork (as redistributed by the rmellis clone; the Windows Media logo is retouched out of `corner.png`).
+It is NOT cleared. Marcellus chose on Dec 20 to use it here anyway, knowing a takedown request is possible.
+If one arrives, delete the PNGs in `skin/`; the player still works, just without the pictures.
