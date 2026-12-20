@@ -35,5 +35,12 @@
     </div>
   </div>
 </div>
+<script>
+/* Optional original skins: ?skin=moonlight or ?skin=brass. No ?skin= keeps the default skin/ folder. */
+(function(){var m=/[?&]skin=(moonlight|brass)\b/.exec(location.search);if(!m)return;
+window.SKIN_DIR="skins/"+m[1];
+var l=document.createElement("link");l.rel="stylesheet";l.href=SKIN_DIR+"/skin.css";document.head.appendChild(l);
+[].forEach.call(document.querySelectorAll('img[src^="skin/"]'),function(i){i.setAttribute("src",SKIN_DIR+"/"+i.getAttribute("src").slice(5))})})();
+</script>
 <script src="tracks.js"></script><script src="player.js"></script>
 </body></html>

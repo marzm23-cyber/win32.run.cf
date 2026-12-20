@@ -1,0 +1,15 @@
+/* ORIGINAL skin 'moonlight': overrides player.css. Made by make_skins.py. */
+.tab[data-k=now-playing]{background-image:url(tab-now-playing.png)}.tab[data-k=now-playing]:hover{background-image:url(tab-now-playing-hover.png)}.tab[data-k=now-playing][aria-selected=true]{background-image:url(tab-now-playing-active.png)}
+.tab[data-k=media-guide]{background-image:url(tab-media-guide.png)}.tab[data-k=media-guide]:hover{background-image:url(tab-media-guide-hover.png)}.tab[data-k=media-guide][aria-selected=true]{background-image:url(tab-media-guide-active.png)}
+.tab[data-k=cd-audio]{background-image:url(tab-cd-audio.png)}.tab[data-k=cd-audio]:hover{background-image:url(tab-cd-audio-hover.png)}.tab[data-k=cd-audio][aria-selected=true]{background-image:url(tab-cd-audio-active.png)}
+.tab[data-k=media-library]{background-image:url(tab-media-library.png)}.tab[data-k=media-library]:hover{background-image:url(tab-media-library-hover.png)}.tab[data-k=media-library][aria-selected=true]{background-image:url(tab-media-library-active.png)}
+.tab[data-k=radio-tuner]{background-image:url(tab-radio-tuner.png)}.tab[data-k=radio-tuner]:hover{background-image:url(tab-radio-tuner-hover.png)}.tab[data-k=radio-tuner][aria-selected=true]{background-image:url(tab-radio-tuner-active.png)}
+.tab[data-k=portable-device]{background-image:url(tab-portable-device.png)}.tab[data-k=portable-device]:hover{background-image:url(tab-portable-device-hover.png)}.tab[data-k=portable-device][aria-selected=true]{background-image:url(tab-portable-device-active.png)}
+.tab[data-k=skin-chooser]{background-image:url(tab-skin-chooser.png)}.tab[data-k=skin-chooser]:hover{background-image:url(tab-skin-chooser-hover.png)}.tab[data-k=skin-chooser][aria-selected=true]{background-image:url(tab-skin-chooser-active.png)}
+#deck{background-image:url(transport-tile.png)}
+#body{background:linear-gradient(to bottom,#2c3a66 0%,#0c1230 100%);box-shadow:inset 1px 1px 4px rgba(255,255,255,.25),inset -2px -2px 5px rgba(0,0,0,.7)}
+#vis{background:radial-gradient(circle at 50% 40%,#2a4a9a 0%,#0a1230 45%,#02040c 80%)}
+#center,#pl{border-color:#5b79c9}
+.plhead{background:linear-gradient(to right,#0b1a44,#2f6fcf)}
+#well th,#well td,#plist,#status,#clock,#statusbar{color:#7fe9ff}
+#well tr.sel td,#plist li.cur{background:#1f3f8f;color:#fff}

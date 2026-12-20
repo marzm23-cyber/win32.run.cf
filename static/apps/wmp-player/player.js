@@ -56,7 +56,7 @@ var mb=$("menubar");MENUS.forEach(function(m){var d=document.createElement("div"
  b.onclick=function(e){e.stopPropagation();var o=d.classList.contains("o");[].forEach.call(mb.querySelectorAll(".mn.o"),function(n){n.classList.remove("o")});if(!o)d.classList.add("o")};d.appendChild(b);d.appendChild(dd);mb.appendChild(d)});
 document.addEventListener("click",function(){[].forEach.call(mb.querySelectorAll(".mn.o"),function(n){n.classList.remove("o")})});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")[].forEach.call(mb.querySelectorAll(".mn.o"),function(n){n.classList.remove("o")})});
-function setBg(h){var i=$("ctlbg");if(i)i.src="skin/controls-"+(h?"hover":audio.paused?"paused":"playing")+".png"}
+function setBg(h){var i=$("ctlbg");if(i)i.src=(window.SKIN_DIR||"skin")+"/controls-"+(h?"hover":audio.paused?"paused":"playing")+".png"}
 $("play").onmouseenter=function(){if(audio.paused)setBg(1)};$("play").onmouseleave=function(){setBg()};
 vol();render();
 })();
