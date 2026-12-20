@@ -67,10 +67,37 @@
   function detail(rows) {
     var d = $("#detail"), r = rows.filter(function (x) { return x.id === st.sel; })[0];
     if (!r) { d.innerHTML = '<div class="thumb">no image<br>embedded</div><div>Select a record to see its details.</div>'; return; }
-    d.innerHTML = '<div class="thumb">no image<br>embedded</div><div><h3>' + esc(r.title) + "</h3><p>" + esc(r.holder) + ' &middot; <span class="badge ' + esc(r.rights_class) + '">' + esc(r.rights_label) + "</span></p><p>" + esc(r.note || "") + "</p>" +
+    d.innerHTML = thumbHtml(r, "thumb") + '<div><h3>' + esc(r.title) + "</h3><p>" + esc(r.holder) + ' &middot; <span class="badge ' + esc(r.rights_class) + '">' + esc(r.rights_label) + "</span></p><p>" + esc(r.note || "") + "</p>" +
       (r.people_possible ? '<p><span class="badge ask">People may appear</span></p>' : "") +
-      '<p><a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">Open at the holder &rarr;</a></p></div>';
+      '<p><a href="' + esc(r.url) + '" class="open-link" data-id="' + esc(r.id) + '" target="_blank" rel="noopener noreferrer">Preview &amp; open at the holder &rarr;</a></p></div>';
+    var a = $(".open-link", d); if (a) a.onclick = function (e) { e.preventDefault(); preview(r); };
   }
+
+  /* Link preview. Opens before a visitor is sent to the holder. Thumbnails only for public / CC records that carry a "thumb" address;
+     everything else gets the original placeholder drawing. Nothing is copied from the holder. */
+  var PLACEHOLDER = '<svg viewBox="0 0 74 74" width="100%" height="100%" aria-hidden="true"><rect width="74" height="74" fill="#cfe0f5"/><rect y="52" width="74" height="22" fill="#9db3c9"/><rect x="14" y="26" width="34" height="28" fill="#7a5a48"/><rect x="48" y="14" width="9" height="40" fill="#6a4c3b"/><rect x="47" y="11" width="11" height="4" fill="#4d362a"/><g fill="#e8d9a8"><rect x="19" y="32" width="5" height="7"/><rect x="28" y="32" width="5" height="7"/><rect x="37" y="32" width="5" height="7"/></g><circle cx="58" cy="8" r="4" fill="#fff" opacity=".8"/><circle cx="64" cy="4" r="3" fill="#fff" opacity=".6"/></svg>';
+  function thumbHtml(r, cls) {
+    var ok = r.thumb && (r.rights_class === "public" || r.rights_class === "cc") && /^(https:\/\/|\.?\.?\/)/.test(r.thumb);
+    return '<div class="' + cls + '">' + (ok ? '<img src="' + esc(r.thumb) + '" alt="" referrerpolicy="no-referrer" loading="lazy">' : PLACEHOLDER) + "</div>";
+  }
+  function preview(r) {
+    closePreview();
+    var ov = el("div", "ov"); ov.id = "ov";
+    var kindText = r.kind === "set" ? "A set of images" : r.kind === "document" ? "A document" : "An image";
+    ov.innerHTML = '<div class="dlg" role="dialog" aria-modal="true" aria-label="Link preview"><div class="dtitle"><span>Opening a link outside this archive</span><button class="x" aria-label="Close">x</button></div>' +
+      '<div class="dbody">' + thumbHtml(r, "pthumb") + '<div class="ptext"><h3>' + esc(r.title) + "</h3><p class=\"muted\">" + esc(kindText) + " &middot; held by " + esc(r.holder) + "</p><p>" + esc(r.note || "No description yet.") + "</p>" +
+      '<p><span class="badge ' + esc(r.rights_class) + '">' + esc(r.rights_label) + "</span>" + (r.people_possible ? ' <span class="badge ask">People may appear</span>' : "") + "</p>" +
+      '<p class="muted small">This opens ' + esc(hostOf(r.url)) + " in a new tab. Nothing from it is copied here.</p></div></div>" +
+      '<div class="dbtns"><button class="xp go">Open at the holder</button><button class="xp cancel">Cancel</button></div></div>';
+    document.body.appendChild(ov);
+    var go = $(".go", ov); go.focus();
+    go.onclick = function () { window.open(r.url, "_blank", "noopener,noreferrer"); closePreview(); };
+    $(".cancel", ov).onclick = closePreview; $(".x", ov).onclick = closePreview;
+    ov.onclick = function (e) { if (e.target === ov) closePreview(); };
+  }
+  function closePreview() { var o = $("#ov"); if (o) o.remove(); }
+  function hostOf(u) { try { return new URL(u).hostname; } catch (e) { return "the holder's page"; } }
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closePreview(); });
 
   function timeline(room) {
     var h = '<div class="list"><table><thead><tr><th style="width:16%">When</th><th>What</th><th style="width:14%">Status</th><th style="width:28%">Source</th></tr></thead><tbody>';

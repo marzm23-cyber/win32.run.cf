@@ -7,6 +7,7 @@ A self-contained page that shows the archive as a desktop program. It touches no
 - Rules built in: nothing is copied or embedded (every record links to its holder), the rights label is shown as the holder's statement, and "Ask before use" / "Link only" stay visible on every row.
 - Rooms: Image Room (search, rights filters, detail), Timeline & Record, Rights check, Sources, About.
 - Record fields: `id, title, holder, rights_label, rights_class (public|cc|ask|link), use, url, note, kind, people_possible`.
+- Optional `thumb` (https address or site path): shown in the link preview only for `public` or `cc` records. Without it the preview shows the original placeholder drawing. Clicking "Preview & open at the holder" opens a small window (title, description, rights, Open or Cancel) before anyone leaves.
 
 ## Filling it from Notion ("sync archive")
 Records live in two Notion tables on the XP build plan page: **XP site archive library (Steam Plant)** and **XP site archive timeline (Steam Plant)**.
