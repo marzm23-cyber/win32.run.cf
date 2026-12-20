@@ -16,3 +16,5 @@ static/generated
 src/lib/generated
 # copied from node_modules on every build
 static/ruffle
+# copied from node_modules on every build
+static/admin/yaml
