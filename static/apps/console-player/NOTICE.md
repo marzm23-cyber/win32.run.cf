@@ -18,6 +18,6 @@ private spec build only, on Marcellus's decision (route 1). Replace before any p
 
 Not taken: its script, CDN scripts, ffmpeg, YouTube/radio/voice features, other skins.
 
-## Artwork not in this repo
-`console/plate.png` (the console picture, cut from Apple's 1996 home page) is NOT cleared and is gitignored here.
-Without it the player shows a plain grey body with the text and buttons in place.
+## Artwork
+`console/plate.png` is cut from Apple's 1996 home page and is NOT cleared. Marcellus chose on Dec 20 to use it
+anyway, knowing a takedown request is possible. If one arrives, delete the file; the player then shows a plain grey body.
