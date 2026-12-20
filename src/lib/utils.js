@@ -110,7 +110,7 @@ export function parse_bool(value){
 
 export function set_theme(theme='xp'){
   if(theme == 'xp'){
-    document.querySelector('#theme').href = 'https://unpkg.com/xp.css';
+    document.querySelector('#theme').href = 'https://unpkg.com/xp.css@0.2.6';
   } else if(theme == 'none'){
     document.querySelector('#theme').href = '';
   }
