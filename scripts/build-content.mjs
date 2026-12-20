@@ -140,8 +140,45 @@ function build(item, parentId, trail, top) {
 
 for (const item of entries) build(item, DESKTOP, 'Desktop', true);
 
+let musicOut = null;
+// ---- Music library: content/music.yaml -> static/apps/itunes-player/tracks.js (the player reads that file) ----
+const musicFile = path.join(root, 'content/music.yaml');
+if (fs.existsSync(musicFile)) {
+  const music = YAML.parse(fs.readFileSync(musicFile, 'utf8')) || {};
+  const albums = music.albums || [];
+  const tracks = music.tracks || [];
+  const albumIds = new Set();
+  const trackIds = new Set();
+  for (const a of albums) {
+    const w = `music.yaml, album "${a.name || a.id || '?'}"`;
+    if (!a.id) fail(`${w}: missing "id".`);
+    else if (albumIds.has(a.id)) fail(`${w}: the id "${a.id}" is used twice.`);
+    albumIds.add(a.id);
+    if (!a.name) fail(`${w}: missing "name".`);
+    if (!a.artist) fail(`${w}: missing "artist".`);
+    if (a.art) localUrl(a.art, w);
+  }
+  for (const t of tracks) {
+    const w = `music.yaml, track "${t.title || t.id || '?'}"`;
+    if (!t.id) fail(`${w}: missing "id".`);
+    else if (trackIds.has(t.id)) fail(`${w}: the id "${t.id}" is used twice.`);
+    trackIds.add(t.id);
+    if (!t.title) fail(`${w}: missing "title".`);
+    if (!albumIds.has(t.album)) fail(`${w}: its album "${t.album}" isn't in the albums list.`);
+    if (!t.rights || !String(t.rights).trim()) fail(`${w}: add a "rights" line saying who made it and why you can share it here (for example: "Mine, recorded 2019" or "Used with permission from X").`);
+    if (t.src) localUrl(t.src, w);
+  }
+  const web = (u) => (isUrl(u) ? u : '/' + u.replace(/^\/+/, ''));
+  const lib = {
+    albums: albums.map((a) => ({ ...a, art: a.art ? web(a.art) : undefined })),
+    tracks: tracks.map(({ rights, ...t }) => ({ ...t, src: t.src ? web(t.src) : '' })),
+    playlists: music.playlists || [],
+  };
+  musicOut = '/* GENERATED from content/music.yaml by scripts/build-content.mjs. Do not edit by hand: use /admin or music.yaml. */\nwindow.PLAYER_LIBRARY = ' + JSON.stringify(lib, null, 2) + ';\n';
+}
+
 if (errors.length) {
-  console.error('\nThe site content has problems. Fix these in content/site.yaml, then build again:\n');
+  console.error('\nThe site content has problems. Fix these in content/site.yaml or content/music.yaml, then build again:\n');
   for (const e of errors) console.error('  - ' + e);
   console.error('');
   process.exit(1);
@@ -153,6 +190,10 @@ for (const [rel, text] of noteFiles) {
   fs.mkdirSync(path.dirname(full), { recursive: true });
   fs.writeFileSync(full, text);
 }
+if (musicOut) fs.writeFileSync(path.join(root, 'static/apps/itunes-player/tracks.js'), musicOut);
+// The admin page edits YAML in the browser; give it the same YAML reader the build uses (already installed, nothing new).
+fs.rmSync(path.join(root, 'static/admin/yaml'), { recursive: true, force: true });
+fs.cpSync(path.join(root, 'node_modules/yaml/browser/dist'), path.join(root, 'static/admin/yaml'), { recursive: true });
 fs.writeFileSync(path.join(root, 'static/json/hard_drive.json'), JSON.stringify(drive, null, 2));
 // The same content as plain data, for the search-engine pages (/work, sitemap, tags).
 fs.mkdirSync(path.join(root, 'src/lib/generated'), { recursive: true });

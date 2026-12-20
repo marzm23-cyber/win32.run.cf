@@ -18,6 +18,7 @@ const config = {
           '/images/*',
           '/js/*',
           '/json/*',
+          '/admin/*',
         ]
       }
     })

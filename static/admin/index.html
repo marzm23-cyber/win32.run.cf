@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Site admin</title>
+<style>
+  :root { --blue:#0a246a; --face:#ece9d8; --line:#aca899; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:13px Tahoma, Verdana, sans-serif; background:#fff; color:#000; }
+  header { background:linear-gradient(#245edb,#1941a5); color:#fff; padding:8px 16px; display:flex; gap:16px; align-items:center; }
+  header h1 { font-size:16px; margin:0; flex:1; }
+  header button { font:inherit; }
+  main { max-width:1100px; margin:0 auto; padding:16px; }
+  nav.tabs { display:flex; gap:2px; border-bottom:1px solid var(--line); margin-bottom:12px; }
+  nav.tabs button { border:1px solid var(--line); border-bottom:0; background:var(--face); padding:6px 16px; font:inherit; cursor:pointer; border-radius:4px 4px 0 0; }
+  nav.tabs button.on { background:#fff; font-weight:bold; position:relative; top:1px; }
+  h2 { font-size:15px; margin:18px 0 6px; }
+  input, select, textarea, button { font:inherit; }
+  input[type=text], input[type=number], select, textarea { border:1px solid #7f9db9; padding:3px 4px; max-width:100%; }
+  textarea { width:100%; min-height:80px; }
+  button { background:linear-gradient(#fff,#ece9d8); border:1px solid #003c74; border-radius:3px; padding:3px 10px; cursor:pointer; }
+  button.primary { background:linear-gradient(#5aa05a,#2f7a2f); color:#fff; font-weight:bold; padding:6px 16px; }
+  button.danger { color:#900; }
+  button:disabled { opacity:.5; cursor:default; }
+  table { border-collapse:collapse; width:100%; }
+  th { text-align:left; background:var(--face); border:1px solid var(--line); padding:4px 6px; font-weight:normal; }
+  td { border:1px solid #ddd; padding:3px 4px; vertical-align:top; }
+  td input[type=text] { width:100%; }
+  .album { border:1px solid var(--line); margin:12px 0; border-radius:4px; }
+  .album > .head { background:var(--face); padding:8px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .album > .head label { display:flex; flex-direction:column; font-size:11px; color:#444; }
+  .box { border:1px solid var(--line); border-radius:4px; padding:10px; margin:8px 0; background:#fafaf5; }
+  .item { border:1px solid #ccc; border-radius:4px; padding:6px 8px; margin:6px 0; background:#fff; }
+  .item .row { display:flex; flex-wrap:wrap; gap:8px; align-items:flex-end; }
+  .item .row label { display:flex; flex-direction:column; font-size:11px; color:#444; flex:1 1 160px; }
+  .kids { margin-left:20px; border-left:3px solid #c7d5f0; padding-left:8px; }
+  .muted { color:#555; } .bad { color:#b00; font-weight:bold; } .ok { color:#060; }
+  #bar { position:sticky; bottom:0; background:var(--face); border-top:1px solid var(--line); padding:10px 16px; display:flex; gap:12px; align-items:center; }
+  #bar span { flex:1; }
+  .pill { font-size:11px; background:#ffe9a8; border:1px solid #c9a227; border-radius:8px; padding:0 6px; }
+  .bad-row td { background:#fff0f0; }
+  code { background:#eee; padding:0 3px; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Site admin</h1>
+  <span id="who" class="muted" style="color:#cfe"></span>
+  <button id="signout" hidden>Sign out</button>
+</header>
+<main id="app">Loading…</main>
+<div id="bar" hidden>
+  <span id="status">No changes yet.</span>
+  <button id="discard">Throw away my changes</button>
+  <button id="send" class="primary">Send for review</button>
+</div>
+
+<script type="module">
+import * as YAML from './yaml/index.js';
+
+/* ------------------------------------------------------------------
+   SETTINGS FOR THIS SITE. To reuse this page on another site (Bump My
+   Head, the Seattle archive), copy this folder and change only this box.
+   ------------------------------------------------------------------ */
+const CONFIG = {
+  title: 'XP site admin',
+  repo: 'marzm23-cyber/win32.run.cf',
+  base: 'main',
+  uploadDir: 'static/files/music',        // where uploaded songs and covers go
+  deskUploadDir: 'static/files/uploads',  // where uploaded desktop files go
+  files: {                                // content files this admin edits
+    music: { path: 'content/music.yaml', tab: 'Music' },
+    site:  { path: 'content/site.yaml',  tab: 'Site & desktop' },
+  },
+  maxMB: 20,                              // the site build refuses bigger files
+};
+/* ------------------------------------------------------------------ */
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+const API = 'https://api.github.com/repos/' + CONFIG.repo;
+const TOKEN_KEY = 'admin.token.' + CONFIG.repo;
+let token = localStorage.getItem(TOKEN_KEY) || '';
+let docs = {}, shas = {}, original = {}, uploads = {}, tab = 'music', dirty = false;
+
+document.title = CONFIG.title; $('#title').textContent = CONFIG.title;
+
+/* ---------- GitHub ---------- */
+async function gh(path, opts = {}) {
+  const r = await fetch(API + path, { ...opts, headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + token, ...(opts.body ? { 'Content-Type': 'application/json' } : {}) } });
+  if (!r.ok) {
+    let m = ''; try { m = (await r.json()).message; } catch {}
+    const e = new Error(r.status === 401 ? 'GitHub did not accept that key. It may be mistyped or expired.' : r.status === 403 || r.status === 404 ? `GitHub said no (${r.status}). The key needs access to ${CONFIG.repo} with Contents and Pull requests set to Read and write. ${m}` : `GitHub error ${r.status}: ${m}`);
+    e.status = r.status; throw e;
+  }
+  return r.json();
+}
+const b64 = (s) => { const b = new TextEncoder().encode(s); let t = ''; b.forEach((x) => (t += String.fromCharCode(x))); return btoa(t); };
+const unb64 = (s) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, '')), (c) => c.charCodeAt(0)));
+
+async function load() {
+  const me = await fetch('https://api.github.com/user', { headers: { Authorization: 'Bearer ' + token } }).then((r) => r.ok ? r.json() : null).catch(() => null);
+  $('#who').textContent = me ? 'Signed in as ' + me.login : '';
+  for (const [k, f] of Object.entries(CONFIG.files)) {
+    const j = await gh(`/contents/${f.path}?ref=${CONFIG.base}`);
+    const text = unb64(j.content);
+    docs[k] = YAML.parseDocument(text); original[k] = String(docs[k]); shas[k] = j.sha;
+  }
+  $('#signout').hidden = false;
+  render();
+}
+
+/* ---------- small helpers ---------- */
+const js = (k) => docs[k].toJS();
+const P = (a) => esc(JSON.stringify(a));
+const slug = (s) => String(s).toLowerCase().replace(/\.[^.]+$/, (m) => m).replace(/[^a-z0-9.]+/g, '-').replace(/^-+|-+$/g, '') || 'file';
+function touch() { dirty = true; updateBar(); }
+function setVal(k, path, v) { docs[k].setIn(path, v); touch(); }
+function addTo(k, path, obj) { docs[k].addIn(path, docs[k].createNode(obj)); touch(); }
+function del(k, path) { docs[k].deleteIn(path); touch(); }
+function swap(k, path, i, j) { const seq = docs[k].getIn(path, true); const it = seq.items; if (j < 0 || j >= it.length) return; [it[i], it[j]] = [it[j], it[i]]; touch(); }
+function changed() { return Object.keys(docs).filter((k) => String(docs[k]) !== original[k]); }
+function nextId(list, prefix) { let n = 0; list.forEach((x) => { const m = new RegExp('^' + prefix + '(\\d+)$').exec(x.id || ''); if (m) n = Math.max(n, +m[1]); }); return prefix + (n + 1); }
+
+function fileToB64(file) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(file); }); }
+async function stash(file, dir) {
+  if (file.size > CONFIG.maxMB * 1048576) { alert(`"${file.name}" is ${(file.size / 1048576).toFixed(1)} MB. The site can only hold files up to ${CONFIG.maxMB} MB here. For bigger songs, host them elsewhere and paste the https:// link in the file box instead.`); return null; }
+  let name = slug(file.name), path = dir + '/' + name, n = 2;
+  while (uploads[path]) { path = dir + '/' + n++ + '-' + name; }
+  uploads[path] = await fileToB64(file);
+  return path.replace(/^static\//, '');
+}
+
+/* ---------- checks before sending ---------- */
+function problems() {
+  const out = [];
+  const m = js('music') || {}, albums = m.albums || [], tracks = m.tracks || [];
+  const ids = new Set(albums.map((a) => a.id));
+  albums.forEach((a) => { if (!a.name) out.push(`An album (${a.id}) has no name.`); if (!a.artist) out.push(`Album "${a.name || a.id}" has no artist.`); });
+  tracks.forEach((t) => {
+    if (!t.title) out.push(`A track in album ${t.album} has no title.`);
+    if (!ids.has(t.album)) out.push(`Track "${t.title}" is not in an album.`);
+    if (!String(t.rights || '').trim()) out.push(`Track "${t.title || t.id}" needs a rights line.`);
+  });
+  const need = { image: 'src', video: 'src', audio: 'src', flash: 'src', page: 'src', link: 'url', toy: 'url' };
+  (function walk(list, where) {
+    (list || []).forEach((it) => { const kind = kindOf(it); if (!kind) return;
+      if (need[kind] && !String(it[need[kind]] || '').trim()) out.push(`${where}: "${it[kind]}" needs a ${need[kind]}.`);
+      if (kind === 'folder') walk(it.items, it.folder);
+    });
+  })((js('site') || {}).desktop, 'Desktop');
+  return out;
+}
+
+/* ---------- screens ---------- */
+const KINDS = ['folder', 'note', 'image', 'video', 'audio', 'flash', 'page', 'link', 'toy'];
+const kindOf = (it) => KINDS.find((k) => k in it);
+const KIND_LABEL = { folder:'Folder', note:'Text note', image:'Photo', video:'Video', audio:'Song file', flash:'Flash animation', page:'Web page file', link:'Link to another site', toy:'Web toy (shown in a window)' };
+const FIELDS = { folder:[['slug','Web name (no spaces)'],['summary','One-line description']], note:[], image:[['src','File or link','file'],['alt','Describe the picture']], video:[['src','File or link','file'],['poster','Cover picture','file']], audio:[['src','File or link','file']], flash:[['src','File or link','file']], page:[['src','File or link','file']], link:[['url','Web address']], toy:[['url','Web address']] };
+
+function inp(k, path, val, type = 'text', extra = '') { return `<input type="${type}" data-k="${k}" data-path="${P(path)}" data-type="${type}" value="${esc(val ?? '')}" ${extra}>`; }
+
+function musicTab() {
+  const m = js('music') || {}, albums = m.albums || [], tracks = m.tracks || [];
+  let h = `<p class="muted">Each album is a box. Songs live inside it. Every song needs a <b>rights</b> line: who made it and why you can put it on the site (for example "Mine, recorded 2019" or "Used with permission from the band"). Nothing goes public until you merge the request on GitHub.</p>
+  <button data-act="addAlbum">+ New album</button>`;
+  albums.forEach((a, ai) => {
+    const mine = tracks.map((t, ti) => ({ t, ti })).filter((x) => x.t.album === a.id).sort((x, y) => (x.t.n || 0) - (y.t.n || 0));
+    h += `<div class="album"><div class="head">
+      <label>Album name${inp('music', ['albums', ai, 'name'], a.name)}</label>
+      <label>Artist${inp('music', ['albums', ai, 'artist'], a.artist)}</label>
+      <label>Year${inp('music', ['albums', ai, 'year'], a.year, 'number', 'style="width:80px"')}</label>
+      <label>Genre${inp('music', ['albums', ai, 'genre'], a.genre)}</label>
+      <label>Cover (file or link)${inp('music', ['albums', ai, 'art'], a.art)}</label>
+      <label>Upload cover<input type="file" accept="image/*" data-upload="${P({ k:'music', path:['albums', ai, 'art'], dir:CONFIG.uploadDir + '/covers' })}"></label>
+      <button data-act="delAlbum" data-i="${ai}" class="danger">Delete album</button></div>
+      <table><tr><th style="width:44px">#</th><th>Title</th><th>Audio file or link</th><th>Rights (required)</th><th style="width:130px"></th></tr>`;
+    mine.forEach(({ t, ti }, pos) => {
+      const bad = !String(t.rights || '').trim();
+      h += `<tr class="${bad ? 'bad-row' : ''}"><td>${inp('music', ['tracks', ti, 'n'], t.n, 'number', 'style="width:44px"')}</td>
+        <td>${inp('music', ['tracks', ti, 'title'], t.title)}</td>
+        <td>${inp('music', ['tracks', ti, 'src'], t.src, 'text', 'placeholder="empty = player makes a demo tune"')}<br><input type="file" accept="audio/*" data-upload="${P({ k:'music', path:['tracks', ti, 'src'], dir:CONFIG.uploadDir })}"></td>
+        <td>${inp('music', ['tracks', ti, 'rights'], t.rights, 'text', 'placeholder="Who made it / permission"')}</td>
+        <td><select data-k="music" data-path="${P(['tracks', ti, 'album'])}" data-type="text" title="Move to another album">${albums.map((x) => `<option value="${esc(x.id)}" ${x.id === a.id ? 'selected' : ''}>${esc(x.name || x.id)}</option>`).join('')}</select>
+        <button data-act="delTrack" data-i="${ti}" class="danger" title="Delete song">✕</button></td></tr>`;
+    });
+    h += `</table><div style="padding:6px 8px;display:flex;gap:12px;align-items:center"><button data-act="addTrack" data-id="${esc(a.id)}">+ Add a song</button>
+      <label>Add several song files at once: <input type="file" multiple accept="audio/*" data-bulk="${esc(a.id)}"></label></div></div>`;
+  });
+  return h;
+}
+
+function siteTab() {
+  const s = js('site') || {};
+  const fields = [['title','Site title'],['description','One-sentence description'],['url','Real web address'],['portfolio_url','Cargo portfolio address'],['share_image','Share picture (file path)']];
+  let h = `<h2>Site</h2><div class="box"><div class="row" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px">`;
+  fields.forEach(([f, label]) => (h += `<label style="display:flex;flex-direction:column;font-size:11px;color:#444">${label}${inp('site', ['site', f], (s.site || {})[f])}</label>`));
+  h += `</div></div><h2>Desktop</h2><p class="muted">Folders, notes, photos, links. Items at the top level show up as icons on the desktop.</p>` + list('site', ['desktop'], s.desktop || [], true);
+  return h;
+}
+function addBar(path, top) {
+  return `<div style="margin:6px 0"><select data-newkind="${P(path)}">${KINDS.map((k) => `<option value="${k}">${KIND_LABEL[k]}</option>`).join('')}</select> <button data-act="addItem" data-path="${P(path)}" data-top="${top ? 1 : 0}">+ Add</button></div>`;
+}
+function list(k, path, items, top) {
+  let h = '';
+  items.forEach((it, i) => {
+    const kind = kindOf(it); if (!kind) { h += `<div class="item bad">Unknown item (check site.yaml)</div>`; return; }
+    const p = [...path, i];
+    h += `<div class="item"><div class="row"><span class="pill">${KIND_LABEL[kind]}</span>
+      <label>Name${inp(k, [...p, kind], it[kind])}</label>`;
+    FIELDS[kind].forEach(([f, label, file]) => {
+      h += `<label>${label}${inp(k, [...p, f], it[f])}${file ? `<input type="file" data-upload="${P({ k, path:[...p, f], dir:CONFIG.deskUploadDir })}">` : ''}</label>`;
+    });
+    h += `<span><button data-act="up" data-path="${P(path)}" data-i="${i}">↑</button> <button data-act="down" data-path="${P(path)}" data-i="${i}">↓</button> <button class="danger" data-act="delItem" data-path="${P(p)}">Delete</button></span></div>`;
+    if (kind === 'note') h += `<label style="font-size:11px;color:#444">Text<textarea data-k="${k}" data-path="${P([...p, 'text'])}" data-type="text">${esc(it.text || '')}</textarea></label>`;
+    if (kind === 'folder') h += `<div class="kids">${list(k, [...p, 'items'], it.items || [], false)}${addBar([...p, 'items'], false)}</div>`;
+    h += `</div>`;
+  });
+  return h + (top ? addBar(path, true) : '');
+}
+
+function render() {
+  const keep = window.scrollY;
+  if (!token || !docs.music) { $('#bar').hidden = true; return; }
+  $('#app').innerHTML = `<nav class="tabs">${[['music', CONFIG.files.music.tab], ['site', CONFIG.files.site.tab]].map(([k, l]) => `<button data-tab="${k}" class="${tab === k ? 'on' : ''}">${l}</button>`).join('')}</nav>` + (tab === 'music' ? musicTab() : siteTab());
+  $('#bar').hidden = false; updateBar(); window.scrollTo(0, keep);
+}
+function updateBar() {
+  const c = changed(), u = Object.keys(uploads).length;
+  $('#status').textContent = c.length || u ? `Changed: ${c.map((k) => CONFIG.files[k].tab).join(', ')}${u ? ` · ${u} file${u > 1 ? 's' : ''} to upload` : ''}` : 'No changes yet.';
+  $('#send').disabled = !(c.length || u); $('#discard').disabled = !(c.length || u);
+}
+
+function loginScreen(msg = '') {
+  $('#bar').hidden = true;
+  $('#app').innerHTML = `<h2>Sign in</h2>${msg ? `<p class="bad">${esc(msg)}</p>` : ''}
+  <p>This page changes your site by sending GitHub a "pull request". Nothing goes public until you merge it. To prove it is you, paste a GitHub key once. It stays in this browser only.</p>
+  <ol>
+    <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub: new fine-grained key</a>.</li>
+    <li>Name it "site admin". Expiry: 90 days. Repository access: <b>Only select repositories</b>, then pick <code>${esc(CONFIG.repo.split('/')[1])}</code>.</li>
+    <li>Under Permissions → Repository, set <b>Contents</b> and <b>Pull requests</b> to <b>Read and write</b>. Click Generate token and copy it.</li>
+    <li>Paste it here:</li>
+  </ol>
+  <input type="password" id="tok" style="width:360px" placeholder="github_pat_…"> <button id="go" class="primary">Sign in</button>`;
+  $('#go').onclick = async () => { token = $('#tok').value.trim(); localStorage.setItem(TOKEN_KEY, token); start(); };
+}
+
+/* ---------- events ---------- */
+document.addEventListener('change', async (e) => {
+  const t = e.target;
+  if (t.dataset.path && t.dataset.k) {
+    let v = t.value; if (t.dataset.type === 'number') v = v === '' ? undefined : Number(v);
+    const path = JSON.parse(t.dataset.path);
+    if (v === undefined) del(t.dataset.k, path); else setVal(t.dataset.k, path, v);
+    if (path.includes('rights')) t.closest('tr')?.classList.toggle('bad-row', !String(v || '').trim());
+    if (t.tagName === 'SELECT') render();
+  } else if (t.dataset.upload && t.files[0]) {
+    const o = JSON.parse(t.dataset.upload); const p = await stash(t.files[0], o.dir);
+    if (p) { setVal(o.k, o.path, p); render(); }
+  } else if (t.dataset.bulk && t.files.length) {
+    const aid = t.dataset.bulk;
+    for (const f of t.files) {
+      const p = await stash(f, CONFIG.uploadDir); if (!p) continue;
+      const tracks = js('music').tracks || [];
+      const n = Math.max(0, ...tracks.filter((x) => x.album === aid).map((x) => x.n || 0)) + 1;
+      addTo('music', ['tracks'], { id: nextId(tracks, 't'), title: f.name.replace(/\.[^.]+$/, '').replace(/[_]+/g, ' '), album: aid, n, src: p, rights: '', plays: 0, rating: 0 });
+    }
+    render();
+  }
+});
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.tab) { tab = b.dataset.tab; return render(); }
+  const act = b.dataset.act, m = js('music') || {};
+  if (act === 'addAlbum') { addTo('music', ['albums'], { id: nextId(m.albums || [], 'a'), name: 'New album', artist: '', year: new Date().getFullYear(), genre: '', seed: Math.floor(Math.random() * 99) + 1, art: '' }); render(); }
+  if (act === 'delAlbum') { const a = m.albums[+b.dataset.i]; if ((m.tracks || []).some((t) => t.album === a.id)) return alert('This album still has songs. Delete them or move them to another album first.'); if (confirm(`Delete album "${a.name}"?`)) { del('music', ['albums', +b.dataset.i]); render(); } }
+  if (act === 'addTrack') { const tr = m.tracks || []; addTo('music', ['tracks'], { id: nextId(tr, 't'), title: 'New song', album: b.dataset.id, n: Math.max(0, ...tr.filter((x) => x.album === b.dataset.id).map((x) => x.n || 0)) + 1, src: '', rights: '', plays: 0, rating: 0 }); render(); }
+  if (act === 'delTrack') { const t = m.tracks[+b.dataset.i]; if (confirm(`Delete "${t.title}"? (Playlists that listed it keep working.)`)) { del('music', ['tracks', +b.dataset.i]); render(); } }
+  if (act === 'addItem') {
+    const path = JSON.parse(b.dataset.path), kind = document.querySelector(`[data-newkind="${CSS.escape(b.dataset.path)}"]`).value;
+    const tpl = { folder: { folder: 'New folder', items: [] }, note: { note: 'New note.txt', text: 'Type here.\n' }, image: { image: 'Photo.jpg', src: '', alt: '' }, video: { video: 'Video.mp4', src: '' }, audio: { audio: 'Song.mp3', src: '' }, flash: { flash: 'Animation.swf', src: '' }, page: { page: 'Page.html', src: '' }, link: { link: 'Link', url: 'https://' }, toy: { toy: 'Toy', url: 'https://' } }[kind];
+    if (kind === 'folder' && b.dataset.top === '1') { tpl.slug = 'new-folder-' + Date.now().toString(36).slice(-4); tpl.summary = ''; }
+    addTo('site', path, tpl); render();
+  }
+  if (act === 'delItem') { if (confirm('Delete this item (and anything inside it)?')) { del('site', JSON.parse(b.dataset.path)); render(); } }
+  if (act === 'up' || act === 'down') { const i = +b.dataset.i; swap('site', JSON.parse(b.dataset.path), i, act === 'up' ? i - 1 : i + 1); render(); }
+});
+$('#signout').onclick = () => { localStorage.removeItem(TOKEN_KEY); token = ''; docs = {}; $('#signout').hidden = true; $('#who').textContent = ''; loginScreen(); };
+$('#discard').onclick = () => { if (!confirm('Throw away everything you changed on this page?')) return; for (const k in docs) docs[k] = YAML.parseDocument(original[k]); uploads = {}; dirty = false; render(); };
+window.addEventListener('beforeunload', (e) => { if (changed().length || Object.keys(uploads).length) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- send for review ---------- */
+$('#send').onclick = async () => {
+  const bad = problems();
+  if (bad.length && !confirm('These need fixing first (the site build would fail):\n\n- ' + bad.slice(0, 8).join('\n- ') + (bad.length > 8 ? `\n…and ${bad.length - 8} more` : '') + '\n\nSend anyway? (You can fix them later on the pull request.)')) return;
+  const btn = $('#send'); btn.disabled = true;
+  const say = (t) => ($('#status').textContent = t);
+  try {
+    say('Making a safe copy of the site…');
+    const base = await gh(`/git/ref/heads/${CONFIG.base}`);
+    const branch = 'admin-edit-' + new Date().toISOString().replace(/[-:T]/g, '').slice(0, 12);
+    await gh('/git/refs', { method: 'POST', body: JSON.stringify({ ref: 'refs/heads/' + branch, sha: base.object.sha }) });
+    const put = async (path, content, msg, sha) => gh('/contents/' + path, { method: 'PUT', body: JSON.stringify({ message: msg, content, branch, ...(sha ? { sha } : {}) }) });
+    const ch = changed(), up = Object.entries(uploads); let n = 0;
+    for (const [p, c] of up) { say(`Uploading file ${++n} of ${up.length}…`); await put(p, c, 'Admin: upload ' + p.split('/').pop()); }
+    for (const k of ch) { say('Saving ' + CONFIG.files[k].tab + '…'); await put(CONFIG.files[k].path, b64(String(docs[k])), 'Admin: update ' + CONFIG.files[k].path, shas[k]); }
+    say('Opening the review request…');
+    const names = ch.map((k) => CONFIG.files[k].tab).join(' and ') || 'files';
+    const pr = await gh('/pulls', { method: 'POST', body: JSON.stringify({ title: 'Admin edit: ' + names, head: branch, base: CONFIG.base, body: `Made with the /admin page.\n\nChanged: ${names}\nUploaded files: ${up.length}\n\nNothing is live until this is merged. The preview link appears in the checks below in about a minute.` }) });
+    uploads = {}; dirty = false;
+    $('#app').innerHTML = `<h2 class="ok">Sent for review ✓</h2><p>Your changes are waiting in a pull request. The live site has not changed.</p>
+      <p><a href="${esc(pr.html_url)}" target="_blank" rel="noopener"><b>Open the pull request #${pr.number}</b></a></p>
+      <ol><li>Wait about a minute for the preview link to show up under the checks.</li><li>Open the preview and look it over.</li><li>Happy? Press <b>Merge pull request</b>. Not happy? Press <b>Close pull request</b> and nothing changes.</li></ol>
+      <button onclick="location.reload()">Start another edit</button>`;
+    $('#bar').hidden = true;
+  } catch (err) { say('Could not send: ' + err.message); btn.disabled = false; }
+};
+
+async function start() {
+  if (!token) return loginScreen();
+  try { $('#app').textContent = 'Loading…'; await load(); }
+  catch (err) { token = err.status === 401 ? '' : token; if (err.status === 401) localStorage.removeItem(TOKEN_KEY); loginScreen(err.message); }
+}
+start();
+</script>
+</body>
+</html>
