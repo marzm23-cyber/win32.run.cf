@@ -1,0 +1,21 @@
+{
+  "_readme": "SAMPLE DATA. Replace this file with the real export of the Steam Plant image log. Each record links to its holder; nothing is copied. rights_class is one of: public, cc, ask, link.",
+  "sample": true,
+  "counts": { "records": 2858, "sets": 164 },
+  "records": [
+    { "id": "r1", "title": "Lake Union Steam Plant, exterior (c. 1914)", "holder": "UW Libraries, PH Coll 1296", "rights_label": "Public Domain, per holder page", "rights_class": "public", "use": "Link", "url": "https://example.com/holder/lake-union", "note": "Source page says \"Public Domain\". Opens at the holder. Not copied here.", "kind": "image" },
+    { "id": "r2", "title": "Georgetown Steam Plant, 8 photos", "holder": "Atlas Obscura (user uploads)", "rights_label": "Rights not stated", "rights_class": "ask", "use": "Ask before use", "url": "https://example.com/holder/atlas", "note": "No licence on the page, so this is link only until someone checks with the uploader.", "kind": "image" },
+    { "id": "r3", "title": "Second Saturday open day (set)", "holder": "Flickr uploader", "rights_label": "CC BY 2.0, per photo page", "rights_class": "cc", "use": "Link", "url": "https://example.com/holder/flickr-set", "note": "Licence printed on the Flickr page. The date is an inference only.", "kind": "set" },
+    { "id": "r4", "title": "Commons file series: Georgetown Steam Plant", "holder": "Commons authors", "rights_label": "Per Commons page", "rights_class": "cc", "use": "Link", "url": "https://example.com/holder/commons", "note": "Holder not read for each file. Item rows live in the image log.", "kind": "set" },
+    { "id": "r5", "title": "Boiler room, drawing sheet", "holder": "Library of Congress (HAER)", "rights_label": "No known restrictions", "rights_class": "public", "use": "Link", "url": "https://example.com/holder/loc", "note": "Matched by caption to the colour transparencies. Opens at the holder.", "kind": "image" },
+    { "id": "r6", "title": "Event shoot, interior (set)", "holder": "Flickr uploader", "rights_label": "All rights reserved", "rights_class": "link", "use": "Link only", "url": "https://example.com/holder/flickr-event", "note": "Never embedded. People may appear, so ask before any use.", "kind": "set", "people_possible": true },
+    { "id": "r7", "title": "Turbine hall, interior view", "holder": "Seattle Municipal Archives", "rights_label": "Not yet checked", "rights_class": "ask", "use": "Ask before use", "url": "https://example.com/holder/sma", "note": "Second-hand credit only. Check the holder before any use.", "kind": "image" },
+    { "id": "r8", "title": "Nomination photographs and figures", "holder": "Landmark nomination file", "rights_label": "Public record, holder to confirm", "rights_class": "ask", "use": "Ask before use", "url": "https://example.com/holder/nomination", "note": "Document images from a public file. Confirm the holder.", "kind": "document" }
+  ],
+  "timeline": [
+    { "when": "1906 to 1907", "what": "The Georgetown Steam Plant is built.", "status": "fact", "source": "Project page" },
+    { "when": "c. 1914", "what": "Lake Union Steam Plant exterior photographed.", "status": "fact", "source": "UW Libraries, PH Coll 1296" },
+    { "when": "Before 2014", "what": "Open days held, based on photo dates only.", "status": "inference", "source": "Flickr photo dates" },
+    { "when": "2014", "what": "Monthly public days begin.", "status": "conflict", "source": "Wikipedia and City Light say 2014; photo dates suggest earlier" }
+  ]
+}

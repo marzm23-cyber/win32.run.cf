@@ -24,6 +24,11 @@
             path: './programs/music_player.svelte',
         },
         {
+            name: 'Steam Plant Archive',
+            icon: '/images/xp/icons/SteamPlant.png',
+            path: './programs/steam_plant.svelte',
+        },
+        {
             name: 'Notepad',
             icon: '/images/xp/icons/Notepad.png',
             path: './programs/notepad.svelte',
@@ -69,6 +74,11 @@
             name: 'Music',
             icon: '/images/xp/icons/MusicPlayer.png',
             path: './programs/music_player.svelte',
+        },
+        {
+            name: 'Steam Plant Archive',
+            icon: '/images/xp/icons/SteamPlant.png',
+            path: './programs/steam_plant.svelte',
         },
         {
             name: 'Notepad',
