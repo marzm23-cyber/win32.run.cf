@@ -43,7 +43,7 @@
     onMount(async () => {
         //load other pure js lib
         loadjs([
-            "https://unpkg.com/panzoom@9.4.0/dist/panzoom.min.js"
+            "/vendor/panzoom-9.4.0/panzoom.min.js"
         ]);
     });
 

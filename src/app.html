@@ -9,9 +9,9 @@
 		<meta name="description" content="Yet another Windows XP in the browser, but with a File System and comes with it, Programs."/>
 		%sveltekit.head%
 		<!--desktop-only-start-->
-		<link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css" />
-		<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-		<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+		<link rel="stylesheet" href="/vendor/jquery-ui-1.13.2/jquery-ui.min.css" />
+		<script src="/vendor/jquery-3.7.1/jquery.min.js"></script>
+		<script src="/vendor/jquery-ui-1.13.2/jquery-ui.min.js"></script>
 		<!--desktop-only-end-->
 
 		<style>
@@ -193,7 +193,7 @@
 			})
 		</script>
 		
-		<script src="//unpkg.com/loadjs@latest/dist/loadjs.min.js"></script>
+		<script src="/vendor/loadjs-4.3.0/loadjs.min.js"></script>
 
 		<script>
 			function load_assets(assets, completion){
