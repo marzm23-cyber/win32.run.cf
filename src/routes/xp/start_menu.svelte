@@ -24,6 +24,11 @@
             path: './programs/music_player.svelte',
         },
         {
+            name: 'Music (WMP7)',
+            icon: '/images/xp/icons/MusicPlayer.png',
+            path: './programs/music_wmp.svelte',
+        },
+        {
             name: 'Steam Plant Archive',
             icon: '/images/xp/icons/SteamPlant.png',
             path: './programs/steam_plant.svelte',
@@ -74,6 +79,11 @@
             name: 'Music',
             icon: '/images/xp/icons/MusicPlayer.png',
             path: './programs/music_player.svelte',
+        },
+        {
+            name: 'Music (WMP7)',
+            icon: '/images/xp/icons/MusicPlayer.png',
+            path: './programs/music_wmp.svelte',
         },
         {
             name: 'Steam Plant Archive',

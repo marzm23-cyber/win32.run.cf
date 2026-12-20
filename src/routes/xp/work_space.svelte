@@ -112,6 +112,19 @@
             runningPrograms.update(values => {
                 return [...values, program];
             })
+        } else if(path == './programs/music_wmp.svelte'){
+            // only one WMP7 Music window: a second click brings the open one forward
+            let open = $runningPrograms.find(p => p.exec_path == path);
+            if(open){
+                if(open.window?.minimized) open.window.restore(); else open.window?.focus?.();
+            } else {
+                const Program = (await import('./programs/music_wmp.svelte')).default;
+                let program = mount(Program, {
+                    target: node_ref,
+                    props: {id: short.generate(), parentNode: node_ref, exec_path: path, get_self: () => program}
+                });
+                runningPrograms.update(values => [...values, program]);
+            }
         } else if(path == './programs/music_player.svelte'){
             // only one Music window: a second click brings the open one forward
             let open = $runningPrograms.find(p => p.exec_path == path);

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Music</title><link rel="icon" href="data:,"><link rel="stylesheet" href="player.css"></head>
+<body>
+<div id="app">
+  <div id="topbar"><img id="logo" src="skin/logo16.png" alt=""><div id="menubar" role="menubar"></div></div>
+  <img id="swoosh" src="skin/swoosh.png" alt="">
+  <div id="body">
+    <img id="leftext" src="skin/left-ext.png" alt="" draggable="false">
+    <nav id="tabs" role="tablist" aria-label="Sections"></nav>
+    <div id="cornercell"><img id="corner" src="skin/corner.png" alt="" draggable="false"></div>
+    <section id="center">
+      <div id="vis" aria-hidden="true"></div>
+      <div id="well" role="tabpanel"></div>
+      <div id="statusbar"><span id="status" aria-live="polite">Ready</span><span id="clock">00:00</span></div>
+    </section>
+    <aside id="pl">
+      <div class="plhead"><b>Now Playing</b><span class="plsel"><span>Current Playlist</span><i></i></span></div>
+      <div class="pllist"><ol id="plist"></ol></div>
+      <div class="plfoot"><span id="plcount">0 songs</span><span id="total">Total Time: 0:00</span></div>
+    </aside>
+    <div id="deck">
+      <div id="ctl">
+        <img id="ctlbg" src="skin/controls-paused.png" alt="" draggable="false">
+        <button id="play" aria-label="Play"></button>
+        <button id="stop" aria-label="Stop"></button>
+        <div id="seekwrap"><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek"></div>
+        <label id="mutewrap" title="Mute"><input id="mute" type="checkbox" aria-label="Mute"></label>
+        <div id="volwrap"><input id="vol" type="range" min="0" max="100" value="70" aria-label="Volume"></div>
+        <button id="prev" aria-label="Previous"></button>
+        <button id="rew" aria-label="Rewind 10 seconds"></button>
+        <button id="ffwd" aria-label="Forward 10 seconds"></button>
+        <button id="next" aria-label="Next"></button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="tracks.js"></script><script src="player.js"></script>
+</body></html>
