@@ -24,7 +24,11 @@ function loadLibrary(){
   /* sample rows (a whole sample file, or a row marked sample) are never shown to visitors */
   if(lib&&typeof lib==="object"&&lib.sample!==true){base=lib.media_base||"";films=(Array.isArray(lib.films)?lib.films:[]).filter(function(f){return f&&f.src&&f.sample!==true&&(!Array.isArray(f.sites)||f.sites.indexOf("xp")>-1)}).map(function(f){
    return{title:f.title||"Untitled",year:f.year||"",description:f.description||"",src:url(f.src),poster:url(f.poster),length:f.length||""}})}
-  if(films.length)pick(0,false);
+  if(!films.length){/* nothing real yet: use the public-domain stand-in if the site has one */
+   return fetch("/json/films-standin.json").then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(d){
+    if(d&&Array.isArray(d.films))films=d.films.filter(function(f){return f&&f.src}).map(function(f){return{title:f.title||"Untitled",year:f.year||"",description:f.description||"",src:url(f.src),poster:url(f.poster),length:f.length||""}});
+    if(films.length)pick(0,false);render()})}
+  pick(0,false);
   render()})}
 
 /* ---- screens ---- */
