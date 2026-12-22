@@ -29,6 +29,11 @@
             path: './programs/music_wmp.svelte',
         },
         {
+            name: 'Picture Viewer',
+            icon: '/images/xp/icons/WindowsPictureandFaxViewer.png',
+            path: './programs/image_viewer.svelte',
+        },
+        {
             name: 'Steam Plant Archive',
             icon: '/images/xp/icons/SteamPlant.png',
             path: './programs/steam_plant.svelte',
@@ -84,6 +89,11 @@
             name: 'Media Player 7',
             icon: '/images/xp/icons/MusicPlayer.png',
             path: './programs/music_wmp.svelte',
+        },
+        {
+            name: 'Picture Viewer',
+            icon: '/images/xp/icons/WindowsPictureandFaxViewer.png',
+            path: './programs/image_viewer.svelte',
         },
         {
             name: 'Steam Plant Archive',
