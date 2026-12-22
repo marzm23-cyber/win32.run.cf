@@ -66,6 +66,11 @@
             path: './programs/steam_plant.svelte',
         },
         {
+            name: 'LAN Party Archive',
+            icon: '/images/xp/icons/LanPartyArchive.png',
+            path: './programs/lan_party.svelte',
+        },
+        {
             name: 'Notepad',
             icon: '/images/xp/icons/Notepad.png',
             path: './programs/notepad.svelte',
@@ -135,6 +140,11 @@
             name: 'Steam Plant Archive',
             icon: '/images/xp/icons/SteamPlant.png',
             path: './programs/steam_plant.svelte',
+        },
+        {
+            name: 'LAN Party Archive',
+            icon: '/images/xp/icons/LanPartyArchive.png',
+            path: './programs/lan_party.svelte',
         },
         {
             name: 'Notepad',

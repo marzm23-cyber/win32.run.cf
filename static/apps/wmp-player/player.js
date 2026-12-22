@@ -46,7 +46,12 @@ function makeSeekable(){var src=audio.src,id=cur;if(!src||/^blob:/i.test(src)||f
   audio.addEventListener("loadedmetadata",function once(){audio.removeEventListener("loadedmetadata",once);try{audio.currentTime=pos}catch(e){}if(was)audio.play().catch(function(){})});audio.src=u}).catch(function(){})}
 audio.onended=function(){if(cur+1<tracks.length)load(cur+1,true);else setStatus("Stopped")};
 audio.onerror=function(){if(cur>=0)setStatus("Could not load: "+tracks[cur].title)};
-window.addEventListener("message",function(e){if(e.origin!==location.origin)return;if(e.data&&e.data.type==="music:system-volume"){systemVol=Math.max(0,Math.min(1,+e.data.value||0));vol()}});
+/* A clip from another program (the LAN Party Archive): added to the top of the playlist and played. Only https addresses. */
+function playClip(c){if(!c||typeof c.src!=="string"||!/^https:\/\//i.test(c.src))return;
+ tracks=tracks.filter(function(t){return!t.clip});tracks.unshift({title:String(c.title||"Clip"),artist:String(c.by||""),album:"",src:c.src,art:"",video:true,clip:true});
+ tab=0;load(0,true);if($("plcount"))renderPlaylist()}
+window.addEventListener("message",function(e){if(e.origin!==location.origin)return;if(e.data&&e.data.type==="music:system-volume"){systemVol=Math.max(0,Math.min(1,+e.data.value||0));vol()}else if(e.data&&e.data.type==="wmp:clip")playClip(e.data.clip)});
+try{var cp=new URLSearchParams(location.search).get("clip");if(cp)playClip(JSON.parse(cp))}catch(e){}
 // Menu bar: only items that do something
 var MENUS=[["File",[["Close",function(){try{parent.postMessage({type:"music:close"},location.origin)}catch(e){}}]]],
  ["View",[["Now Playing",function(){tab=0;render()}],["Media Library",function(){tab=3;render()}]]],
