@@ -18,6 +18,7 @@ tracks:
     album: a9
     n: 1
     src: "files/music/papajona-beanone/01-track-1.mp3"
+    duration: 274
     rights: "Rights belong to Sport'n'Life Records. Unreleased music, shared here with permission."
     plays: 0
     rating: 0
@@ -26,6 +27,7 @@ tracks:
     album: a9
     n: 2
     src: "files/music/papajona-beanone/02-track-2.mp3"
+    duration: 193.5
     rights: "Rights belong to Sport'n'Life Records. Unreleased music, shared here with permission."
     plays: 0
     rating: 0
@@ -34,6 +36,7 @@ tracks:
     album: a9
     n: 3
     src: "files/music/papajona-beanone/03-track-3.mp3"
+    duration: 218.2
     rights: "Rights belong to Sport'n'Life Records. Unreleased music, shared here with permission."
     plays: 0
     rating: 0
@@ -42,6 +45,7 @@ tracks:
     album: a9
     n: 4
     src: "files/music/papajona-beanone/04-track-4.mp3"
+    duration: 222.4
     rights: "Rights belong to Sport'n'Life Records. Unreleased music, shared here with permission."
     plays: 0
     rating: 0
@@ -50,6 +54,7 @@ tracks:
     album: a9
     n: 5
     src: "files/music/papajona-beanone/05-track-5.mp3"
+    duration: 248.2
     rights: "Rights belong to Sport'n'Life Records. Unreleased music, shared here with permission."
     plays: 0
     rating: 0
@@ -58,6 +63,7 @@ tracks:
     album: a9
     n: 6
     src: "files/music/papajona-beanone/06-track-6.mp3"
+    duration: 234.2
     rights: "Rights belong to Sport'n'Life Records. Unreleased music, shared here with permission."
     plays: 0
     rating: 0
@@ -66,6 +72,7 @@ tracks:
     album: a9
     n: 7
     src: "files/music/papajona-beanone/07-track-7.mp3"
+    duration: 211.6
     rights: "Rights belong to Sport'n'Life Records. Unreleased music, shared here with permission."
     plays: 0
     rating: 0
@@ -74,6 +81,7 @@ tracks:
     album: a9
     n: 8
     src: "files/music/papajona-beanone/08-track-8.mp3"
+    duration: 247.1
     rights: "Rights belong to Sport'n'Life Records. Unreleased music, shared here with permission."
     plays: 0
     rating: 0
@@ -82,6 +90,7 @@ tracks:
     album: a9
     n: 9
     src: "files/music/papajona-beanone/09-track-9.mp3"
+    duration: 236.4
     rights: "Rights belong to Sport'n'Life Records. Unreleased music, shared here with permission."
     plays: 0
     rating: 0
@@ -90,6 +99,7 @@ tracks:
     album: a9
     n: 10
     src: "files/music/papajona-beanone/10-track-10.mp3"
+    duration: 157.2
     rights: "Rights belong to Sport'n'Life Records. Unreleased music, shared here with permission."
     plays: 0
     rating: 0
@@ -98,6 +108,7 @@ tracks:
     album: a9
     n: 11
     src: "files/music/papajona-beanone/11-track-11.mp3"
+    duration: 168.8
     rights: "Rights belong to Sport'n'Life Records. Unreleased music, shared here with permission."
     plays: 0
     rating: 0
@@ -106,6 +117,7 @@ tracks:
     album: a9
     n: 12
     src: "files/music/papajona-beanone/12-track-12.mp3"
+    duration: 624.7
     rights: "Rights belong to Sport'n'Life Records. Unreleased music, shared here with permission."
     plays: 0
     rating: 0
@@ -114,6 +126,7 @@ tracks:
     album: a9
     n: 13
     src: "files/music/papajona-beanone/13-track-13.mp3"
+    duration: 201.3
     rights: "Rights belong to Sport'n'Life Records. Unreleased music, shared here with permission."
     plays: 0
     rating: 0
@@ -122,6 +135,7 @@ tracks:
     album: a9
     n: 14
     src: "files/music/papajona-beanone/14-track-14.mp3"
+    duration: 189.4
     rights: "Rights belong to Sport'n'Life Records. Unreleased music, shared here with permission."
     plays: 0
     rating: 0
