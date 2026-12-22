@@ -4,6 +4,7 @@
     import axios from 'axios';
     import { hardDrive, wallpaper, contextMenu } from '../../lib/store';
     import { bliss_wallpaper, wallpapers_folder, SortOptions, SortOrders } from '../../lib/system';
+    import { load_library, wallpaper_photos } from '../../lib/library';
     let dispatcher = createEventDispatcher();
 
     let assets_loaded = false;
@@ -81,8 +82,29 @@
         }
     }
 
+    // Bliss stays the default. If the library has photos ticked as wallpaper, the first one is the desktop picture
+    // and all of them are added to the Wallpapers folder so they can be picked later.
     async function load_wallpaper(){
         $wallpaper = bliss_wallpaper;
+        let lib = await load_library();
+        let photos = wallpaper_photos(lib);
+        if(photos.length == 0) return;
+        let now = (new Date()).getTime();
+        hardDrive.update(drive => {
+            let ids = [];
+            for(let [i, p] of photos.entries()){
+                let id = 'lib-wallpaper-' + (p.id || i);
+                let ext = (/(\.[A-Za-z0-9]+)(\?|$)/.exec(p.url) || [null, '.jpg'])[1].toLowerCase();
+                let name = (p.title || 'Wallpaper ' + (i + 1)) + ext;
+                drive[id] = {id, type: 'file', name, basename: p.title || 'Wallpaper ' + (i + 1), ext, storage_type: 'remote', url: p.url,
+                    size: 1, parent: wallpapers_folder, children: [], date_created: now, date_modified: now,
+                    sort_option: SortOptions.NONE, sort_order: SortOrders.ASCENDING};
+                ids.push(id);
+            }
+            drive[wallpapers_folder].children.push(...ids);
+            return drive;
+        });
+        $wallpaper = 'lib-wallpaper-' + (photos[0].id || 0);
     }
 
     function preload_context_menus(){
