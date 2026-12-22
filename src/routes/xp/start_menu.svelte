@@ -36,11 +36,6 @@
         },
         null,
         {
-            name: 'Media Player Classic',
-            icon: '/images/xp/icons/MPC.png',
-            path: './programs/media_player_classic.svelte',
-        },
-        {
             name: 'Music',
             icon: '/images/xp/icons/MusicPlayer.png',
             path: './programs/music_player.svelte',
