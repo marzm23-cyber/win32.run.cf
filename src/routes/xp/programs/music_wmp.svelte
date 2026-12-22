@@ -25,7 +25,7 @@
         min_height: Math.min(360, ws_size.height - 10),
         width: Math.min(940, ws_size.width - 20),
         height: Math.min(600, ws_size.height - 20),
-        icon: '/images/xp/icons/WMV.png',
+        icon: '/images/xp/icons/MediaPlayer7Films.png',
         id: id,
         exec_path
     };
