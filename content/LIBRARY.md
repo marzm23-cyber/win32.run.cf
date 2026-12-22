@@ -1,14 +1,14 @@
 # Site library: photos, films and words
 
-Marcellus fills in three Notion tables. A sync turns them into one file, `static/json/library.json`, which the desktop programs read. No code to touch.
+Marcellus fills in three Notion tables. A sync turns them into one file, `static/json/library.json`, which the XP and Win95 sites both read. No code to touch.
 
 | Notion table | What goes in a row |
 | --- | --- |
-| XP site photo library | one photo: Title, Series, Year, Caption, Order, Photo (drop the file), Alt text, and ticks for Show on site, Wallpaper, Profile picture, Favorite |
-| XP site film library | one film: Title, Year, Description, Order, Film (drop the file) or Film link, Poster, Length, Show on site |
-| XP site words and links | one line of text or one link, with "Where" saying which program uses it (Messenger, About, Links, Burn a Disc, Shared Folder, Desktop, Startup) |
+| XP site photo library | one photo: Title, Series, Year, Caption, Order, Photo (drop the file), Alt text, and ticks for Show on XP, Show on Win95, Wallpaper, Profile picture, Favorite, Outtake. Date added fills itself |
+| XP site film library | one film: Title, Year, Description, Order, Film (drop the file) or Film link, Poster, Length, Show on XP, Show on Win95 |
+| XP site words and links | one line of text or one link, with "Where" saying which program uses it (About, Links, Desktop, Startup, Shared Folder, LAN Party Archive, Photostream, Journal, Webring, Downloads, Internet Explorer, Messenger) |
 
-Rows only reach the site when **Show on site** is ticked. "Private note" is never exported.
+A row reaches a site only when that site's tick (**Show on XP** or **Show on Win95**) is on. "Private note" is never exported.
 
 ## The file: `static/json/library.json` (format version 1)
 
@@ -18,22 +18,24 @@ Rows only reach the site when **Show on site** is ticked. "Private note" is neve
   "sample": false,
   "media_base": "",
   "photos": [
-    { "id": "p1", "series": "Example series", "title": "Perimeter Road", "year": 2019,
-      "caption": "", "alt": "", "order": 1, "src": "files/examples/photo.jpg",
-      "width": 1600, "height": 1067,
-      "wallpaper": false, "profile": false, "favorite": false }
+    { "id": "p1", "series": "", "title": "", "year": 2019, "caption": "", "alt": "", "order": 1,
+      "src": "https://... or path", "width": 1600, "height": 1067,
+      "wallpaper": false, "profile": false, "favorite": false, "outtake": false,
+      "added": "2026-12-22", "sites": ["xp", "win95"] }
   ],
-  "series": [ { "name": "Example series", "order": 1, "count": 1, "cover": "p1" } ],
+  "series": [ { "name": "", "order": 1, "count": 1, "cover": "p1" } ],
   "films": [
-    { "id": "f1", "title": "Boiler room", "year": 2019, "description": "", "order": 1,
-      "src": "files/examples/test-video.mp4", "poster": "files/examples/photo.jpg", "length": "0:10" }
+    { "id": "f1", "title": "", "year": 2019, "description": "", "order": 1,
+      "src": "", "poster": "", "length": "0:10", "added": "2026-12-22", "sites": ["xp"] }
   ],
   "words": {
-    "Messenger": [ { "key": "greeting", "text": "hey!", "link": "", "order": 1 } ],
-    "About": [], "Links": [], "Burn a Disc": [], "Shared Folder": [], "Desktop": [], "Startup": []
+    "About": [ { "key": "", "text": "", "link": "", "order": 1, "sites": ["xp"] } ],
+    "Links": [], "Desktop": [], "Startup": [], "Shared Folder": [], "LAN Party Archive": [],
+    "Photostream": [], "Journal": [], "Webring": [], "Downloads": [], "Internet Explorer": [], "Messenger": []
   }
 }
 ```
+The committed file is empty (`sample: false`, no rows) until Marcellus fills the tables in. Each program must filter on its own site: keep rows whose `sites` includes `"xp"` (or `"win95"`). `outtake` photos are only for the Outtakes folder, not for Photostream or the viewer.
 
 Rules for programs reading it:
 - `src`, `poster` are either a path under the site (`files/...`) or a full `https://` URL. Programs must treat both the same. When `media_base` is set, a relative `src` is `media_base + src`.
