@@ -1,12 +1,12 @@
-import { queueProgram } from '../../../store';
-import { recycle_bin_id, doctypes } from '../../../system';
+import { queueProgram, wallpaper } from '../../../store';
+import { recycle_bin_id, doctypes, previewable_exts } from '../../../system';
 export let make = ({type, originator}) => {
     //originator: a wrapped fs item, i.e, file, folder, drive
     // {item: item, open: fn(), my_computer_instance: obj})
 
     return {
         required_width: 180 + 20,
-        required_height: 27*4 + 20,
+        required_height: 27*5 + 20,
         menu: [
             [
                 ...originator.item.parent != recycle_bin_id ? [
@@ -30,6 +30,12 @@ export let make = ({type, originator}) => {
                             })
                         }
                     })
+                }] : [],
+                ...originator.item.parent != recycle_bin_id
+                && previewable_exts.includes(originator.item.ext)
+                && originator.item.storage_type == 'remote' ? [{
+                    name: 'Set as Desktop Background',
+                    action: () => wallpaper.set(originator.item.id)
                 }] : []
             ]
         ]

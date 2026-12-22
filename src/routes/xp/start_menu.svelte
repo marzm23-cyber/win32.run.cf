@@ -36,11 +36,6 @@
         },
         null,
         {
-            name: 'Media Player Classic',
-            icon: '/images/xp/icons/MPC.png',
-            path: './programs/media_player_classic.svelte',
-        },
-        {
             name: 'Music',
             icon: '/images/xp/icons/MusicPlayer.png',
             path: './programs/music_player.svelte',
@@ -64,6 +59,11 @@
             name: 'Steam Plant Archive',
             icon: '/images/xp/icons/SteamPlant.png',
             path: './programs/steam_plant.svelte',
+        },
+        {
+            name: 'LAN Party Archive',
+            icon: '/images/xp/icons/LanPartyArchive.png',
+            path: './programs/lan_party.svelte',
         },
         {
             name: 'Notepad',
@@ -137,6 +137,11 @@
             path: './programs/steam_plant.svelte',
         },
         {
+            name: 'LAN Party Archive',
+            icon: '/images/xp/icons/LanPartyArchive.png',
+            path: './programs/lan_party.svelte',
+        },
+        {
             name: 'Shared Folder',
             icon: '/images/xp/icons/SharedFolder.png',
             path: './programs/shared_folder.svelte',
@@ -198,12 +203,12 @@
         })
     }
 
-    async function show_shutdown_panel(){
+    async function show_shutdown_panel(mode = 'turnoff'){
         const ShutDownPanel = (await import('./shutdown_panel.svelte')).default;
         let panel;
         panel = mount(ShutDownPanel, {
             target: document.querySelector('#desktop'),
-            props: { get_self: () => panel }
+            props: { get_self: () => panel, mode }
         });
         hide();
     }
@@ -440,11 +445,11 @@
 
     <div class="w-full h-[40px] shrink-0 flex items-center justify-end px-2" 
         style:background-image="linear-gradient(rgb(66, 130, 214) 0%, rgb(59, 133, 224) 3%, rgb(65, 138, 227) 5%, rgb(65, 138, 227) 17%, rgb(60, 135, 226) 21%, rgb(55, 134, 228) 26%, rgb(52, 130, 227) 29%, rgb(46, 126, 225) 39%, rgb(35, 116, 223) 49%, rgb(32, 114, 219) 57%, rgb(25, 110, 219) 62%, rgb(23, 107, 216) 72%, rgb(20, 104, 213) 75%, rgb(17, 101, 210) 83%, rgb(15, 97, 203) 88%)">
-        <div class="p-1 rounded-sm hover:brightness-110 flex flex-row items-center" on:click={show_shutdown_panel}>
+        <div class="p-1 rounded-sm hover:brightness-110 flex flex-row items-center" on:click={() => show_shutdown_panel('logoff')}>
             <div class="w-6 h-6 bg-[url(/images/xp/icons/Logout.png)] bg-contain"></div>
             <span class="text-slate-50 text-[11px] ml-1">Log Off</span>
         </div>
-        <div class="p-1 ml-2 rounded-sm hover:brightness-110 flex flex-row items-center" on:click={show_shutdown_panel}>
+        <div class="p-1 ml-2 rounded-sm hover:brightness-110 flex flex-row items-center" on:click={() => show_shutdown_panel('turnoff')}>
             <div class="w-6 h-6 bg-[url(/images/xp/icons/Power.png)] bg-contain" ></div>
             <span class="text-slate-50 text-[11px] ml-1">Turn Off Computer</span>
         </div>
