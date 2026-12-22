@@ -1,8 +1,8 @@
 // Turns rows exported from the three Notion library tables into static/json/library.json.
 // Usage: node scripts/library-sync.mjs rows.json [out.json]
 // rows.json = { "photos": [...], "films": [...], "words": [...] } with the Notion column names.
-// Each photo/film row needs a "src" (a path under static/ or an https link): the sync step that
-// downloads Notion files and uploads them to the chosen host fills that in before this runs.
+// Each photo/film row needs a "src" (a path on the site or an https link). scripts/media-upload.py
+// uploads the files from Notion and prints the src, width and height to fill in before this runs.
 // A row is kept if "Show on XP" or "Show on Win95" is ticked; its `sites` list says which. Each program filters by its own site. "Private note" is never written out.
 import fs from 'node:fs';
 import path from 'node:path';

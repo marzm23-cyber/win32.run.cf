@@ -47,7 +47,14 @@ Rules for programs reading it:
 - Version bumps only add fields. A program must ignore fields it doesn't know.
 
 ## Where the files live
-The repo is public, so photos and films are not committed. The sync uploads them to a host Marcellus chooses (see `scripts/library-sync.mjs`). Until then `src` can be a link he pastes.
+The repo is public, so photos and films are not committed. They live in Cloudflare KV, in the namespace `xp-site-media`, bound to the Pages project as `MEDIA`. The site serves them from its own address: `src` is `media/photos/<hash>-<name>.jpg` or `media/films/<hash>-<name>.mp4`, answered by `src/routes/media/[...key]/+server.js`.
+
+- Free plan limits: 1 GB in total, 25 MB a file, 100,000 reads a day, 1,000 writes a day. Past them Cloudflare refuses requests, it does not charge.
+- A changed file gets a new name, so visitors never see an old copy. Remove files that no row uses from the KV namespace.
+- Another site (Win95) sets its own `media_base` to `https://win32-run-cf-a95.pages.dev/`.
+- Uploads are closed by default. Each sync opens them for one hour with a one-time code. See `scripts/media-upload.py`.
 
 ## Sync
+First run `scripts/media-upload.py` on the files from Notion. It shrinks photos, removes camera and location data, uploads, and prints each `src`, `width` and `height` to put in rows.json.
+
 `node scripts/library-sync.mjs rows.json` where rows.json is `{ "photos": [...], "films": [...], "words": [...] }` with the Notion column names. Fixes are always plain-English messages naming the row.
