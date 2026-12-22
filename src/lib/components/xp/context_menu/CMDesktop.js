@@ -19,7 +19,7 @@ export let make = ({type, originator}) => {
 
     return {
         required_width: 180 + 20,
-        required_height: 27*1 + 20,
+        required_height: 27*2 + 20,
         menu: [
             [
                 // {
@@ -52,6 +52,22 @@ export let make = ({type, originator}) => {
                 //         }),
                 //     ]
                 // },
+                {
+                    name: 'Arrange Icons',
+                    action: () => {
+                        // sort the desktop icons by name and drop any spots the visitor dragged them to
+                        hardDrive.update(data => {
+                            let folder = data[originator.id];
+                            if(folder == null) return data;
+                            folder.children = [...folder.children].sort((a, b) =>
+                                (data[a]?.name || '').localeCompare(data[b]?.name || '', undefined, {sensitivity: 'base'}));
+                            for(let id of folder.children){
+                                if(data[id]) delete data[id].desktop_css_transform;
+                            }
+                            return data;
+                        });
+                    }
+                },
                 {
                     name: 'Refresh',
                     action: () => {

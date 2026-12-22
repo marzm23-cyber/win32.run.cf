@@ -4,9 +4,11 @@
     import TrayIcon from '../../lib/components/xp/TrayIcon.svelte';
 
     let time = get_time();
+    let date = get_date();
 
     let interval = setInterval(() => {
         time = get_time();
+        date = get_date();
     }, 1000);
 
     onDestroy(() => {
@@ -15,6 +17,10 @@
 
     function get_time(){
         return (new Date()).toLocaleString('en-US', { hour: 'numeric', minute: 'numeric', hour12: true });
+    }
+
+    function get_date(){
+        return (new Date()).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
     }
 
     async function open_volume_adjust(e){
@@ -43,5 +49,5 @@
     <a class="text-slate-50 text-[11px] px-1 underline" href="/work" target="_blank" rel="noopener" title="Plain text version of this site">Plain site</a>
     <TrayIcon icon="/images/xp/icons/SecurityError.png"></TrayIcon>
     <TrayIcon icon="{$systemVolume > 0.03 ? '/images/xp/icons/Volume.png' : '/images/xp/icons/Mute.png'}" tooltip_message="Adjust volume" on_click={open_volume_adjust}></TrayIcon>
-    <span class="text-slate-50 text-[11px] px-1">{time}</span>
+    <span class="text-slate-50 text-[11px] px-1" title={date}>{time}</span>
 </div>
