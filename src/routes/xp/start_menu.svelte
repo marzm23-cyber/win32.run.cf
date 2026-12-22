@@ -34,6 +34,11 @@
             path: './programs/image_viewer.svelte',
         },
         {
+            name: 'Photostream',
+            icon: '/images/xp/icons/MyPictures.png',
+            path: './programs/photostream.svelte',
+        },
+        {
             name: 'Steam Plant Archive',
             icon: '/images/xp/icons/SteamPlant.png',
             path: './programs/steam_plant.svelte',
@@ -94,6 +99,11 @@
             name: 'Picture Viewer',
             icon: '/images/xp/icons/WindowsPictureandFaxViewer.png',
             path: './programs/image_viewer.svelte',
+        },
+        {
+            name: 'Photostream',
+            icon: '/images/xp/icons/MyPictures.png',
+            path: './programs/photostream.svelte',
         },
         {
             name: 'Steam Plant Archive',
