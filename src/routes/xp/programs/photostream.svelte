@@ -25,7 +25,7 @@
         min_height: Math.min(360, ws_size.height - 10),
         width: Math.min(900, ws_size.width - 20),
         height: Math.min(640, ws_size.height - 20),
-        icon: '/images/xp/icons/MyPictures.png',
+        icon: '/images/xp/icons/Photostream.png',
         id: id,
         exec_path
     };

@@ -86,7 +86,7 @@
 
   // Corner pop-up, used rarely: only for a returning visitor when the newest photo is one they have not seen.
   function balloon() {
-    var p = all[0]; if (!p) return;
+    var p = all.slice().sort(function (a, b) { return (b.added || '') < (a.added || '') ? -1 : (b.added || '') > (a.added || '') ? 1 : 0; })[0]; if (!p) return;
     var key = 'photostream-last', last = null;
     try { last = localStorage.getItem(key); localStorage.setItem(key, p.id); } catch (e) {}
     if (!/[?&]balloon=1/.test(q) && (last === null || last === p.id)) return;

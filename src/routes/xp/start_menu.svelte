@@ -35,7 +35,7 @@
         },
         {
             name: 'Photostream',
-            icon: '/images/xp/icons/MyPictures.png',
+            icon: '/images/xp/icons/Photostream.png',
             path: './programs/photostream.svelte',
         },
         {
@@ -102,7 +102,7 @@
         },
         {
             name: 'Photostream',
-            icon: '/images/xp/icons/MyPictures.png',
+            icon: '/images/xp/icons/Photostream.png',
             path: './programs/photostream.svelte',
         },
         {
