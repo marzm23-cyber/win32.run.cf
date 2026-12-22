@@ -31,7 +31,7 @@
     })
 
     async function launch(program){
-        let {fs_item, webapp, copying_obj, target_folder_id, path} = program;
+        let {fs_item, webapp, copying_obj, target_folder_id, path, clip} = program;
 
         if(path == './programs/my_computer.svelte'){
             const Program = (await import('./programs/my_computer.svelte')).default;
@@ -117,11 +117,12 @@
             let open = $runningPrograms.find(p => p.exec_path == path);
             if(open){
                 if(open.window?.minimized) open.window.restore(); else open.window?.focus?.();
+                if(clip) open.play_clip?.(clip);
             } else {
                 const Program = (await import('./programs/music_wmp.svelte')).default;
                 let program = mount(Program, {
                     target: node_ref,
-                    props: {id: short.generate(), parentNode: node_ref, exec_path: path, get_self: () => program}
+                    props: {id: short.generate(), parentNode: node_ref, exec_path: path, clip, get_self: () => program}
                 });
                 runningPrograms.update(values => [...values, program]);
             }
@@ -191,6 +192,23 @@
                     return [...values, program];
                 })
 
+            }
+        } else if(path == './programs/lan_party.svelte'){
+            // only one LAN Party Archive window: a second click brings the open one forward
+            let open = $runningPrograms.find(p => p.exec_path == path);
+            if(open){
+                if(open.window?.minimized) open.window.restore(); else open.window?.focus?.();
+            } else {
+                const Program = (await import('./programs/lan_party.svelte')).default;
+                let program = mount(Program, {
+                    target: node_ref,
+                    props: {id: short.generate(), parentNode: node_ref, exec_path: path, get_self: () => program}
+                });
+
+                //add to program tray
+                runningPrograms.update(values => {
+                    return [...values, program];
+                })
             }
         } else if(path == './programs/flash_player.svelte'){
             const Program = (await import('./programs/flash_player.svelte')).default;
