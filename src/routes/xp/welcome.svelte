@@ -1,9 +1,13 @@
 <script>
     import {onMount, createEventDispatcher} from 'svelte';
+    import { is_returning_visitor } from '../../lib/visit';
 
     let dispatcher = createEventDispatcher();
     let fallback_timer;
     let destroyed = false;
+    const returning = is_returning_visitor();
+    // returning visitors can click or press a key to go straight to the desktop
+    function skip(){ if(returning) done(); }
 
     function done() {
         if (destroyed) return;
@@ -19,7 +23,7 @@
         });
         welcome_audio.addEventListener("ended", () => done());
         welcome_audio.addEventListener("error", () => done());
-        fallback_timer = setTimeout(() => done(), 7000);
+        fallback_timer = setTimeout(() => done(), returning ? 4000 : 7000);
         return () => {
             welcome_audio.pause();
             welcome_audio.src = '';
@@ -29,7 +33,7 @@
 </script>
 
 
-<div class="absolute inset-0 z-50 overflow-hidden flex flex-col bg-[#5a7edc] font-sans">
+<div class="absolute inset-0 z-50 overflow-hidden flex flex-col bg-[#5a7edc] font-sans" on:pointerdown={skip}>
     <div class="h-[70px] bg-[#00309c] flex flex-row items-center shrink-0">
 
     </div>
@@ -43,3 +47,5 @@
     </div>
 
 </div>
+
+<svelte:window on:keydown={skip} />

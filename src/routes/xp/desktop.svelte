@@ -13,6 +13,7 @@
     } from "../../lib/store";
     import Welcome from "./welcome.svelte";
     import * as utils from "../../lib/utils";
+    import { mark_visited } from "../../lib/visit";
     let dispatcher = createEventDispatcher();
 
     let unsubscribers = [
@@ -41,6 +42,7 @@
     let show_welcome = true;
 
     onMount(async () => {
+        mark_visited();
         //load other pure js lib
         loadjs([
             "/vendor/panzoom-9.4.0/panzoom.min.js"
