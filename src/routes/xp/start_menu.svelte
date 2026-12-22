@@ -142,6 +142,11 @@
             path: './programs/lan_party.svelte',
         },
         {
+            name: 'Shared Folder',
+            icon: '/images/xp/icons/SharedFolder.png',
+            path: './programs/shared_folder.svelte',
+        },
+        {
             name: 'Notepad',
             icon: '/images/xp/icons/Notepad.png',
             path: './programs/notepad.svelte',
