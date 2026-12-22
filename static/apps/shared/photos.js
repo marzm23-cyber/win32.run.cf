@@ -18,7 +18,7 @@
   // Turns one row of library.json into the shape the programs use.
   function norm(p, base) {
     var src = url(p.src, base);
-    return { id: p.id || p.title || src, title: p.title || '', src: src, thumb: src, set: p.series || p.set || '', caption: p.caption || '', year: p.year || '', alt: p.alt || '', favorite: !!p.favorite, order: p.order || 0 };
+    return { id: p.id || p.title || src, title: p.title || '', src: src, thumb: src, set: p.series || p.set || '', caption: p.caption || '', year: p.year || '', alt: p.alt || '', favorite: !!p.favorite, order: p.order || 0, added: p.added || '' };
   }
 
   function load() {
@@ -33,7 +33,7 @@
     return fetch('/json/library.json').then(function (r) { return r.ok ? r.json() : {}; })
       .catch(function () { return {}; })
       .then(function (d) {
-        var photos = (d.photos || []).filter(function (p) { return p && p.src; }).map(function (p) { return norm(p, d.media_base); });
+        var photos = (d.photos || []).filter(function (p) { return p && p.src && !p.outtake && (!p.sites || p.sites.indexOf('xp') >= 0); }).map(function (p) { return norm(p, d.media_base); });
         return { sets: d.series || [], photos: photos };
       });
   }
