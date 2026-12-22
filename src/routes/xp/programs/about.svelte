@@ -22,9 +22,9 @@
         min_width: 340,
         min_height: 300,
         width: 430,
-        height: 520,
+        height: 440,
         resizable: false,
-        icon: "/images/xp/icons/explorerproperties.png",
+        icon: "/images/xp/icons/MyComputer.png",
         id: id,
         exec_path,
     };
