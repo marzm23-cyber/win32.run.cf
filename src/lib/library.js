@@ -15,9 +15,12 @@ export function load_library() {
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (!data || data.sample === true) return null;
-        const words = data.words || {};
-        const photos = (data.photos || []).map((p) => ({ ...p, url: media_url(data, p.src) }));
-        return { ...data, photos, words };
+        // Rows carry sites: ["xp","win95"]. Keep the ones meant for this site (rows without the field are kept).
+        const mine = (row) => !Array.isArray(row.sites) || row.sites.includes('xp');
+        const words = {};
+        for (const [place, list] of Object.entries(data.words || {})) words[place] = (list || []).filter(mine);
+        const photos = (data.photos || []).filter(mine).map((p) => ({ ...p, url: media_url(data, p.src) }));
+        return { ...data, photos, words, films: (data.films || []).filter(mine) };
       })
       .catch(() => null);
   }

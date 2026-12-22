@@ -12,6 +12,7 @@
     // Anything that isn't filled in is simply left out.
     let owner_name = '';
     let owner_picture = '';
+    let has_about = false;   // About me shows only once the library has About lines
     // Pinned links (Portfolio and the like): from the desktop shortcuts in content/site.yaml, plus the library's Links.
     let pinned = desktop_links.filter(l => l.url && !/example\./i.test(l.url)).map(l => ({name: l.link, url: l.url}));
 
@@ -20,6 +21,7 @@
         if(!lib) return;
         owner_name = word(lib, 'About', 'name')?.text || '';
         owner_picture = profile_photo(lib)?.url || '';
+        has_about = (lib.words.About || []).length > 0;
         let seen = new Set(pinned.map(l => l.url));
         let extra = (lib.words.Links || []).filter(l => l.link && l.text && !seen.has(l.link)).map(l => ({name: l.text, url: l.link}));
         pinned = [...pinned, ...extra];
@@ -92,6 +94,10 @@
             font: 'bold'
         },
     ]
+
+    $: right_items = has_about
+        ? [...col_2, {name: 'About me', icon: '/images/xp/icons/explorerproperties.png', path: './programs/about.svelte', font: 'bold'}]
+        : col_2;
 
     // All Programs flyout: only programs that really open
     let programs = [
@@ -414,7 +420,7 @@
 
         <!-- ── Right column ── -->
         <div class="w-1/2 flex flex-col shrink-0 px-1 bg-blue-200">
-            {#each col_2 as item}
+            {#each right_items as item}
                 {#if item == null}
                     <div class="my-0.5 mx-auto w-5/6 h-[1px] bg-blue-100 shrink-0"></div>
                 {:else}
