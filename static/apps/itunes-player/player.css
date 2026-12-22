@@ -274,3 +274,26 @@ button.sb{padding:0;font:inherit;cursor:default}
 #seek{cursor:pointer;touch-action:none}
 #seek::before{content:"";position:absolute;left:-6px;right:-6px;top:-8px;bottom:-8px}
 .c-artist{width:21%}.c-album{width:17%}
+
+/* ---------- phones: controls and search on one line, the display under them, three columns, taller rows ---------- */
+@media (max-width:600px){
+  #app{min-width:0}
+  #toolbar{height:auto;flex-wrap:wrap;justify-content:space-between;padding:0 10px 8px}
+  #toolbar .left{width:auto;display:flex;align-items:center;padding-top:4px}
+  .volume{width:84px}
+  #toolbar .right{width:auto;flex:1;padding:4px 0 0 14px}
+  .search{flex:1;padding:8px 0 0}.search .lbl,.browsebtn{display:none}.pill{width:100%}
+  #lcd{order:3;flex:1 0 100%;min-width:0}
+  #body{padding:0 8px}
+  #source{display:none}
+  table{min-width:0}
+  .c-album,.c-genre,.c-rate,.c-plays,.c-fill,tbody td:nth-child(n+5){display:none}
+  .c-name{width:auto}.c-artist{width:36%}
+  #status{padding:0 9px}.fleft,.fright{width:auto}#addpl,#artbtn{display:none}
+  #eqwin{transform:translateX(-50%) scale(.9)}
+}
+@media (max-width:600px),(pointer:coarse) and (max-height:500px){
+  thead th{height:26px}
+  tbody td{height:36px;font-size:13px}
+  #tablewrap{background:#fff}
+}

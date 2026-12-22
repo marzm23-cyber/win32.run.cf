@@ -5,6 +5,7 @@
     const {click_outside} = utils;
     import _ from 'lodash';
     import { zIndex, runningPrograms } from '../../store';
+    import { is_phone } from '../../phone';
 
     export let options = {};
     
@@ -23,6 +24,13 @@
     export let z_index = 0;
 
     onMount(async () => {
+        if(is_phone){
+            // the phone shell sizes the window with CSS: no moving, no resizing
+            zIndex.update(value => value + 1);
+            z_index = $zIndex;
+            node_ref.style.removeProperty('opacity');
+            return;
+        }
         if(options.top == null && options.left == null && window.innerWidth < 640 && options.mobile_maximize !== false){
             // mobile: open maximized when no saved position
             options.top = 0;
@@ -112,6 +120,7 @@
     }
 
     export function loose_focus(){
+        if(is_phone) return; // one program fills the screen, so it keeps focus
         if(z_index == $zIndex){
             console.log('loose focus');
             zIndex.update(value => value + 1);

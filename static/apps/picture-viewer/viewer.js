@@ -2,6 +2,7 @@
 (function () {
   var embed = /[?&](embed=1|chrome=0)/.test(location.search);
   if (embed) document.body.classList.add('embed');
+  if (/[?&]phone=1/.test(location.search)) document.body.classList.add('phone'); /* the phone version: no printing, bigger buttons */
   var $ = function (id) { return document.getElementById(id); };
   var photos = [], cur = 0, scale = 1, tx = 0, ty = 0, picks = [], layout = 'zine';
 

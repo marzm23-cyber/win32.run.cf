@@ -1,6 +1,8 @@
 <script>
     import TaskBar from "./task_bar.svelte";
     import WorkSpace from "./work_space.svelte";
+    import PhoneShell from "./phone/phone_shell.svelte";
+    import { is_phone } from "../../lib/phone";
     import ContextMenu from "../../lib/components/xp/ContextMenu.svelte";
     import axios from "axios";
     import { onMount, onDestroy, createEventDispatcher } from "svelte";
@@ -55,11 +57,15 @@
 </script>
 
 <div id="desktop" class="absolute inset-0 p-0">
+    {#if is_phone}
+    <PhoneShell />
+    {:else}
     <div class="absolute z-0 left-0 right-0 top-0 overflow-hidden" style:bottom="calc(30px + env(safe-area-inset-bottom))">
         <WorkSpace />
     </div>
 
     <TaskBar />
+    {/if}
     <ContextMenu />
 </div>
 

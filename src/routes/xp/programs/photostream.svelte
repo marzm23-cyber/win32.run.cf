@@ -5,6 +5,7 @@
     import { site } from '../../../lib/site';
     import DumbProgress from '../../../lib/components/xp/DumbProgress.svelte';
     import { unmount } from 'svelte';
+    import { is_phone } from '../../../lib/phone';
 
     export let id;
     export let window;
@@ -12,7 +13,7 @@
     export let parentNode;
     export let exec_path;
 
-    const src = '/apps/photostream/index.html?embed=1&owner=' + encodeURIComponent(site.title) + (location.search.includes('demo=1') ? '&demo=1' : '');
+    const src = '/apps/photostream/index.html?embed=1&owner=' + encodeURIComponent(site.title) + (location.search.includes('demo=1') ? '&demo=1' : '') + (is_phone ? '&phone=1' : '');
     let iframe;
     let loaded = false;
 

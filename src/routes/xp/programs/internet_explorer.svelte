@@ -1,4 +1,5 @@
 <script>
+    import { is_phone } from '../../../lib/phone';
     import Window from '../../../lib/components/xp/Window.svelte';
     import {onMount, unmount} from 'svelte';
     import { runningPrograms, zIndex } from '../../../lib/store'
@@ -254,6 +255,7 @@
 <Window options={options} bind:this={window} on_click_close={destroy}>
     <div slot="content" class="absolute inset-1 top-0 flex flex-col bg-xp-yellow overflow-hidden">
 
+        {#if !is_phone}
         <!-- Menu bar -->
         <div class="shrink-0 w-full border-b border-stone-300 flex flex-row items-center justify-between">
             <Menu menu={menu}></Menu>
@@ -262,6 +264,7 @@
                 </div>
             </div>
         </div>
+        {/if}
 
         <!-- Toolbar -->
         <div class="shrink-0 flex flex-row items-center border-b border-stone-300 overflow-hidden flex-wrap">
@@ -271,8 +274,10 @@
             <RButton icon="/images/xp/icons/Forward.png" title="Forward"
                 on_click={forward} expandable={true}
                 disabled={page_index >= nav_history.length - 1} tooltip_message="Forward"></RButton>
+            {#if !is_phone}
             <RButton icon="/images/xp/icons/IEStop.png" title="Stop"
                 on_click={stop} disabled={!loading} tooltip_message="Stop"></RButton>
+            {/if}
             <RButton icon="/images/xp/icons/IERefresh.png" title="Refresh"
                 on_click={refresh} tooltip_message="Refresh (F5)"></RButton>
             <RButton icon="/images/xp/icons/IEHome.png" title="Home"
@@ -290,9 +295,11 @@
                 on_click={() => toggle_sidebar('history')}
                 tooltip_message="View History"></RButton>
 
+            {#if !is_phone}
             <div class="w-[1px] h-[30px] mx-1 border-l border-stone-300"></div>
 
             <RButton icon="/images/xp/icons/Email.png" expandable={true}></RButton>
+            {/if}
         </div>
 
         <!-- Address bar -->

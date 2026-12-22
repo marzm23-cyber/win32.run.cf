@@ -8,6 +8,7 @@
     import Viewer from './my_computer/viewer.svelte';
     import * as finder from '../../../lib/finder'
     import Sidebar from './my_computer/sidebar.svelte';
+    import { is_phone } from '../../../lib/phone';
 
     export let id;//this is the program id, don' confuse with file/folder id
     export let window;
@@ -263,12 +264,14 @@
 <Window options={options} bind:this={window} on_click_close={destroy}>
     
     <div slot="content" class="absolute inset-0.5 flex flex-col bg-xp-yellow overflow-hidden">
+        {#if !is_phone}
         <div class="shrink-0 w-full border-b border-stone-300 flex flex-row items-center justify-between">
             <Menu menu={menu}></Menu>
             <div class="w-[40px] h-full bg-slate-50  flex items-center justify-center">
                 <div class="w-[20px] h-[20px] bg-[url(/images/ms.png)] bg-contain bg-center bg-no-repeat"></div>
             </div>
         </div>
+        {/if}
         <div class="shrink-0 flex flex-row items-center border-b border-stone-300">
             <RButton icon="/images/xp/icons/Back.png" title="Back" 
                     on_click={back}
@@ -281,6 +284,7 @@
                 on_click={up}
                 disabled={history[page_index] == null} ></RButton>
 
+            {#if !is_phone}
             <div class="w-[1px] h-full py-1">
                 <div class=" w-full h-full border-l border-stone-300"></div>
             </div>
@@ -293,6 +297,7 @@
             </div>
 
             <RButton icon="/images/xp/icons/FolderView-Classic.png" expandable={true}></RButton>
+            {/if}
         </div>
         <div class="shrink-0 flex flex-row items-center border-b border-stone-300 text-[11px] items-center">
             <span class="px-2 text-slate-800">Address</span>
@@ -308,7 +313,7 @@
         </div>
         
         <div class="grow flex flex-row overflow-hidden">
-            <Sidebar my_computer_instance={mc_interface} id={history[page_index]} ></Sidebar>
+            {#if !is_phone}<Sidebar my_computer_instance={mc_interface} id={history[page_index]} ></Sidebar>{/if}
             <div class="grow relative bg-blue-100">
                 <Viewer bind:this={viewer} id={history[page_index]}
                     on:open={(e) => open(e.detail.id)} my_computer_instance={mc_interface}>
