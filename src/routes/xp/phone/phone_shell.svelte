@@ -9,7 +9,7 @@
     import { site } from '../../../lib/site';
     import { desktop_folder, my_pictures_id } from '../../../lib/system';
 
-    import { not_on_phone } from '../../../lib/phone';
+    import { not_on_phone, media_player_7 } from '../../../lib/phone';
 
     const icon = (name) => `/images/xp/icons/${name}.png`;
 
@@ -21,6 +21,7 @@
     let now = new Date();
     let songs = null;
     let records = null;
+    let films_fit = false; // true once Media Player 7 has its phone layout
     let body_w = 0;
     let body_h = 0;
 
@@ -31,7 +32,7 @@
     $: items = Object.values($hardDrive || {});
     // everything on the desktop, plus the two programs that only live in the Start menu
     $: programs = [
-        ...($hardDrive?.[desktop_folder]?.children || []).map((id) => $hardDrive[id]).filter((i) => i && !not_on_phone.includes(i.url)).map(to_entry),
+        ...($hardDrive?.[desktop_folder]?.children || []).map((id) => $hardDrive[id]).filter((i) => i && !not_on_phone.includes(i.url) && (films_fit || i.url != media_player_7)).map(to_entry),
         { name: 'Photostream', icon: icon('Photostream'), path: './programs/photostream.svelte' },
         { name: 'Picture Viewer', icon: icon('WindowsPictureandFaxViewer'), path: './programs/image_viewer.svelte' }
     ];
@@ -39,7 +40,7 @@
     $: pictures = items.filter((i) => i.parent == my_pictures_id && i.type == 'file').length;
     const my_pictures = { name: 'My Pictures', icon: icon('MyPictures'), path: './programs/my_computer.svelte', fs_item: { id: my_pictures_id } };
     $: by_path = (path) => programs.find((p) => p.path == './programs/' + path + '.svelte');
-    $: menu_items = [...links, by_path('music_player'), by_path('steam_plant'), by_path('photostream'), my_pictures, by_path('internet_explorer')].filter(Boolean);
+    $: menu_items = [...links, by_path('music_player'), by_path('steam_plant'), by_path('photostream'), by_path('music_wmp'), my_pictures, by_path('internet_explorer')].filter(Boolean);
     $: rows = [
         { icon: icon('IEHistory'), text: now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }), on: true },
         { icon: icon('MyComputer'), text: site.title, on: true, item: by_path('my_computer') },
@@ -146,6 +147,9 @@
         timer = setInterval(() => (now = new Date()), 10000);
         try {
             songs = ((await (await fetch('/apps/itunes-player/tracks.js')).text()).match(/"title":/g) || []).length;
+        } catch (e) {}
+        try {
+            films_fit = (await (await fetch('/apps/wmp-player/player.css')).text()).includes('phone-fit');
         } catch (e) {}
         try {
             records = (await (await fetch('/apps/steam-plant/data.json')).json()).records.length;

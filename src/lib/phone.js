@@ -15,10 +15,11 @@ export const is_phone = detect();
 export const not_on_phone = [
     './programs/minesweeper.svelte',
     './programs/flash_player.svelte',
-    './programs/media_player_classic.svelte',
-    './programs/music_wmp.svelte'
+    './programs/media_player_classic.svelte'
 ];
+// Media Player 7 joins the phone once its phone layout is in (the film player's player.css says phone-fit)
+export const media_player_7 = './programs/music_wmp.svelte';
 // never opened on a phone, not even from a file
 export const blocked_on_phone = ['./programs/minesweeper.svelte', './programs/flash_player.svelte'];
 // files and shortcuts a phone does not list
-export const hidden_on_phone = (item) => is_phone && item != null && (item.ext == '.swf' || not_on_phone.includes(item.url));
+export const hidden_on_phone = (item) => is_phone && item != null && (item.ext == '.swf' || not_on_phone.includes(item.url) || item.url == media_player_7);
