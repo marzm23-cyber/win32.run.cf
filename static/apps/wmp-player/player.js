@@ -1,62 +1,100 @@
 (function(){
 "use strict";
+/* Media Player 7 as the screening room: it plays Marcellus's films and lets a visitor save a frame.
+   Songs live in Music. The film list comes from /json/library.json ("films"), see content/LIBRARY.md. */
 var $=function(id){return document.getElementById(id)};
-var tracks=(window.PLAYER_TRACKS||[]).slice();
-var TABS=[["Now Playing",1],["Media Guide",0],["CD Audio",0],["Media Library",1],["Radio Tuner",0],["Portable Device",0],["Skin Chooser",0]];
-var tab=0,cur=-1,audio=document.createElement("video");audio.preload="none";audio.playsInline=true;audio.id="video";$("vis").appendChild(audio);audio.onclick=function(){toggle()};audio.ondblclick=function(){if(audio.requestFullscreen)audio.requestFullscreen().catch(function(){})}; // no autoplay: nothing loads until Play
-var systemVol=1;
+var films=[],base="";
+var TABS=[["Now Playing"],["Media Library"]];
+var tab=0,cur=-1,systemVol=1;
+var video=document.createElement("video");video.preload="metadata";video.playsInline=true;video.id="video";
+$("vis").appendChild(video);
+video.onclick=function(){toggle()};
+video.ondblclick=function(){if(video.requestFullscreen)video.requestFullscreen().catch(function(){})};
+
 function fmt(s){if(!isFinite(s))return"00:00";s=Math.floor(s);return("0"+Math.floor(s/60)).slice(-2)+":"+("0"+s%60).slice(-2)}
 function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML}
 function setStatus(t){$("status").textContent=t}
-function renderTabs(){var n=$("tabs");n.innerHTML="";TABS.forEach(function(t,i){var b=document.createElement("button");b.className="tab"+(t[1]?"":" slot");b.dataset.k=t[0].toLowerCase().replace(/ /g,"-");b.setAttribute("role","tab");b.setAttribute("aria-selected",i===tab);b.innerHTML=esc(t[0]).replace(" "," <br>");b.setAttribute("aria-label",t[0]);
- if(t[1])b.onclick=function(){tab=i;render()};else{b.setAttribute("aria-disabled","true");b.title="Empty slot: not part of this player";b.onclick=function(){setStatus("[Slot] "+t[0]+" is not part of this player.")}}n.appendChild(b)})}
-function renderPlaylist(){var ul=$("plist");
- if(!tracks.length){ul.innerHTML='<li class="empty">[Slot: no songs yet]</li>'}
- else{ul.innerHTML=tracks.map(function(t,i){return'<li tabindex="0" data-i="'+i+'" class="'+(i===cur?"cur":"")+'"><span>'+esc(t.title)+'</span><span>'+esc(t.dur||"")+'</span></li>'}).join("");
-  [].forEach.call(ul.querySelectorAll("li[data-i]"),function(r){r.ondblclick=function(){load(+r.dataset.i,true)};r.onkeydown=function(e){if(e.key==="Enter")load(+r.dataset.i,true)}})}
- $("plcount").textContent=tracks.length+(tracks.length===1?" song":" songs")}
-function render(){renderTabs();renderPlaylist();var w=$("well");document.body.classList.toggle("vid",tab===0&&cur>=0&&!!(tracks[cur]&&tracks[cur].video));
- if(tab===0){var t=tracks[cur];w.innerHTML=t?'<div class="sub">'+(audio.paused?"Ready":"Playing")+'</div><h2>'+esc(t.title)+'</h2><div class="sub">'+esc(t.artist||"")+(t.album?" &middot; "+esc(t.album):"")+'</div>'+(t.art?'<img class="cover" alt="" src="'+esc(t.art)+'">':"")+'<div class="slotbox">[Slot: visualization]</div>'
-  :'<div class="sub">Ready</div><h2>Now Playing</h2><div class="slotbox">[Slot: no songs yet. Waiting on Marcellus\'s music.]</div>'}
- else{if(!tracks.length){w.innerHTML='<h2>Media Library</h2><div class="slotbox">[Slot: no songs yet. Waiting on Marcellus\'s music.]</div>'}
-  else{w.innerHTML='<h2>Media Library</h2><table><thead><tr><th>#</th><th>Title</th><th>Artist</th><th>Album</th></tr></thead><tbody>'+tracks.map(function(t,i){return'<tr tabindex="0" data-i="'+i+'" class="'+(i===cur?"sel":"")+'"><td>'+(i+1)+'</td><td>'+esc(t.title)+'</td><td>'+esc(t.artist)+'</td><td>'+esc(t.album)+'</td></tr>'}).join("")+'</tbody></table>';
-   [].forEach.call(w.querySelectorAll("tr[data-i]"),function(r){r.ondblclick=function(){load(+r.dataset.i,true)};r.onclick=function(){[].forEach.call(w.querySelectorAll("tr.sel"),function(x){x.className=""});r.className="sel"};r.onkeydown=function(e){if(e.key==="Enter")load(+r.dataset.i,true)}})}}}
-function load(i,play){if(i<0||i>=tracks.length)return;cur=i;audio.src=tracks[i].src;render();if(play)audio.play().catch(function(){setStatus("Could not play this file.")})}
-function toggle(){if(cur<0){if(tracks.length)load(0,true);else setStatus("[Slot] No songs yet.");return}if(audio.paused)audio.play();else audio.pause()}
-function stop(){audio.pause();if(cur>=0)audio.currentTime=0;setStatus("Stopped");$("clock").textContent="00:00"}
-function prev(){if(tracks.length)load((cur-1+tracks.length)%tracks.length,!audio.paused)}
-function next(){if(tracks.length)load((cur+1)%tracks.length,!audio.paused)}
+function url(p){if(!p)return"";if(/^https?:\/\//i.test(p))return p;var q=p.replace(/^\/+/,"");return base?base.replace(/\/*$/,"/")+q:"/"+q}
+function same(u){try{return new URL(u,location.href).origin===location.origin}catch(e){return true}}
+function lenOf(f){return f.length||""}
+
+/* ---- the library ---- */
+function loadLibrary(){
+ fetch("/json/library.json").then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(lib){
+  if(lib&&typeof lib==="object"){base=lib.media_base||"";films=(Array.isArray(lib.films)?lib.films:[]).filter(function(f){return f&&f.src}).map(function(f){
+   return{title:f.title||"Untitled",year:f.year||"",description:f.description||"",src:url(f.src),poster:url(f.poster),length:f.length||""}})}
+  if(films.length)pick(0,false);
+  render()})}
+
+/* ---- screens ---- */
+function renderTabs(){var n=$("tabs");n.innerHTML="";TABS.forEach(function(t,i){var b=document.createElement("button");b.className="tab";b.dataset.k=t[0].toLowerCase().replace(/ /g,"-");b.setAttribute("role","tab");b.setAttribute("aria-selected",i===(tab===0?0:1));b.setAttribute("aria-label",t[0]);b.onclick=function(){tab=i;render()};n.appendChild(b)})}
+function row(f,i){return'<li tabindex="0" data-i="'+i+'" class="'+(i===cur?"cur":"")+'">'+(f.poster?'<img alt="" loading="lazy" src="'+esc(f.poster)+'">':'<span class="nopic"></span>')+'<span class="t"><b>'+esc(f.title)+'</b><i>'+esc([f.year,lenOf(f)].filter(Boolean).join(" · "))+'</i></span></li>'}
+function renderList(){var ul=$("plist");ul.innerHTML=films.map(row).join("");
+ [].forEach.call(ul.querySelectorAll("li[data-i]"),function(r){r.onclick=r.ondblclick=function(){pick(+r.dataset.i,true)};r.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(+r.dataset.i,true)}}});
+ $("plcount").textContent=films.length+(films.length===1?" film":" films")}
+function render(){renderTabs();renderList();var w=$("well"),f=films[cur];
+ document.body.classList.toggle("none",!films.length);
+ document.body.classList.toggle("vid",tab===0&&!!f);
+ if(!films.length){w.innerHTML='<h2>Screening room</h2><div class="empty">Nothing is screening right now.</div>';$("caption").textContent="";return}
+ if(tab===0){w.innerHTML="";$("caption").textContent=f?f.title+(f.year?" ("+f.year+")":""):""}
+ else{w.innerHTML='<h2>Media Library</h2><table><thead><tr><th>Title</th><th>Year</th><th>Length</th></tr></thead><tbody>'+films.map(function(f,i){return'<tr tabindex="0" data-i="'+i+'" class="'+(i===cur?"sel":"")+'"><td>'+esc(f.title)+'</td><td>'+esc(f.year)+'</td><td>'+esc(lenOf(f))+'</td></tr>'}).join("")+'</tbody></table>'+(f&&f.description?'<div class="desc">'+esc(f.description)+'</div>':"");
+  [].forEach.call(w.querySelectorAll("tr[data-i]"),function(r){r.ondblclick=function(){tab=0;pick(+r.dataset.i,true)};r.onclick=function(){pick(+r.dataset.i,false)};r.onkeydown=function(e){if(e.key==="Enter"){tab=0;pick(+r.dataset.i,true)}}})}}
+
+/* ---- playing ---- */
+function pick(i,play){if(i<0||i>=films.length)return;var f=films[i],changed=cur!==i;cur=i;
+ if(changed){if(!same(f.src))video.crossOrigin="anonymous";else video.removeAttribute("crossorigin");video.poster=f.poster||"";video.src=f.src;$("seek").value=0;$("clock").textContent="00:00";setStatus("Ready")}
+ if(tab!==0&&play)tab=0;render();if(play)video.play().catch(function(){setStatus("Could not play this film.")})}
+function toggle(){if(cur<0){if(films.length)pick(0,true);return}if(video.paused)video.play().catch(function(){});else video.pause()}
+function stop(){video.pause();if(cur>=0)video.currentTime=0;setStatus("Stopped");$("clock").textContent="00:00"}
+function prev(){if(films.length)pick((cur-1+films.length)%films.length,!video.paused)}
+function next(){if(films.length)pick((cur+1)%films.length,!video.paused)}
 $("play").onclick=toggle;$("stop").onclick=stop;$("prev").onclick=prev;$("next").onclick=next;
-$("rew").onclick=function(){audio.currentTime=Math.max(0,audio.currentTime-10)};
-$("ffwd").onclick=function(){audio.currentTime=Math.min(audio.duration||0,audio.currentTime+10)};
-$("seek").oninput=function(){if(audio.duration)audio.currentTime=audio.duration*this.value/1000};
-function vol(){audio.volume=($("mute").checked?0:$("vol").value/100)*systemVol;try{localStorage.setItem("player:vol",$("vol").value)}catch(e){}}
+$("rew").onclick=function(){video.currentTime=Math.max(0,video.currentTime-10)};
+$("ffwd").onclick=function(){video.currentTime=Math.min(video.duration||0,video.currentTime+10)};
+$("seek").oninput=function(){if(video.duration)video.currentTime=video.duration*this.value/1000};
+function vol(){video.volume=($("mute").checked?0:$("vol").value/100)*systemVol;try{localStorage.setItem("player:vol",$("vol").value)}catch(e){}}
 $("vol").oninput=vol;$("mute").onchange=vol;
 try{var v=localStorage.getItem("player:vol");if(v!==null)$("vol").value=v}catch(e){}
-audio.onplay=function(){setBg();$("play").setAttribute("aria-label","Pause");render()};
-audio.onpause=function(){setBg();$("play").setAttribute("aria-label","Play");if(!audio.ended)setStatus(cur>=0?"Paused":"Ready")};
-audio.ontimeupdate=function(){if(audio.duration)$("seek").value=Math.round(audio.currentTime/audio.duration*1000);$("clock").textContent=fmt(audio.currentTime);if(!audio.paused&&cur>=0)setStatus("Playing: "+tracks[cur].title)};
-audio.onloadedmetadata=function(){$("total").textContent="Total Time: "+fmt(audio.duration).replace(/^0/,"");makeSeekable()};
-/* Cloudflare Pages sends whole files and cannot start mid-song, so the browser refuses to jump (seekable is empty).
-   When that happens, fetch the song once and play it from memory, where jumping always works. */
+
+/* playing a film stops a song in Music, and the other way round */
+var chan=null;try{chan=new BroadcastChannel("xp-media");chan.onmessage=function(e){if(e.data&&e.data.from!=="film"&&!video.paused)video.pause()}}catch(e){}
+video.onplay=function(){setBg();$("play").setAttribute("aria-label","Pause");if(chan)try{chan.postMessage({from:"film"})}catch(e){}makeSeekable()};
+video.onpause=function(){setBg();$("play").setAttribute("aria-label","Play");if(!video.ended)setStatus(cur>=0?"Paused":"Ready")};
+video.ontimeupdate=function(){if(video.duration)$("seek").value=Math.round(video.currentTime/video.duration*1000);$("clock").textContent=fmt(video.currentTime);if(!video.paused&&cur>=0)setStatus("Playing: "+films[cur].title)};
+video.onloadedmetadata=function(){var f=films[cur];if(f&&!f.length&&isFinite(video.duration)){f.length=fmt(video.duration).replace(/^0/,"");renderList()}};
+video.onended=function(){if(cur+1<films.length)pick(cur+1,true);else setStatus("Stopped")};
+video.onerror=function(){if(cur>=0)setStatus("Could not load: "+films[cur].title)};
+/* Cloudflare Pages sends whole files and cannot start mid-film, so the browser refuses to jump (seekable is empty).
+   When that happens, once the film is playing, fetch it and play it from memory, where jumping always works. */
 var swapping="";
-function freeSeek(){var r=audio.seekable,d=audio.duration;return!!(r.length&&isFinite(d)&&r.end(r.length-1)>=d-1)}
-function makeSeekable(){var src=audio.src,id=cur;if(!src||/^blob:/i.test(src)||freeSeek()||swapping===src)return;swapping=src;
- fetch(src).then(function(r){return r.blob()}).then(function(b){if(cur!==id||audio.src!==src)return;var pos=audio.currentTime,was=!audio.paused,u=URL.createObjectURL(b);
-  audio.addEventListener("loadedmetadata",function once(){audio.removeEventListener("loadedmetadata",once);try{audio.currentTime=pos}catch(e){}if(was)audio.play().catch(function(){})});audio.src=u}).catch(function(){})}
-audio.onended=function(){if(cur+1<tracks.length)load(cur+1,true);else setStatus("Stopped")};
-audio.onerror=function(){if(cur>=0)setStatus("Could not load: "+tracks[cur].title)};
+function freeSeek(){var r=video.seekable,d=video.duration;return!!(r.length&&isFinite(d)&&r.end(r.length-1)>=d-1)}
+function makeSeekable(){var src=video.src,id=cur;if(!src||/^blob:/i.test(src)||freeSeek()||swapping===src)return;swapping=src;
+ fetch(src,video.crossOrigin?{mode:"cors"}:{}).then(function(r){return r.blob()}).then(function(b){if(cur!==id||video.src!==src)return;var pos=video.currentTime,was=!video.paused,u=URL.createObjectURL(b);
+  video.addEventListener("loadedmetadata",function once(){video.removeEventListener("loadedmetadata",once);try{video.currentTime=pos}catch(e){}if(was)video.play().catch(function(){})});video.src=u}).catch(function(){})}
+
+/* ---- save this frame ---- */
+function saveFrame(){var f=films[cur];if(!f)return;
+ if(video.readyState<2||!video.videoWidth){setStatus("Press Play, then pause on the frame you want.");return}
+ var c=document.createElement("canvas");c.width=video.videoWidth;c.height=video.videoHeight;
+ try{c.getContext("2d").drawImage(video,0,0,c.width,c.height);
+  c.toBlob(function(b){if(!b){setStatus("This film cannot give out a frame from here.");return}
+   var a=document.createElement("a"),name=(f.title||"film").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+fmt(video.currentTime).replace(":","m")+"s.png";
+   a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000);setStatus("Saved a frame from "+f.title+" at "+fmt(video.currentTime))},"image/png")}
+ catch(e){setStatus("This film cannot give out a frame from here.")}}
+$("save").onclick=saveFrame;
+
 window.addEventListener("message",function(e){if(e.origin!==location.origin)return;if(e.data&&e.data.type==="music:system-volume"){systemVol=Math.max(0,Math.min(1,+e.data.value||0));vol()}});
-// Menu bar: only items that do something
-var MENUS=[["File",[["Close",function(){try{parent.postMessage({type:"music:close"},location.origin)}catch(e){}}]]],
- ["View",[["Now Playing",function(){tab=0;render()}],["Media Library",function(){tab=3;render()}]]],
- ["Play",[["Play / Pause",toggle],["Stop",stop],["Previous",prev],["Next",next]]]];
+function fullscreen(){if(video.requestFullscreen)video.requestFullscreen().catch(function(){})}
+/* Menu bar: only items that do something */
+var MENUS=[["File",[["Save this frame",saveFrame],["Close",function(){try{parent.postMessage({type:"music:close"},location.origin)}catch(e){}}]]],
+ ["View",[["Now Playing",function(){tab=0;render()}],["Media Library",function(){tab=1;render()}],["Full screen",fullscreen]]],
+ ["Play",[["Play / Pause",toggle],["Stop",stop],["Previous film",prev],["Next film",next]]]];
 var mb=$("menubar");MENUS.forEach(function(m){var d=document.createElement("div");d.className="mn";var b=document.createElement("button");b.textContent=m[0];b.setAttribute("aria-haspopup","true");
  var dd=document.createElement("div");dd.className="dd";m[1].forEach(function(it){var x=document.createElement("button");x.textContent=it[0];x.onclick=function(){d.classList.remove("o");it[1]()};dd.appendChild(x)});
  b.onclick=function(e){e.stopPropagation();var o=d.classList.contains("o");[].forEach.call(mb.querySelectorAll(".mn.o"),function(n){n.classList.remove("o")});if(!o)d.classList.add("o")};d.appendChild(b);d.appendChild(dd);mb.appendChild(d)});
 document.addEventListener("click",function(){[].forEach.call(mb.querySelectorAll(".mn.o"),function(n){n.classList.remove("o")})});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")[].forEach.call(mb.querySelectorAll(".mn.o"),function(n){n.classList.remove("o")})});
-function setBg(h){var i=$("ctlbg");if(i)i.src="skin/controls-"+(h?"hover":audio.paused?"paused":"playing")+".png"}
-$("play").onmouseenter=function(){if(audio.paused)setBg(1)};$("play").onmouseleave=function(){setBg()};
-vol();render();
+function setBg(h){var i=$("ctlbg");if(i)i.src="skin/controls-"+(h?"hover":video.paused?"paused":"playing")+".png"}
+$("play").onmouseenter=function(){if(video.paused)setBg(1)};$("play").onmouseleave=function(){setBg()};
+vol();render();loadLibrary();
 })();

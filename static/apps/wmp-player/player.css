@@ -14,7 +14,7 @@ html,body{height:100%;background:#000;overflow:hidden;font-size:16px;color:#000}
 .dd button:hover,.dd button:focus-visible{background:#0a246a;color:#fff;outline:0}
 #swoosh{position:absolute;top:27px;left:2px;z-index:500;pointer-events:none}
 #body{display:grid;grid-template-columns:114px 1fr 270px;grid-template-rows:minmax(0,1fr) 75px;flex:1;min-height:0;gap:0;background:linear-gradient(to bottom,#d2d4d8 0%,#8a8d96 100%);border-radius:12px;box-shadow:inset 2px 2px 5px rgba(255,255,255,.9),inset -2px -2px 5px rgba(0,0,0,.6);padding:10px 10px 10px 0;margin:4px}
-#leftext{grid-column:1;grid-row:1;width:calc(100% + 10px);height:calc(100% - 296px);margin-top:296px;align-self:start;object-fit:fill;pointer-events:none;z-index:0}
+#leftext{grid-column:1;grid-row:1;width:calc(100% + 10px);height:calc(100% - 152px);margin-top:152px;align-self:start;object-fit:fill;pointer-events:none;z-index:0}
 #tabs{grid-column:1;grid-row:1;display:flex;flex-direction:column;position:relative;overflow:hidden;min-height:0;padding-top:41px;width:100%}
 .tab{width:100%;height:55px;margin-bottom:-3px;background:transparent center/100% 100% no-repeat;border:3px solid #333;cursor:pointer;flex-shrink:0;font-size:0;color:transparent;position:relative}
 .tab[aria-selected=true]{z-index:10}
@@ -29,7 +29,7 @@ html,body{height:100%;background:#000;overflow:hidden;font-size:16px;color:#000}
 #cornercell{grid-column:1;grid-row:2;position:relative;z-index:9999}
 #corner{position:absolute;bottom:-20px;left:0;width:calc(100% + 10px);height:calc(100% + 20px);object-fit:fill;display:block}
 #center{grid-column:2;grid-row:1;display:flex;flex-direction:column;background:#000;position:relative;overflow:visible;min-height:0;border:4px solid #555;border-radius:6px;box-shadow:inset 2px 2px 5px #000,1px 1px 1px rgba(255,255,255,.8);margin-bottom:10px}
-#vis{position:absolute;inset:0;z-index:1;background:radial-gradient(circle at center,#294086 0%,#000 70%)}
+#vis{position:absolute;inset:0;z-index:1;background:#000}
 #well{position:relative;z-index:2;flex:1;min-height:0;overflow:auto;padding:8px 14px;color:#fff}
 #well .sub{font-size:.75rem;color:#fff;text-shadow:1px 1px 2px #000}
 #well h2{font-size:1.3rem;font-weight:bold;color:#fff;text-shadow:1px 1px 2px #000,0 0 4px #000}
@@ -48,10 +48,12 @@ html,body{height:100%;background:#000;overflow:hidden;font-size:16px;color:#000}
 .plsel i::after{content:"";position:absolute;left:4px;top:6px;border:3px solid transparent;border-top:4px solid #000}
 .pllist{flex:1;overflow-y:auto;background:#000;min-height:0;border:1px solid #555;margin:2px}
 #plist{list-style:none;color:#00ee00;font-size:.8rem}
-#plist li{padding:1px 6px;display:flex;justify-content:space-between;gap:6px;cursor:default}
-#plist li.cur{background:#0a246a;color:#fff}#plist li:focus-visible{outline:1px dotted #fff}#plist li.empty{display:none}
+#plist li{padding:3px 6px;display:flex;align-items:center;gap:8px;cursor:default;border-bottom:1px solid #111}
+#plist li img,#plist li .nopic{width:44px;height:33px;object-fit:cover;flex:none;background:#1a1a1a;border:1px solid #444}
+#plist li .t{flex:1;min-width:0;display:flex;flex-direction:column}#plist li .t b{font-weight:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#plist li .t i{font-style:normal;font-size:.7rem;opacity:.85}
+#plist li.cur{background:#0a246a;color:#fff}#plist li.cur .t b{color:#fff}#plist li:focus-visible{outline:1px dotted #fff}#plist li.empty{display:none}
 .plfoot{height:28px;background:#d4d0c8;display:flex;align-items:center;padding:0 10px;gap:10px;border-top:1px solid #888;font-size:.75rem;flex:none}
-#plcount{visibility:hidden}#total{margin-left:auto}
+
 #deck{grid-column:2/4;grid-row:2;position:relative;height:calc(100% + 20px);margin:-10px 0;background:url(skin/transport-tile.png) repeat-x left top;background-size:auto 100%;z-index:20;display:flex;justify-content:flex-start;align-items:stretch}
 #ctl{position:relative;height:100%;aspect-ratio:455/64;flex-shrink:0}
 #ctlbg{position:absolute;top:0;left:0;height:100%;width:100%;object-fit:contain;object-position:left top;pointer-events:none;z-index:1}
@@ -73,8 +75,32 @@ html,body{height:100%;background:#000;overflow:hidden;font-size:16px;color:#000}
 #vol::-webkit-slider-thumb{-webkit-appearance:none;width:7px;height:16px;margin-top:8px;background:#9b9ca6;border:1px solid;border-color:#e8e8ec #55565e #55565e #e8e8ec}
 #vol::-moz-range-thumb{width:5px;height:14px;background:#9b9ca6;border:1px solid;border-color:#e8e8ec #55565e #55565e #e8e8ec;border-radius:0}
 #seek:focus-visible,#vol:focus-visible{outline:1px dotted #fff}
-@media (max-width:700px){#body{grid-template-columns:114px 1fr}#pl{display:none}#deck{grid-column:2}}
 
 /* video: the clip plays in the black area; the text overlay steps aside while a video is on Now Playing */
 #video{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;cursor:pointer}
 body.vid #video{display:block}body.vid #well{display:none}
+
+/* the film is the whole screen; the title strip and the save button sit on its lower edge */
+#shot{display:none;position:absolute;left:0;right:0;bottom:0;z-index:5;align-items:center;gap:10px;padding:6px 8px;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.65),rgba(0,0,0,0))}
+#caption{flex:1;min-width:0;color:#fff;font-size:.75rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:1px 1px 1px #000}
+#save{pointer-events:auto;flex:none;font-size:.75rem;padding:3px 10px;background:#d4d0c8;color:#000;border:2px solid;border-color:#fff #404040 #404040 #fff;cursor:pointer}
+#save:active{border-color:#404040 #fff #fff #404040}
+#save:focus-visible{outline:1px dotted #000;outline-offset:-4px}
+body.vid #shot{display:flex}
+#well .empty{color:#c9d2f0;font-size:.85rem;margin-top:30px;text-align:center}
+#well .desc{font-size:.75rem;color:#c9d2f0;margin-top:6px;max-width:34em}
+
+/* small screens: tabs go across the top, the film list sits under the screen, the controls shrink to fit */
+@media (max-width:700px){
+ html,body{overflow:auto}
+ #app{min-height:100%;height:auto}
+ #body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(190px,45vh) auto auto;padding:8px;margin:2px}
+ #leftext,#swoosh,#cornercell{display:none}
+ #tabs{grid-column:1;grid-row:1;flex-direction:row;padding-top:0;overflow:visible}
+ .tab{width:114px;margin:0 -3px 0 0}
+ #center{grid-column:1;grid-row:2;margin-bottom:0}
+ #statusbar{position:static;padding:2px 6px;background:rgba(0,0,0,.6);z-index:6}
+ #pl{display:flex;grid-column:1;grid-row:3;margin:8px 0;max-height:190px}
+ #deck{grid-column:1;grid-row:4;height:auto;margin:0}
+ #ctl{height:auto;width:100%;max-width:455px}
+}

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Music</title><link rel="icon" href="data:,"><link rel="stylesheet" href="player.css"></head>
+<title>Media Player 7</title><link rel="icon" href="data:,"><link rel="stylesheet" href="player.css"></head>
 <body>
 <div id="app">
   <div id="topbar"><img id="logo" src="skin/logo16.png" alt=""><div id="menubar" role="menubar"></div></div>
@@ -12,12 +12,13 @@
     <section id="center">
       <div id="vis" aria-hidden="true"></div>
       <div id="well" role="tabpanel"></div>
+      <div id="shot"><span id="caption"></span><button id="save" type="button" title="Save this frame as a picture">Save this frame</button></div>
       <div id="statusbar"><span id="status" aria-live="polite">Ready</span><span id="clock">00:00</span></div>
     </section>
     <aside id="pl">
-      <div class="plhead"><b>Now Playing</b><span class="plsel"><span>Current Playlist</span><i></i></span></div>
+      <div class="plhead"><b>Screening</b></div>
       <div class="pllist"><ol id="plist"></ol></div>
-      <div class="plfoot"><span id="plcount">0 songs</span><span id="total">Total Time: 0:00</span></div>
+      <div class="plfoot"><span id="plcount">0 films</span></div>
     </aside>
     <div id="deck">
       <div id="ctl">
@@ -35,5 +36,5 @@
     </div>
   </div>
 </div>
-<script src="tracks.js"></script><script src="player.js"></script>
+<script src="player.js"></script>
 </body></html>
