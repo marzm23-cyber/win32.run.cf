@@ -159,6 +159,19 @@
                     return [...values, program];
                 })
             }
+        } else if(path == './programs/shared_folder.svelte'){
+            // only one Shared Folder window: a second click brings the open one forward
+            let open = $runningPrograms.find(p => p.exec_path == path);
+            if(open){
+                if(open.window?.minimized) open.window.restore(); else open.window?.focus?.();
+            } else {
+                const Program = (await import('./programs/shared_folder.svelte')).default;
+                let program = mount(Program, {
+                    target: node_ref,
+                    props: {id: short.generate(), parentNode: node_ref, exec_path: path, get_self: () => program}
+                });
+                runningPrograms.update(values => [...values, program]);
+            }
         } else if(path == './programs/flash_player.svelte'){
             const Program = (await import('./programs/flash_player.svelte')).default;
             let program = mount(Program, {

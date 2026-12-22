@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared Folder</title>
+<link rel="stylesheet" href="../_xp/xp.css">
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+<div id="app">
+  <div id="titlebar" class="xp-title"><span>Shared Folder</span></div>
+  <div id="menubar"><span>File</span><span>Search</span><span>Transfers</span><span>Help</span></div>
+  <div id="intro" hidden></div>
+  <form id="find" role="search">
+    <label for="q">Search for</label>
+    <input id="q" class="xp-input" autocomplete="off">
+    <label for="where">in</label>
+    <select id="where"></select>
+    <button class="xp-btn default" type="submit">Search</button>
+  </form>
+  <div id="results" class="xp-list" aria-live="polite"></div>
+  <div id="actions">
+    <button id="dl" class="xp-btn default" disabled>Download</button>
+    <button id="open" class="xp-btn" disabled>Open at the holder</button>
+    <span id="sel-note"></span>
+  </div>
+  <fieldset class="xp-group" id="xfers"><legend>Transfers</legend>
+    <div class="xp-list"><table><thead><tr><th style="width:44%">File</th><th>Progress</th><th style="width:26%">Status</th></tr></thead><tbody id="xbody"></tbody></table></div>
+  </fieldset>
+  <div class="xp-status"><span id="st-left"></span><span>Saves a record card. The picture stays with its holder.</span></div>
+</div>
+<script src="shared.js"></script>
+</body>
+</html>

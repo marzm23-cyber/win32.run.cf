@@ -1,0 +1,23 @@
+/* Shared Folder: an old file-sharer search window over the archives. Original styling, no borrowed branding. */
+body.embed #titlebar{display:none}
+#app{display:flex;flex-direction:column;height:100%}
+#menubar{display:flex;gap:14px;padding:3px 8px;border-bottom:1px solid #d0cdb8}
+#intro{padding:6px 10px;background:#fffbe0;border-bottom:1px solid #d9d2a0;line-height:1.4}
+#intro[hidden]{display:none}
+#find{display:flex;gap:6px;align-items:center;padding:8px}
+#find #q{flex:1;min-width:0}
+#results{flex:1;min-height:90px;margin:0 8px}
+#results th{cursor:pointer}
+#results th.sorted::after{content:" \25B2";font-size:8px}
+#results th.sorted.desc::after{content:" \25BC"}
+#results tr{cursor:default}
+.badge{display:inline-block;border:1px solid #888;border-radius:3px;padding:0 4px;font-size:10px;background:#f1efe2}
+.badge.ask{background:#ffe9a8;border-color:#c9a227}.badge.link{background:#f7d4d4;border-color:#b55}.badge.public,.badge.cc{background:#d9efd2;border-color:#5a9a4a}
+tr.sel .badge{color:#000}
+#actions{display:flex;align-items:center;gap:8px;padding:8px}
+#sel-note{color:#555;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#xfers{margin:0 8px 8px;height:116px;display:flex;flex-direction:column}
+#xfers .xp-list{flex:1;min-height:0}
+#xfers td{vertical-align:middle}
+#xfers .xp-bar{height:11px}
+@media (max-width:520px){#find{flex-wrap:wrap}#find label[for=where]{display:none}#xfers{height:100px}}
