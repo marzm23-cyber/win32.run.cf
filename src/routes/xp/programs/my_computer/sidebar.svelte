@@ -1,44 +1,27 @@
 
 <script>
     import {my_music_id, my_pictures_id} from '../../../../lib/system';
-    import * as fs from '../../../../lib/fs';
+    import { queueProgram } from '../../../../lib/store';
+    import { load_library } from '../../../../lib/library';
     export let my_computer_instance = {};
     
     export let id;
 
     let hidden = {};
 
-    $: menu = [
-        {
-            name: 'System Tasks',
-            items: [
-                ...id ? [{
-                    name: 'Hide the contents of this drive',
-                    icon: 'StartMenuProgramsAlt.png',
-                    action: () => {}
-                }] : [{
-                    name: 'View System Information',
-                    icon: 'explorerproperties.png',
-                    action: () => {}
-                }],
-                
-                {
-                    name: 'Add or remove programs',
-                    icon: 'Programs.png',
-                    action: () => {console.log(id)}
-                },
+    // "View System Information" opens the About window. It only shows once the library has About lines.
+    let has_about = false;
+    load_library().then(lib => { has_about = !!lib && (lib.words.About || []).length > 0; });
 
-                ...id ? [{
-                    name: 'Search for files or folders',
-                    icon: 'Search.png',
-                    action: () => {}
-                }] : [{
-                    name: 'Change a setting',
-                    icon: 'ControlPanel.png',
-                    action: () => {}
-                }]
-            ]
-        },
+    $: menu = [
+        ...(!id && has_about) ? [{
+            name: 'System Tasks',
+            items: [{
+                name: 'View System Information',
+                icon: 'explorerproperties.png',
+                action: () => queueProgram.set({path: './programs/about.svelte'})
+            }]
+        }] : [],
         {
             name: 'Other Places',
             items: [
@@ -56,15 +39,9 @@
                     name: 'My Music',
                     icon: 'MyMusic.png',
                     action: () => { my_computer_instance.open(my_music_id) }
-                },
-                {
-                    name: 'My Network Places',
-                    icon: 'MyNetworkPlaces.png',
-                    action: () => {}
                 }
             ]
         },
-        
     ]
 </script>
 

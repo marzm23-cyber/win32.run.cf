@@ -1,0 +1,391 @@
+{
+  "note": "Real LAN parties, written in our own words from the Notion LAN Party Archive page. Photos are links only: every one is 'not yet checked' for rights until Marcellus clears it. Only clips marked playable (public domain or CC0) open in Media Player 7.",
+  "servers": [
+    {
+      "id": "quakecon",
+      "name": "QuakeCon",
+      "place": "Garland, Texas, later the Dallas area",
+      "since": 1996,
+      "bring_own_computer": true,
+      "blurb": "The long-running bring-your-own-computer party that grew out of a few dozen Quake players in a hotel.",
+      "writing": [
+        {
+          "title": "1996: a small first one",
+          "text": "The first QuakeCon was in August 1996 in Garland, Texas. Sources agree it was tiny, about 30 to 40 people, but they disagree on the hotel: one says La Quinta Inn, another Best Western. We keep both.",
+          "source": "Notion notes L1 and L2 (Wikipedia summary, Red Bull 2018, Willits 2015)"
+        },
+        {
+          "title": "1997 to 1999: bigger every year",
+          "text": "By 1997 it reached about 650 people. In 1999 id Software became the main sponsor and the first hardware sponsors came in.",
+          "source": "Notion notes L2-S4, L2-S5"
+        }
+      ],
+      "photos": [
+        {
+          "title": "Wikimedia Commons: QuakeCon 1997",
+          "holder": "Wikimedia Commons",
+          "detail": "about 150 files",
+          "url": "https://commons.wikimedia.org/wiki/Category:QuakeCon_1997"
+        },
+        {
+          "title": "Wikimedia Commons: QuakeCon 1998",
+          "holder": "Wikimedia Commons",
+          "detail": "category",
+          "url": "https://commons.wikimedia.org/wiki/Category:QuakeCon_1998"
+        },
+        {
+          "title": "Wikimedia Commons: QuakeCon 1999",
+          "holder": "Wikimedia Commons",
+          "detail": "about 255 files",
+          "url": "https://commons.wikimedia.org/wiki/Category:QuakeCon_1999"
+        },
+        {
+          "title": "QuakeCon's own Flickr: 1997 album",
+          "holder": "QuakeCon on Flickr",
+          "detail": "album",
+          "url": "https://www.flickr.com/photos/quakecon/albums/72157634826597499"
+        }
+      ],
+      "clips": []
+    },
+    {
+      "id": "dreamhack",
+      "name": "DreamHack",
+      "place": "Malung, then Jonkoping, Sweden",
+      "since": 1994,
+      "bring_own_computer": true,
+      "blurb": "Started by schoolmates in a basement and became the largest LAN party anyone officially counted.",
+      "writing": [
+        {
+          "title": "From a basement to a record",
+          "text": "DreamHack began in the early 1990s with schoolmates in an elementary school basement in Malung. The founding year is given as 1994. Guinness and Twin Galaxies have both recognised it as the largest LAN party.",
+          "source": "Notion notes L2-S1 (the source disagrees with itself on the year; 1994 kept)"
+        }
+      ],
+      "photos": [
+        {
+          "title": "Wikimedia Commons: DreamHack",
+          "holder": "Wikimedia Commons",
+          "detail": "category",
+          "url": "https://commons.wikimedia.org/wiki/Category:DreamHack"
+        },
+        {
+          "title": "DreamHack's own Flickr albums",
+          "holder": "DreamHack on Flickr",
+          "detail": "albums",
+          "url": "https://www.flickr.com/photos/dreamhack/albums"
+        },
+        {
+          "title": "Winter 2004 DreamHack LAN party photo",
+          "holder": "Internet Archive (john-aaron-gallery)",
+          "detail": "one photo",
+          "url": "https://archive.org/details/winter-2004-dream-hack-lan-party"
+        }
+      ],
+      "clips": []
+    },
+    {
+      "id": "gathering",
+      "name": "The Gathering",
+      "place": "Lillestrom, then Hamar, Norway",
+      "since": 1992,
+      "bring_own_computer": true,
+      "blurb": "A demoparty that turned into one of the biggest computer parties in Europe.",
+      "writing": [
+        {
+          "title": "1,100 people in 1992",
+          "text": "The first Gathering was in 1992 at Skedsmohallen in Lillestrom, with 1,100 people. In 1996 it moved to the Vikingskipet ice hall in Hamar, and by 1998 it was at about 5,200, its capacity.",
+          "source": "Notion notes L2-S2, L5-S2"
+        }
+      ],
+      "photos": [
+        {
+          "title": "Wikimedia Commons: The Gathering",
+          "holder": "Wikimedia Commons",
+          "detail": "category",
+          "url": "https://commons.wikimedia.org/wiki/Category:The_Gathering_(computer_party)"
+        }
+      ],
+      "clips": []
+    },
+    {
+      "id": "assembly",
+      "name": "Assembly",
+      "place": "Kauniainen, then Helsinki, Finland",
+      "since": 1992,
+      "bring_own_computer": true,
+      "blurb": "Started by demo groups in 1992 and still running thirty years later.",
+      "writing": [
+        {
+          "title": "Made by demo groups",
+          "text": "The first Assembly was held July 24 to 26, 1992 in Kauniainen, organized by the demo groups Complex, Rebels and Future Crew. By 1999, at the Helsinki Halli, it had over 5,000 visitors and 3,500 computers.",
+          "source": "Notion notes L2-S3 (Wikipedia summary)"
+        }
+      ],
+      "photos": [
+        {
+          "title": "Wikimedia Commons: Assembly (demoparty)",
+          "holder": "Wikimedia Commons",
+          "detail": "category",
+          "url": "https://commons.wikimedia.org/wiki/Category:Assembly_(demoparty)"
+        }
+      ],
+      "clips": []
+    },
+    {
+      "id": "cpl",
+      "name": "Cyberathlete Professional League",
+      "place": "Hotels across the US, then the world",
+      "since": 1997,
+      "bring_own_computer": false,
+      "blurb": "The pro league that put prize money and television cameras on LAN gaming.",
+      "writing": [
+        {
+          "title": "From 300 players to ESPN",
+          "text": "Angel Munoz founded the CPL on June 27, 1997. Its first event, The FRAG, had 300 players. In 2000 the Gateway Country Challenge drew 10,000 competitors, and in 2001 ESPN filmed the world championship. The CPL ceased in March 2008.",
+          "source": "Notion notes L2-S6 (single source)"
+        }
+      ],
+      "photos": [
+        {
+          "title": "thecpl.com as it looked in May 2000",
+          "holder": "CPL, via the Internet Archive",
+          "detail": "web page capture",
+          "url": "https://web.archive.org/web/20000511043234/http://www.thecpl.com/"
+        }
+      ],
+      "clips": []
+    },
+    {
+      "id": "fragmania",
+      "name": "Fragmania",
+      "place": "Not yet confirmed",
+      "since": 1997,
+      "bring_own_computer": true,
+      "blurb": "A set of party photos from December 1997 and 1998, kept on the Internet Archive.",
+      "writing": [
+        {
+          "title": "What we know",
+          "text": "Only the photo set is recorded so far, 60 photos in our notes. Who took them and who runs the event are still to be found, so nothing more is claimed here.",
+          "source": "Notion Image records (Lane 3)"
+        }
+      ],
+      "photos": [
+        {
+          "title": "Fragmania 1997 to 1998 photo set",
+          "holder": "Internet Archive",
+          "detail": "60 photos recorded",
+          "url": "https://archive.org/details/fragmania-1997-12-11"
+        }
+      ],
+      "clips": []
+    },
+    {
+      "id": "nexus",
+      "name": "Nexus",
+      "place": "Not yet confirmed",
+      "since": 2001,
+      "bring_own_computer": true,
+      "blurb": "Another early photo set on the Internet Archive, from 2001 and 2002.",
+      "writing": [
+        {
+          "title": "What we know",
+          "text": "Only the photo set is recorded so far, 56 photos in our notes. Nothing else is claimed until the event is researched.",
+          "source": "Notion Image records (Lane 3)"
+        }
+      ],
+      "photos": [
+        {
+          "title": "Nexus 2001 to 2002 photo set",
+          "holder": "Internet Archive",
+          "detail": "56 photos recorded",
+          "url": "https://archive.org/details/nexus-2002-01-1"
+        }
+      ],
+      "clips": []
+    },
+    {
+      "id": "gxl",
+      "name": "GXL 256-man LAN",
+      "place": "Millville, New Jersey",
+      "since": 2004,
+      "bring_own_computer": true,
+      "blurb": "A 256-seat LAN on February 27, 2004, photographed on the floor.",
+      "writing": [
+        {
+          "title": "One night in 2004",
+          "text": "The photos are labelled as a 256-man LAN party in Millville, New Jersey, on February 27, 2004. The uploader marked them Public Domain, but that is the uploader's claim and still needs checking against who took them.",
+          "source": "Notion Image records and Lane 3 rights notes"
+        }
+      ],
+      "photos": [
+        {
+          "title": "GXL 256-man LAN party, Feb 27 2004",
+          "holder": "Internet Archive",
+          "detail": "76 photos recorded",
+          "url": "https://archive.org/details/gxl-256-man-lan-party-in-millville-nj-february-27th-2004"
+        }
+      ],
+      "clips": []
+    },
+    {
+      "id": "lanpartynw",
+      "name": "LanPartyNW",
+      "place": "Greater Seattle and Everett, Washington",
+      "since": 2002,
+      "seattle": true,
+      "bring_own_computer": true,
+      "blurb": "A Seattle-area crew that ran LANs from 30 to 400 players.",
+      "writing": [
+        {
+          "title": "From 30 seats to 400",
+          "text": "LanPartyNW ran a 30-seat LAN on October 12, 2002 (noon to midnight, $10, full with a waiting list), then a 60-man LAN from November 2002, and 400-man LANs in 2005. The January 29 to 30, 2005 one in Everett ran for 24 hours.",
+          "source": "Notion notes L1-S12, L1-S19 (LanPartyNW's own pages, as quoted)"
+        },
+        {
+          "title": "Helping with PAX",
+          "text": "In August 2005 LanPartyNW helped run the PC room at PAX and held a second 400-man LAN in September at the Everett Events Center.",
+          "source": "Notion notes L1-S19 (as quoted; originals still to pull)"
+        }
+      ],
+      "photos": [
+        {
+          "title": "LanPartyNW, January 2005 event page",
+          "holder": "LanPartyNW.com",
+          "detail": "live site page",
+          "url": "https://www.lanpartynw.com/012905/index.shtml"
+        },
+        {
+          "title": "LanPartyNW home page",
+          "holder": "LanPartyNW.com",
+          "detail": "live site",
+          "url": "https://www.lanpartynw.com/"
+        }
+      ],
+      "clips": []
+    },
+    {
+      "id": "pdxlan",
+      "name": "PDXLAN",
+      "place": "Portland area, Ridgefield, Washington",
+      "since": 2003,
+      "seattle": true,
+      "bring_own_computer": true,
+      "blurb": "The nearest big bring-your-own-computer party to Seattle.",
+      "writing": [
+        {
+          "title": "Over 80 events",
+          "text": "PDXLAN was founded in 2002 and held its first event in July 2003. Its own site says it has run over 80 events and raised over a million dollars for charity. It has drawn 500 to 850 people, twice a year until 2019.",
+          "source": "Notion notes L1-S20, L2-S9"
+        }
+      ],
+      "photos": [
+        {
+          "title": "PDXLAN's own site",
+          "holder": "PDXLAN",
+          "detail": "the organizer's site",
+          "url": "https://pdxlan.net/"
+        }
+      ],
+      "clips": []
+    },
+    {
+      "id": "pax",
+      "name": "PAX (Penny Arcade Expo)",
+      "place": "Bellevue, then Seattle, Washington",
+      "since": 2004,
+      "seattle": true,
+      "bring_own_computer": true,
+      "blurb": "A game festival with a big LAN room. These clips were shot in the Seattle convention center in 2007.",
+      "writing": [
+        {
+          "title": "1,337 pre-registrations",
+          "text": "The first PAX was held August 28 to 29, 2004 at the Meydenbauer Center in Bellevue. Its organizers say exactly 1337 people pre-registered, and the first show ran for 24 hours. Bring-your-own-computer was listed among the activities.",
+          "source": "Notion notes L1-S15, L2-S17, L2-S45"
+        },
+        {
+          "title": "2007: the year it moved downtown",
+          "text": "PAX 2007 (August 24 to 27) was the first held at the Washington State Convention and Trade Center, and Jason Scott's footage includes a long shot of the LAN party room with hundreds of screens.",
+          "source": "Internet Archive item description"
+        }
+      ],
+      "photos": [
+        {
+          "title": "Wikimedia Commons: PAX 2006",
+          "holder": "Wikimedia Commons",
+          "detail": "category",
+          "url": "https://commons.wikimedia.org/wiki/Category:PAX_2006"
+        },
+        {
+          "title": "Penny Arcade: The Meydenbauer Era (20th anniversary)",
+          "holder": "Penny Arcade",
+          "detail": "article",
+          "url": "https://dash.penny-arcade.com/news/post/2024/02/09/pax-20th-anniversary-the-meydenbauer-era"
+        }
+      ],
+      "clips": [
+        {
+          "title": "PAX 2007: the LAN party room",
+          "length": "1:03",
+          "by": "Jason Scott",
+          "rights": "CC0, public domain",
+          "playable": true,
+          "src": "https://archive.org/download/PennyArcadeExpo2007Footage/PAExpo2007-12.mp4",
+          "holder_url": "https://archive.org/details/PennyArcadeExpo2007Footage"
+        },
+        {
+          "title": "PAX 2007: players, side view",
+          "length": "0:45",
+          "by": "Jason Scott",
+          "rights": "CC0, public domain",
+          "playable": true,
+          "src": "https://archive.org/download/PennyArcadeExpo2007Footage/PAExpo2007-13.mp4",
+          "holder_url": "https://archive.org/details/PennyArcadeExpo2007Footage"
+        },
+        {
+          "title": "PAX 2007: players, clear screens",
+          "length": "0:35",
+          "by": "Jason Scott",
+          "rights": "CC0, public domain",
+          "playable": true,
+          "src": "https://archive.org/download/PennyArcadeExpo2007Footage/PAExpo2007-16.mp4",
+          "holder_url": "https://archive.org/details/PennyArcadeExpo2007Footage"
+        },
+        {
+          "title": "PAX 2007: waiting in the lobby",
+          "length": "0:28",
+          "by": "Jason Scott",
+          "rights": "CC0, public domain",
+          "playable": true,
+          "src": "https://archive.org/download/PennyArcadeExpo2007Footage/PAExpo2007-01.mp4",
+          "holder_url": "https://archive.org/details/PennyArcadeExpo2007Footage"
+        }
+      ]
+    },
+    {
+      "id": "wcg",
+      "name": "World Cyber Games 2007",
+      "place": "Seattle, Washington",
+      "since": 2007,
+      "seattle": true,
+      "bring_own_computer": false,
+      "blurb": "A Samsung-backed world final, held in Seattle in October 2007.",
+      "writing": [
+        {
+          "title": "Seattle hosts the finals",
+          "text": "The World Cyber Games ran at the Qwest Field Event Center in Seattle from October 3 to 7, 2007, with over 700 players from more than 70 countries. Mayor Greg Nickels declared October 5 Video Game Industry Day. One Seattle writer later judged the event under-attended and largely ignored by local media; that is one writer's view.",
+          "source": "Notion notes L2-S24 (Wikipedia), L2-S29 (Seattle Met)"
+        }
+      ],
+      "photos": [
+        {
+          "title": "Wikimedia Commons: WCG 2007 grand final flags",
+          "holder": "Wikimedia Commons / Flickr",
+          "detail": "one photo",
+          "url": "https://commons.wikimedia.org/wiki/File:2007WCG_GrandFinal_Flags.jpg"
+        }
+      ],
+      "clips": []
+    }
+  ]
+}
