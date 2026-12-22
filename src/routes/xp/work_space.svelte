@@ -210,7 +210,6 @@
                     return [...values, program];
                 })
             }
-            }
         } else if(path == './programs/flash_player.svelte'){
             const Program = (await import('./programs/flash_player.svelte')).default;
             let program = mount(Program, {
