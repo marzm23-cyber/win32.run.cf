@@ -104,3 +104,33 @@ body.vid #shot{display:flex}
  #deck{grid-column:1;grid-row:4;height:auto;margin:0}
  #ctl{height:auto;width:100%;max-width:455px}
 }
+
+/* phones (phone-fit): the skin fills the screen with no page scrolling, the film list takes the spare room,
+   the buttons are 60% bigger, and the tab pictures keep their own shape (88 x 39) instead of being stretched */
+@media (pointer:coarse) and (max-width:700px),(pointer:coarse) and (max-height:500px) and (orientation:landscape){
+ html,body{overflow:hidden}
+ #topbar,#leftext,#swoosh,#cornercell{display:none}
+ #app{height:100%;min-height:0;padding:0}
+ #body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;padding:6px 6px 0;margin:0;border-radius:0}
+ #tabs{grid-column:1;grid-row:1;flex-direction:row;padding-top:0;overflow:visible}
+ .tab{width:117px;height:55px;margin:0 -3px 0 0}
+ #center{grid-column:1;grid-row:2;aspect-ratio:16/10;margin:6px 0 0}
+ #statusbar{position:static;padding:2px 6px;background:rgba(0,0,0,.6);z-index:6;font-size:.8rem}
+ #pl{display:flex;grid-column:1;grid-row:3;margin:6px 0;max-height:none}
+ .plhead{height:30px;font-size:.95rem}
+ #plist{font-size:1rem}#plist li{padding:6px 8px;min-height:50px}#plist li img,#plist li .nopic{width:52px;height:39px}#plist li .t i{font-size:.8rem}
+ .plfoot{height:26px;font-size:.8rem}
+ #caption{font-size:.85rem}#save{font-size:.85rem;padding:7px 12px}
+ #deck{grid-column:1;grid-row:4;height:auto;margin:0 -6px;overflow:hidden}
+ #ctl{height:auto;width:160%;max-width:none}
+ #seekwrap{width:38%}
+}
+/* phones held sideways: the film on the left, the list on the right, the tabs make way */
+@media (pointer:coarse) and (max-height:500px) and (orientation:landscape){
+ #body{grid-template-columns:minmax(0,1fr) 270px;grid-template-rows:minmax(0,1fr) auto}
+ #tabs{display:none}
+ #center{grid-column:1;grid-row:1;aspect-ratio:auto;margin:0 0 4px}
+ #pl{grid-column:2;grid-row:1;margin:0 0 4px 6px}
+ #deck{grid-column:1/3;grid-row:2}
+ #ctl{width:70%}#seekwrap{width:69.4%}
+}
