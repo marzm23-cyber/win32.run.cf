@@ -5,7 +5,7 @@
 // Run:  node scripts/music-measure.mjs
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -34,10 +34,8 @@ for (let i = 0; i < lines.length; i++) {
     out.push(`${m[1]}duration: ${Math.round(d * 10) / 10}`);
   }
   if (!hasGain) {
-    let log = '';
-    try { execFileSync('ffmpeg', ['-nostats', '-i', p, '-af', 'ebur128', '-f', 'null', '-'], { stdio: ['ignore', 'ignore', 'pipe'] }); }
-    catch (e) { log = String(e.stderr || ''); }
-    if (!log) { try { log = execFileSync('ffmpeg', ['-nostats', '-i', p, '-af', 'ebur128', '-f', 'null', '-'], { stdio: ['ignore', 'pipe', 'pipe'] }).toString(); } catch (e) { log = String(e.stderr || ''); } }
+    const r = spawnSync('ffmpeg', ['-nostats', '-i', p, '-af', 'ebur128', '-f', 'null', '-'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+    const log = String(r.stderr || '');
     const sum = log.split('Summary:')[1] || '';
     const lm = sum.match(/I:\s+(-?\d+(\.\d+)?) LUFS/);
     if (lm) out.push(`${m[1]}gain: ${Math.min(0, Math.round((TARGET - parseFloat(lm[1])) * 10) / 10)}`);
