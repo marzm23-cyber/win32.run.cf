@@ -3,6 +3,7 @@
 (function () {
   var q = location.search, embed = /[?&](embed=1|chrome=0)/.test(q);
   if (embed) document.body.classList.add('embed');
+  if (/[?&]phone=1/.test(q)) document.body.classList.add('phone'); /* the phone version: no contact sheet, no printing */
   var $ = function (id) { return document.getElementById(id); };
   var st = document.createElement('style'); st.textContent = Photos.SHEET_CSS; document.head.appendChild(st);
   var all = [], sets = [], view = 'stream', setName = '', cur = 0, picks = [];

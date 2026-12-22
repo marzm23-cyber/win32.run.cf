@@ -55,3 +55,12 @@ a{color:#0000cc}
 .bb{display:flex;gap:8px;padding:7px}
 .bb img{width:64px;height:48px;object-fit:cover;border:1px solid #888;flex:none}
 @media (max-width:640px){#cols{flex-direction:column;overflow:auto}#main{overflow:visible}#side{width:auto;border-left:0;border-top:1px solid #eee;overflow:visible}}
+
+/* ---------- phone version (?phone=1): just the stream and the sets, no contact sheet or printing ---------- */
+body.phone{font-size:14px}
+body.phone #side>h2:first-child,body.phone #sheet,body.phone #picked,body.phone .acts,body.phone #msg,body.phone .add{display:none!important}
+body.phone #head{padding:8px 10px 6px}body.phone #head nav a{display:inline-block;padding:6px 10px 6px 0}
+body.phone #main{padding:8px 10px}body.phone #side{padding:8px 10px}
+body.phone .row{grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+body.phone .ph .t{font-size:12px}
+@media (min-width:641px){body.phone #side{width:200px}}

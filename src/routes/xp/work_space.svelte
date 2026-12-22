@@ -6,7 +6,11 @@
     import short from 'short-uuid';
     import DesktopFolder from './desktop_folder.svelte';
     import * as finder from '../../lib/finder'
+    import { blocked_on_phone } from '../../lib/phone';
     
+
+    // on a phone the phone shell draws its own home screen, so only the programs are drawn here
+    export let phone = false;
 
     let node_ref;
     let workSpaceHeight;
@@ -32,6 +36,11 @@
 
     async function launch(program){
         let {fs_item, webapp, copying_obj, target_folder_id, path, clip} = program;
+
+        if(phone && blocked_on_phone.includes(path)){
+            queueProgram.set(null);
+            return;
+        }
 
         if(path == './programs/my_computer.svelte'){
             const Program = (await import('./programs/my_computer.svelte')).default;
@@ -254,8 +263,10 @@
 </script>
 
 <div id="work-space" bind:this={node_ref} bind:clientHeight={workSpaceHeight} class="absolute inset-0 {$queueProgram != null ? 'waiting': ''}">
+    {#if !phone}
     <Wallpaper></Wallpaper>
     <DesktopFolder></DesktopFolder>
+    {/if}
 
     
 </div>

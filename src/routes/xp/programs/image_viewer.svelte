@@ -6,6 +6,7 @@
     import DumbProgress from '../../../lib/components/xp/DumbProgress.svelte';
     import { unmount } from 'svelte';
     import { get } from 'svelte/store';
+    import { is_phone } from '../../../lib/phone';
 
     export let id;
     export let window;
@@ -15,7 +16,7 @@
     export let exec_path;
 
     const exts = ['.bmp', '.jpg', '.jpeg', '.png', '.webp'];
-    const src = '/apps/picture-viewer/index.html?embed=1' + (location.search.includes('demo=1') ? '&demo=1' : '');
+    const src = '/apps/picture-viewer/index.html?embed=1' + (location.search.includes('demo=1') ? '&demo=1' : '') + (is_phone ? '&phone=1' : '');
     let iframe;
     let loaded = false;
 

@@ -54,3 +54,13 @@ button.sm{padding:0 7px;margin-left:6px}
 .wf button.xp{min-width:75px}
 /* sheet pieces for preview (print uses the same rules from photos.js) */
 [hidden]{display:none!important}
+
+/* ---------- phone version (?phone=1): no zine printing, no desktop background, finger-sized buttons ---------- */
+body.phone{font-size:14px}
+body.phone #zine,body.phone #wall,body.phone #wiz,body.phone .sep{display:none!important}
+body.phone #stage{padding:0}body.phone #pan{inset:0}
+body.phone #caption{font-size:13px}
+body.phone #bar{gap:6px;padding:6px}
+body.phone .tb{padding:9px 12px;flex:1 1 40%}
+body.phone #strip img{width:64px;height:48px}
+@media (max-height:500px){body.phone #strip{display:none}body.phone .tb{flex:1;padding:7px 4px}body.phone #caption{padding:3px 8px;min-height:0}}

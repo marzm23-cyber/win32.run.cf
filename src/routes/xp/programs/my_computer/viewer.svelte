@@ -1,4 +1,5 @@
 <script>
+    import { is_phone, hidden_on_phone } from '../../../../lib/phone'; // on a phone one tap opens
     import { contextMenu, selectingItems, zIndex, clipboard, hardDrive, clipboard_op, queueProgram } from '../../../../lib/store';
     
     import * as finder from '../../../../lib/finder';
@@ -31,7 +32,7 @@
     worker.onmessage = ({data}) => {
         if(data.type == 'sorted' && data.id == id){
             console.log('update sorted_items', id);
-            sorted_items = data.sorted_items;
+            sorted_items = data.sorted_items.filter(item => !hidden_on_phone(item));
         }
     }
 
@@ -230,7 +231,7 @@
                 <div fs-id="{item.id}" class="fs-item w-[150px] overflow-hidden m-2 inline-flex flex-row items-center font-MSSS relative
                     {$clipboard.includes(item.id) && $clipboard_op == 'cut' ? 'opacity-70' : ''}"
                     on:dblclick={() => open(item.id)} on:contextmenu={(e) => on_rightclick(e, item)}
-                    on:click={(e) => { if (_drag_moved) return; let fs_id = e.currentTarget.getAttribute('fs-id'); if (e.ctrlKey || e.metaKey) { $selectingItems = $selectingItems.includes(fs_id) ? $selectingItems.filter(id => id !== fs_id) : [...$selectingItems, fs_id]; } else { $selectingItems = [fs_id]; } }}
+                    on:click={(e) => { if (is_phone) return open(item.id); if (_drag_moved) return; let fs_id = e.currentTarget.getAttribute('fs-id'); if (e.ctrlKey || e.metaKey) { $selectingItems = $selectingItems.includes(fs_id) ? $selectingItems.filter(id => id !== fs_id) : [...$selectingItems, fs_id]; } else { $selectingItems = [fs_id]; } }}
                     use:double_tap on:double_tap={() => open(item.id)}
                     use:long_press on:long_press={(e) => { _item_long_pressed = true; setTimeout(() => _item_long_pressed = false, 100); on_rightclick({x: e.detail.x, y: e.detail.y}, item); }}>
                     {#if previewable_exts.includes(item.ext)}
@@ -260,8 +261,8 @@
         <p class="ml-2 mt-0.5 font-MSSS text-black text-[11px] font-bold">Files Stored on This Computer</p>
         <div class="mb-4 w-[300px] h-[2px] bg-gradient-to-r from-blue-500 to-slate-50"></div>
         {#each computer.filter(el => el.type == 'folder') as item}
-            <div class="w-[150px] ml-4 mr-8 overflow-hidden inline-flex flex-row items-center font-MSSS"
-                on:dblclick={() => open(item.id)} on:contextmenu={(e) => on_rightclick(e, item)}
+            <div class="fs-place w-[150px] ml-4 mr-8 overflow-hidden inline-flex flex-row items-center font-MSSS"
+                on:click={() => is_phone && open(item.id)} on:dblclick={() => open(item.id)} on:contextmenu={(e) => on_rightclick(e, item)}
                 use:double_tap on:double_tap={() => open(item.id)}
                 use:long_press on:long_press={(e) => { _item_long_pressed = true; setTimeout(() => _item_long_pressed = false, 100); on_rightclick({x: e.detail.x, y: e.detail.y}, item); }}>
                 <div class="w-[50px] h-[50px] shrink-0 bg-[url(/images/xp/icons/FolderClosed.png)] bg-contain bg-no-repeat bg-center"
@@ -276,8 +277,8 @@
         <p class="ml-2 mt-4 font-MSSS text-black text-[11px] font-bold">Hard Disk Drives</p>
         <div class="mb-4 w-[300px] h-[2px] bg-gradient-to-r from-blue-500 to-slate-50"></div>
         {#each computer.filter(el => el.type == 'drive') as item}
-            <div class="w-[150px] ml-4 mr-8 overflow-hidden inline-flex flex-row items-center font-MSSS"
-                on:dblclick={() => open(item.id)} on:contextmenu={(e) => on_rightclick(e, item)}
+            <div class="fs-place w-[150px] ml-4 mr-8 overflow-hidden inline-flex flex-row items-center font-MSSS"
+                on:click={() => is_phone && open(item.id)} on:dblclick={() => open(item.id)} on:contextmenu={(e) => on_rightclick(e, item)}
                 use:double_tap on:double_tap={() => open(item.id)}
                 use:long_press on:long_press={(e) => { _item_long_pressed = true; setTimeout(() => _item_long_pressed = false, 100); on_rightclick({x: e.detail.x, y: e.detail.y}, item); }}>
                 <div class="w-[50px] h-[50px] shrink-0 bg-[url(/images/xp/icons/LocalDisk.png)] bg-contain bg-no-repeat bg-center">
@@ -291,8 +292,8 @@
         <p class="ml-2 mt-4 font-MSSS text-black text-[11px] font-bold">Devices with Removable Storage</p>
         <div class="mb-4 w-[300px] h-[2px] bg-gradient-to-r from-blue-500 to-slate-50"></div>
         {#each computer.filter(el => el.type == 'removable_storage') as item}
-            <div class="w-[150px] ml-4 mr-8 overflow-hidden inline-flex flex-row items-center font-MSSS"
-                on:dblclick={() => open(item.id)} on:contextmenu={(e) => on_rightclick(e, item)}
+            <div class="fs-place w-[150px] ml-4 mr-8 overflow-hidden inline-flex flex-row items-center font-MSSS"
+                on:click={() => is_phone && open(item.id)} on:dblclick={() => open(item.id)} on:contextmenu={(e) => on_rightclick(e, item)}
                 use:double_tap on:double_tap={() => open(item.id)}
                 use:long_press on:long_press={(e) => { _item_long_pressed = true; setTimeout(() => _item_long_pressed = false, 100); on_rightclick({x: e.detail.x, y: e.detail.y}, item); }}>
                 <div class="w-[50px] h-[50px] shrink-0 bg-[url(/images/xp/icons/RemovableMedia.png)] bg-contain bg-no-repeat bg-center">
