@@ -25,7 +25,7 @@
         },
         {
             name: 'Media Player 7',
-            icon: '/images/xp/icons/FilmPlayer.png',
+            icon: '/images/xp/icons/WMV.png',
             path: './programs/music_wmp.svelte',
         },
         {
@@ -82,7 +82,7 @@
         },
         {
             name: 'Media Player 7',
-            icon: '/images/xp/icons/FilmPlayer.png',
+            icon: '/images/xp/icons/WMV.png',
             path: './programs/music_wmp.svelte',
         },
         {
