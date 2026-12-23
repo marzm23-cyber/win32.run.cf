@@ -11,8 +11,10 @@
     export let get_self = () => null;
     export let parentNode;
     export let exec_path;
+    // a clip handed over by another program (the LAN Party Archive): { title, by, src }
+    export let clip = null;
 
-    const src = '/apps/wmp-player/index.html';
+    const src = '/apps/wmp-player/index.html' + (clip ? '?clip=' + encodeURIComponent(JSON.stringify(clip)) : '');
     let iframe;
     let loaded = false;
 
@@ -47,6 +49,11 @@
 
     function on_window_focused() {
         setTimeout(() => { if (iframe) iframe.contentWindow.focus(); }, 100);
+    }
+
+    // a second clip while the player is already open
+    export function play_clip(c) {
+        if (iframe && loaded) iframe.contentWindow.postMessage({ type: 'wmp:clip', clip: c }, location.origin);
     }
 
     export async function destroy() {

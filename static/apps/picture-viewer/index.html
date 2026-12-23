@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picture Viewer</title>
+<link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+<div id="app">
+  <div id="titlebar"><span>Picture Viewer</span></div>
+  <div id="stage"><div id="pan"><img id="big" alt=""></div><div id="empty" hidden>No pictures to show yet.</div></div>
+  <div id="caption"></div>
+  <div id="strip" aria-label="Pictures in this series"></div>
+  <div id="bar">
+    <button class="tb" id="prev" title="Previous picture">&#9664; Previous</button>
+    <button class="tb" id="next" title="Next picture">Next &#9654;</button>
+    <span class="sep"></span>
+    <button class="tb" id="zin" title="Zoom in">Zoom +</button>
+    <button class="tb" id="zout" title="Zoom out">Zoom &minus;</button>
+    <span class="sep"></span>
+    <button class="tb" id="wall" title="Use this picture as the desktop background">Set as desktop</button>
+    <button class="tb" id="save" title="Save this picture">Save picture</button>
+    <button class="tb main" id="zine" title="Print a zine, a contact sheet or small prints">Print a zine&hellip;</button>
+  </div>
+</div>
+
+<div id="wiz" hidden>
+  <div class="win">
+    <div class="wt"><span>Photo Printing Wizard</span><button id="wx" aria-label="Close">&times;</button></div>
+    <div class="wb">
+      <div class="wh"><b id="wh1">Print</b><div id="wh2"></div></div>
+      <div class="wm">
+        <div class="wlt">
+          <div class="lab">Layout</div>
+          <div id="lay" role="listbox"></div>
+          <div class="lab" id="namelab">Your name on the cover</div>
+          <input id="name" type="text" maxlength="40" autocomplete="off">
+        </div>
+        <div class="wr">
+          <div class="lab">Print preview</div>
+          <div id="pv"><div id="pvin"></div></div>
+          <div id="pvnote"></div>
+        </div>
+      </div>
+      <div class="lab pk">Pictures: click to pick, in the order you want them. <span id="cnt"></span> <button class="xp sm" id="clr">Clear</button></div>
+      <div id="pick"></div>
+    </div>
+    <div class="wf"><button class="xp" id="wprint">Print&hellip;</button><button class="xp" id="wcancel">Cancel</button></div>
+  </div>
+</div>
+<script src="../shared/photos.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>

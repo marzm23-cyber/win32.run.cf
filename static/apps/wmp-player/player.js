@@ -3,7 +3,7 @@
 /* Media Player 7 as the screening room: it plays Marcellus's films and lets a visitor save a frame.
    Songs live in Music. The film list comes from /json/library.json ("films"), see content/LIBRARY.md. */
 var $=function(id){return document.getElementById(id)};
-var films=[],base="";
+var films=[],base="",baseFilms=[],songs=[],clipItems=[];
 var TABS=[["Now Playing"],["Media Library"],["Radio Tuner"]];
 var tab=0,cur=-1,systemVol=1;
 var video=document.createElement("video");video.preload="metadata";video.playsInline=true;video.id="video";
@@ -27,13 +27,19 @@ function filmsFrom(list){return list.filter(function(f){return f&&f.src}).map(fu
 function loadLibrary(){
  fetch("/json/library.json").then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(lib){
   /* sample rows (a whole sample file, or a row marked sample) are never shown to visitors */
-  if(lib&&typeof lib==="object"&&lib.sample!==true){base=lib.media_base||"";films=filmsFrom((Array.isArray(lib.films)?lib.films:[]).filter(function(f){return f&&f.sample!==true&&(!Array.isArray(f.sites)||f.sites.indexOf("xp")>-1)}))}
+  if(lib&&typeof lib==="object"&&lib.sample!==true){base=lib.media_base||"";baseFilms=filmsFrom((Array.isArray(lib.films)?lib.films:[]).filter(function(f){return f&&f.sample!==true&&(!Array.isArray(f.sites)||f.sites.indexOf("xp")>-1)}))}
   if(films.length)return done();
   /* nothing real yet: use the public-domain stand-in if the site has one */
   return fetch("/json/films-standin.json").then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(d){
-   if(d&&Array.isArray(d.films))films=filmsFrom(d.films);
+   if(d&&Array.isArray(d.films))baseFilms=filmsFrom(d.films);
    done()})})
- function done(){films=films.concat(songsFrom());if(films.length&&cur<0)pick(0,false);render()}}
+ function done(){songs=songsFrom();rebuild();if(films.length&&cur<0)pick(0,false);render()}}
+/* the list is: a clip from another program (if any), then films, then songs */
+function rebuild(){films=clipItems.concat(baseFilms,songs)}
+/* A clip from the LAN Party Archive: it plays at once in this player. Only https addresses. */
+function playClip(c){if(!c||typeof c.src!=="string"||!/^https:\/\//i.test(c.src))return;
+ clipItems=[{kind:"video",title:String(c.title||"Clip"),year:"",artist:String(c.by||""),description:"",src:c.src,poster:"",art:"",length:"",clip:true}];
+ cur=-1;rebuild();tab=0;pick(0,true)}
 
 /* ---- screens ---- */
 function renderTabs(){var n=$("tabs");n.innerHTML="";TABS.forEach(function(t,i){var b=document.createElement("button");b.className="tab";b.dataset.k=t[0].toLowerCase().replace(/ /g,"-");b.setAttribute("role","tab");b.setAttribute("aria-selected",i===tab);b.setAttribute("aria-label",t[0]);
@@ -95,7 +101,8 @@ function saveFrame(){var f=films[cur];if(!f)return;
  catch(e){setStatus("This film cannot give out a frame from here.")}}
 $("save").onclick=saveFrame;
 
-window.addEventListener("message",function(e){if(e.origin!==location.origin)return;if(e.data&&e.data.type==="music:system-volume"){systemVol=Math.max(0,Math.min(1,+e.data.value||0));vol()}});
+window.addEventListener("message",function(e){if(e.origin!==location.origin)return;if(e.data&&e.data.type==="music:system-volume"){systemVol=Math.max(0,Math.min(1,+e.data.value||0));vol()}else if(e.data&&e.data.type==="wmp:clip")playClip(e.data.clip)});
+try{var cp=new URLSearchParams(location.search).get("clip");if(cp)playClip(JSON.parse(cp))}catch(e){}
 function fullscreen(){if(video.requestFullscreen)video.requestFullscreen().catch(function(){})}
 /* Menu bar: only items that do something */
 var MENUS=[["File",[["Save this frame",saveFrame],["Close",function(){try{parent.postMessage({type:"music:close"},location.origin)}catch(e){}}]]],

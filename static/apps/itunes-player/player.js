@@ -195,7 +195,7 @@
             var x = e.clientX - td.getBoundingClientRect().left - 4; t.rating = Math.max(0, Math.min(5, Math.ceil(x / 12))); save(); renderRows(); }; }
         tr.appendChild(td);
       });
-      tr.onclick = function () { state.selId = t.id; Array.prototype.forEach.call(body.children, function (r) { r.classList.toggle("sel", r === tr); }); };
+      tr.onclick = function () { state.selId = t.id; Array.prototype.forEach.call(body.children, function (r) { r.classList.toggle("sel", r === tr); }); if (phone()) play(t.id); };
       tr.ondblclick = function () { play(t.id); };
       tr.draggable = true;
       tr.ondragstart = function (e) { e.dataTransfer.setData("text/plain", t.id); e.dataTransfer.effectAllowed = "copy"; };
@@ -225,7 +225,7 @@
   }
   function play(id) {
     var t = byId[id]; if (!t) return;
-    state.curId = id; state.selId = id;
+    state.curId = id; state.selId = id; applyVol();
     /* Songs hosted on another site must be fetched "anonymously" or the equalizer and visualizer would silence them. */
     var url = t.src || makeWav(t), foreign = /^https?:/i.test(url) && url.indexOf(location.origin + "/") !== 0;
     if (foreign) audio.crossOrigin = "anonymous"; else audio.removeAttribute("crossorigin");
@@ -239,6 +239,9 @@
     if (state.shuffle) i = Math.floor(Math.random() * l.length); else i = (i + dir + l.length) % l.length;
     play(l[i].id);
   }
+  /* on a phone one tap plays (same sizes as the phone rules in player.css) */
+  function phone() { return matchMedia("(max-width:600px),(pointer:coarse) and (max-height:500px)").matches; }
+  if (phone()) $("lcdsub").textContent = "Tap a song to play";
   $("play").onclick = function () {
     if (!state.curId) { var s = byId[state.selId] || state.list[0]; if (s) play(s.id); return; }
     if (audio.paused) audio.play(); else audio.pause();
@@ -289,7 +292,9 @@
   $("seek").addEventListener("pointercancel", function () { scrubbing = false; });
   /* Inside the desktop, the taskbar's volume control scales ours (it sends a message to this page). */
   var systemVol = 1;
-  function applyVol() { audio.volume = Math.max(0, Math.min(1, $("vol").value / 100 * systemVol)); }
+  /* Songs can carry a "gain" (decibels, zero or less) that turns loud songs down so they match quiet ones. Files are never changed. */
+  function songGain() { var t = byId[state.curId]; return t && t.gain < 0 ? Math.pow(10, t.gain / 20) : 1; }
+  function applyVol() { audio.volume = Math.max(0, Math.min(1, $("vol").value / 100 * systemVol * songGain())); }
   $("vol").oninput = function () { applyVol(); save(); };
   if (saved.vol != null) $("vol").value = saved.vol; applyVol();
   window.addEventListener("message", function (e) {

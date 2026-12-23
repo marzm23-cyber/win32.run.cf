@@ -1,0 +1,5 @@
+phone_tahoma.ttf and phone_tahoma_bold.ttf are the Wine project's own Tahoma lookalike
+(https://gitlab.winehq.org/wine/wine/-/tree/master/fonts), unmodified, from the Debian/Ubuntu package fonts-wine.
+Licence: GNU Lesser General Public License, version 2.1 or later.
+https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html
+They are only loaded by the phone version (src/routes/xp/phone/phone_shell.svelte).

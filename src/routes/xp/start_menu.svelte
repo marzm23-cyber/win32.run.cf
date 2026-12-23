@@ -3,7 +3,29 @@
     import {hardDrive, queueProgram } from '../../lib/store';
     import { my_pictures_id, my_music_id } from '../../lib/system';
     import * as utils from '../../lib/utils';
+    import { onMount } from 'svelte';
+    import { desktop_links } from '../../lib/site';
+    import { load_library, word, profile_photo } from '../../lib/library';
     const { click_outside } = utils;
+
+    // Top of the menu: name and picture come from the site library (About line "name", photo ticked Profile picture).
+    // Anything that isn't filled in is simply left out.
+    let owner_name = '';
+    let owner_picture = '';
+    let has_about = false;   // About me shows only once the library has About lines
+    // Pinned links (Portfolio and the like): from the desktop shortcuts in content/site.yaml, plus the library's Links.
+    let pinned = desktop_links.filter(l => l.url && !/example\./i.test(l.url)).map(l => ({name: l.link, url: l.url}));
+
+    onMount(async () => {
+        let lib = await load_library();
+        if(!lib) return;
+        owner_name = word(lib, 'About', 'name')?.text || '';
+        owner_picture = profile_photo(lib)?.url || '';
+        has_about = (lib.words.About || []).length > 0;
+        let seen = new Set(pinned.map(l => l.url));
+        let extra = (lib.words.Links || []).filter(l => l.link && l.text && !seen.has(l.link)).map(l => ({name: l.text, url: l.link}));
+        pinned = [...pinned, ...extra];
+    });
 
     let col_1 = [
         {
@@ -13,11 +35,6 @@
             font: 'bold'
         },
         null,
-        {
-            name: 'Media Player Classic',
-            icon: '/images/xp/icons/MPC.png',
-            path: './programs/media_player_classic.svelte',
-        },
         {
             name: 'Music',
             icon: '/images/xp/icons/MusicPlayer.png',
@@ -29,9 +46,24 @@
             path: './programs/music_wmp.svelte',
         },
         {
+            name: 'Picture Viewer',
+            icon: '/images/xp/icons/WindowsPictureandFaxViewer.png',
+            path: './programs/image_viewer.svelte',
+        },
+        {
+            name: 'Photostream',
+            icon: '/images/xp/icons/Photostream.png',
+            path: './programs/photostream.svelte',
+        },
+        {
             name: 'Steam Plant Archive',
             icon: '/images/xp/icons/SteamPlant.png',
             path: './programs/steam_plant.svelte',
+        },
+        {
+            name: 'LAN Party Archive',
+            icon: '/images/xp/icons/LanPartyArchive.png',
+            path: './programs/lan_party.svelte',
         },
         {
             name: 'Notepad',
@@ -63,6 +95,10 @@
         },
     ]
 
+    $: right_items = has_about
+        ? [...col_2, {name: 'About me', icon: '/images/xp/icons/explorerproperties.png', path: './programs/about.svelte', font: 'bold'}]
+        : col_2;
+
     // All Programs flyout: only programs that really open
     let programs = [
         {
@@ -86,14 +122,39 @@
             path: './programs/music_wmp.svelte',
         },
         {
+            name: 'Picture Viewer',
+            icon: '/images/xp/icons/WindowsPictureandFaxViewer.png',
+            path: './programs/image_viewer.svelte',
+        },
+        {
+            name: 'Photostream',
+            icon: '/images/xp/icons/Photostream.png',
+            path: './programs/photostream.svelte',
+        },
+        {
             name: 'Steam Plant Archive',
             icon: '/images/xp/icons/SteamPlant.png',
             path: './programs/steam_plant.svelte',
         },
         {
+            name: 'LAN Party Archive',
+            icon: '/images/xp/icons/LanPartyArchive.png',
+            path: './programs/lan_party.svelte',
+        },
+        {
+            name: 'Shared Folder',
+            icon: '/images/xp/icons/SharedFolder.png',
+            path: './programs/shared_folder.svelte',
+        },
+        {
             name: 'Notepad',
             icon: '/images/xp/icons/Notepad.png',
             path: './programs/notepad.svelte',
+        },
+        {
+            name: 'Minesweeper',
+            icon: '/images/xp/icons/Minesweeper.png',
+            path: './programs/minesweeper.svelte',
         },
     ]
 
@@ -119,8 +180,10 @@
 
     function launch(item){
         console.log(item);
-        let {path, fs_item, webapp, link } = item;
-        if(link){
+        let {path, fs_item, webapp, link, url } = item;
+        if(url){
+            window.open(url, '_blank', 'noopener');
+        } else if(link){
             open_link(link);
 
         } else if(path){
@@ -140,12 +203,12 @@
         })
     }
 
-    async function show_shutdown_panel(){
+    async function show_shutdown_panel(mode = 'turnoff'){
         const ShutDownPanel = (await import('./shutdown_panel.svelte')).default;
         let panel;
         panel = mount(ShutDownPanel, {
             target: document.querySelector('#desktop'),
-            props: { get_self: () => panel }
+            props: { get_self: () => panel, mode }
         });
         hide();
     }
@@ -158,8 +221,14 @@
     <div class="h-[3px] absolute top-0 left-[3px] right-[3px]" style="background: linear-gradient(to right, transparent 0px, rgba(255, 255, 255, 0.3) 1%, rgba(255, 255, 255, 0.5) 2%, rgba(255, 255, 255, 0.5) 95%, rgba(255, 255, 255, 0.3) 98%, rgba(255, 255, 255, 0.2) 99%, transparent 100%);
     box-shadow: rgb(14 96 203) 0px -1px 1px inset;"></div>
 
-    <div class="w-full h-[70px] rounded-t-md shrink-0"
+    <div class="w-full h-[70px] rounded-t-md shrink-0 flex flex-row items-center px-2"
         style:background-image="linear-gradient(rgb(24, 104, 206) 0%, rgb(14, 96, 203) 12%, rgb(14, 96, 203) 20%, rgb(17, 100, 207) 32%, rgb(22, 103, 207) 33%, rgb(27, 108, 211) 47%, rgb(30, 112, 217) 54%, rgb(36, 118, 220) 60%, rgb(41, 122, 224) 65%, rgb(52, 130, 227) 77%, rgb(55, 134, 229) 79%, rgb(66, 142, 233) 90%, rgb(71, 145, 235) 100%)">
+        {#if owner_picture}
+            <img src={owner_picture} alt="" class="w-[48px] h-[48px] object-cover shrink-0 rounded-[3px] border-2 border-slate-100 shadow-md">
+        {/if}
+        {#if owner_name}
+            <span class="ml-3 text-[16px] font-bold text-white truncate" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.6)">{owner_name}</span>
+        {/if}
     </div>
 
     <div class="shrink-0 h-[2px] w-full" style:background-image="linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgb(218, 136, 74) 50%, rgba(0, 0, 0, 0) 100%)">
@@ -246,6 +315,17 @@
 
         <!-- ── Left column ── -->
         <div class="w-1/2 flex flex-col shrink-0 px-1">
+            {#if pinned.length}
+                {#each pinned as item}
+                    <div class="flex flex-row items-center shrink-0 p-1 group/c1 hover:bg-blue-500"
+                        on:mouseenter={() => { ap_open = false; open_l2 = null; open_l3 = null; }}
+                        on:click={() => launch(item)}>
+                        <div class="w-8 h-8 bg-contain mr-1 shrink-0" style:background-image="url(/images/xp/icons/InternetShortcut.png)"></div>
+                        <div class="text-[11px] group-hover/c1:text-white text-black font-bold truncate">{item.name}</div>
+                    </div>
+                {/each}
+                <div class="my-0.5 mx-auto w-5/6 h-[2px] bg-slate-200 shrink-0"></div>
+            {/if}
             {#each col_1 as item}
                 {#if item == null}
                     <div class="my-0.5 mx-auto w-5/6 h-[2px] bg-slate-200 shrink-0"></div>
@@ -350,7 +430,7 @@
 
         <!-- ── Right column ── -->
         <div class="w-1/2 flex flex-col shrink-0 px-1 bg-blue-200">
-            {#each col_2 as item}
+            {#each right_items as item}
                 {#if item == null}
                     <div class="my-0.5 mx-auto w-5/6 h-[1px] bg-blue-100 shrink-0"></div>
                 {:else}
@@ -365,11 +445,11 @@
 
     <div class="w-full h-[40px] shrink-0 flex items-center justify-end px-2" 
         style:background-image="linear-gradient(rgb(66, 130, 214) 0%, rgb(59, 133, 224) 3%, rgb(65, 138, 227) 5%, rgb(65, 138, 227) 17%, rgb(60, 135, 226) 21%, rgb(55, 134, 228) 26%, rgb(52, 130, 227) 29%, rgb(46, 126, 225) 39%, rgb(35, 116, 223) 49%, rgb(32, 114, 219) 57%, rgb(25, 110, 219) 62%, rgb(23, 107, 216) 72%, rgb(20, 104, 213) 75%, rgb(17, 101, 210) 83%, rgb(15, 97, 203) 88%)">
-        <div class="p-1 rounded-sm hover:brightness-110 flex flex-row items-center" on:click={show_shutdown_panel}>
+        <div class="p-1 rounded-sm hover:brightness-110 flex flex-row items-center" on:click={() => show_shutdown_panel('logoff')}>
             <div class="w-6 h-6 bg-[url(/images/xp/icons/Logout.png)] bg-contain"></div>
             <span class="text-slate-50 text-[11px] ml-1">Log Off</span>
         </div>
-        <div class="p-1 ml-2 rounded-sm hover:brightness-110 flex flex-row items-center" on:click={show_shutdown_panel}>
+        <div class="p-1 ml-2 rounded-sm hover:brightness-110 flex flex-row items-center" on:click={() => show_shutdown_panel('turnoff')}>
             <div class="w-6 h-6 bg-[url(/images/xp/icons/Power.png)] bg-contain" ></div>
             <span class="text-slate-50 text-[11px] ml-1">Turn Off Computer</span>
         </div>

@@ -7,6 +7,7 @@
     import Menu from "../../../lib/components/xp/Menu.svelte";
     import * as fs from "../../../lib/fs";
     import DumbProgress from "../../../lib/components/xp/DumbProgress.svelte";
+    import { is_phone } from "../../../lib/phone";
 
     // Read-only Notepad: shows a text file in the XP Notepad frame. No editing, no saving.
     export let id;
@@ -73,8 +74,8 @@
 
 <Window {options} bind:this={window} on_click_close={destroy}>
     <div slot="content" class="absolute inset-1 top-0 flex flex-col bg-xp-yellow">
-        <Menu {menu} />
-        <div class="absolute inset-0 top-[25px] overflow-hidden bg-white">
+        {#if !is_phone}<Menu {menu} />{/if}
+        <div class="absolute inset-0 {is_phone ? '' : 'top-[25px]'} overflow-hidden bg-white">
             {#if !loaded}
                 <div class="absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 p-2">
                     <DumbProgress style="width:150px;height:15px;" />
