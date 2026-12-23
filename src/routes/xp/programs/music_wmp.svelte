@@ -1,5 +1,5 @@
 <script>
-    // Music: the Windows Media Player 7 style player from static/apps/wmp-player (an extra option beside the iTunes-style Music), shown inside a desktop window.
+    // Media Player 7: the screening room for Marcellus's films (static/apps/wmp-player), shown inside a desktop window. Songs are in Music.
     // The player is a self-contained page; this file only gives it a window and passes the system volume in.
     import Window from '../../../lib/components/xp/Window.svelte';
     import { runningPrograms, systemVolume, zIndex } from '../../../lib/store';
@@ -27,7 +27,7 @@
         min_height: Math.min(360, ws_size.height - 10),
         width: Math.min(940, ws_size.width - 20),
         height: Math.min(600, ws_size.height - 20),
-        icon: '/images/xp/icons/MusicPlayer.png',
+        icon: '/images/xp/icons/MediaPlayer7Films.png',
         id: id,
         exec_path
     };

@@ -141,7 +141,6 @@ function build(item, parentId, trail, top) {
 for (const item of entries) build(item, DESKTOP, 'Desktop', true);
 
 let musicOut = null;
-let wmpOut = null;
 // ---- Music library: content/music.yaml -> static/apps/itunes-player/tracks.js (the player reads that file) ----
 const musicFile = path.join(root, 'content/music.yaml');
 if (fs.existsSync(musicFile)) {
@@ -176,8 +175,6 @@ if (fs.existsSync(musicFile)) {
     playlists: music.playlists || [],
   };
   const albumById = Object.fromEntries(lib.albums.map((a) => [a.id, a]));
-  const wmpTracks = lib.tracks.filter((t) => t.src).map((t) => ({ title: t.title, artist: albumById[t.album]?.artist || '', album: albumById[t.album]?.name || '', src: t.src, art: albumById[t.album]?.art || '', video: t.video === true || /\.(mp4|m4v|webm|mov)$/i.test(t.src) }));
-  wmpOut = '/* GENERATED from content/music.yaml by scripts/build-content.mjs. Do not edit by hand: use /admin or music.yaml. */\nwindow.PLAYER_TRACKS = ' + JSON.stringify(wmpTracks, null, 2) + ';\n';
   musicOut = '/* GENERATED from content/music.yaml by scripts/build-content.mjs. Do not edit by hand: use /admin or music.yaml. */\nwindow.PLAYER_LIBRARY = ' + JSON.stringify(lib, null, 2) + ';\n';
 }
 
@@ -195,7 +192,6 @@ for (const [rel, text] of noteFiles) {
   fs.writeFileSync(full, text);
 }
 if (musicOut) fs.writeFileSync(path.join(root, 'static/apps/itunes-player/tracks.js'), musicOut);
-if (wmpOut) fs.writeFileSync(path.join(root, 'static/apps/wmp-player/tracks.js'), wmpOut);
 // The admin page edits YAML in the browser; give it the same YAML reader the build uses (already installed, nothing new).
 fs.rmSync(path.join(root, 'static/admin/yaml'), { recursive: true, force: true });
 fs.cpSync(path.join(root, 'node_modules/yaml/browser/dist'), path.join(root, 'static/admin/yaml'), { recursive: true });

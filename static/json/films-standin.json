@@ -1,0 +1,14 @@
+{
+  "note": "Stand-in until Marcellus has a film of his own. The player reads this only when the library has no films. Delete this file and static/files/films-standin/ when a real film is in.",
+  "films": [
+    {
+      "id": "standin-pax-2007-09",
+      "title": "Penny Arcade Expo 2007, clip 9",
+      "year": 2007,
+      "description": "Filmed by Jason Scott at Penny Arcade Expo 2007, Seattle. Public domain (CC0). From the Internet Archive: archive.org/details/PennyArcadeExpo2007Footage",
+      "src": "files/films-standin/pax-2007-09.mp4",
+      "poster": "files/films-standin/pax-2007-09.jpg",
+      "length": "0:20"
+    }
+  ]
+}

@@ -247,7 +247,8 @@
     if (audio.paused) audio.play(); else audio.pause();
   };
   $("next").onclick = function () { step(1); }; $("prev").onclick = function () { if (audio.currentTime > 3) audio.currentTime = 0; else step(-1); };
-  audio.onplay = function () { setIcon(true); }; audio.onpause = function () { setIcon(false); };
+  var xpChan = null; try { xpChan = new BroadcastChannel('xp-media'); xpChan.onmessage = function (e) { if (e.data && e.data.from !== 'music' && !audio.paused) audio.pause(); }; } catch (e) {} /* a film starting in Media Player 7 pauses the song */
+  audio.onplay = function () { setIcon(true); if (xpChan) try { xpChan.postMessage({ from: 'music' }); } catch (e) {} }; audio.onpause = function () { setIcon(false); };
   audio.onended = function () {
     var done = byId[state.curId]; if (done) { done.plays++; save(); }   /* a play counts when the song finishes, as in the original */
     var l = state.list, i = l.findIndex(function (t) { return t.id === state.curId; });
